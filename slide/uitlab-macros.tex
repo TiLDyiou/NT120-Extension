@@ -9,7 +9,7 @@
   boxrule=0.6pt,arc=2.5mm,left=2mm,right=2mm,top=1mm,bottom=1mm,
   fonttitle=\footnotesize\bfseries,coltitle=white,colbacktitle=#2,
   title={#3\ \ #4},attach boxed title to top left={xshift=2.5mm,yshift=-2mm},
-  boxed title style={arc=1.5mm,boxrule=0pt},before upper={\footnotesize\raggedright},#1}
+  boxed title style={arc=1.5mm,boxrule=0pt},before upper={\footnotesize\linespread{1.22}\selectfont\raggedright},#1}
 
 % hộp chung
 \newenvironment{keybox}[1][Ý chính]{\begin{labbox}{lab-blue}{\faKey}{#1}}{\end{labbox}}
@@ -31,7 +31,7 @@
 
 % hộp không tiêu đề, viền trái
 \newtcolorbox{plainbox}[1][lab-blue]{enhanced,colback=#1!7!white,colframe=#1!7!white,
-  boxrule=0pt,arc=2mm,left=2mm,right=2mm,top=1mm,bottom=1mm,before upper={\small\raggedright},
+  boxrule=0pt,arc=2mm,left=2mm,right=2mm,top=1mm,bottom=1mm,before upper={\small\linespread{1.18}\selectfont\raggedright},
   borderline west={2.5pt}{0pt}{#1}}
 
 % ---------------------------------------------------------- thẻ bài báo

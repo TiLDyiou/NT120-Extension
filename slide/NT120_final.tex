@@ -9,6 +9,9 @@
 \renewcommand{\talkvenue}{\ph{Lớp / Hội đồng}}
 \renewcommand{\talkshort}{NT120 Comment Guard}
 
+% Bỏ chân trang (badge nhóm, tên người trình bày, số trang) theo yêu cầu
+\setbeamertemplate{footline}{}
+
 \title{Comment Guard: phân loại thái độ và mức độ độc hại cho bình luận tiếng Việt}
 \subtitle{Ba thế hệ NLP (TF-IDF, fastText, Transformer) và tiện ích trình duyệt thời gian thực}
 
@@ -128,9 +131,10 @@
 \partsection{03}{Phương pháp đề xuất}
 
 \begin{frame}{Kiến trúc tổng thể}
-  \centering\includegraphics{fig_method.pdf}\par\vspace{1mm}
+  \vspace{3mm}
+  \centering\includegraphics{fig_method.pdf}\par\vspace{2.5mm}
   \raggedright
-  \readfig{ba thẻ cam là ba họ mô hình, cùng chia sẻ một pipeline tiền xử lý và cùng cho hai đầu ra.}
+  \readfig{thẻ cam gộp ba họ mô hình, dùng chung một pipeline tiền xử lý và cùng cho hai đầu ra.}
   \begin{keybox}[Vì sao thiết kế như vậy]
     Tiền xử lý \hl{tối giản} (giữ chữ hoa, emoji, teencode) để giữ nguyên tín hiệu biểu cảm — dấu hiệu quan trọng của câu độc hại.
   \end{keybox}
