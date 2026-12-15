@@ -4,30 +4,64 @@ import { facebookAdapter } from './adapters/facebook';
 import type { SiteAdapter } from './adapters/types';
 import { youtubeAdapter } from './adapters/youtube';
 import {
+  clearCommentSkeleton,
   clearOverlay,
   createOrGetOverlay,
+  ensurePageBlurStyles,
+  markCommentDone,
   renderOverlayError,
-  renderOverlayLoading,
   renderOverlayResult,
+  showCommentSkeleton,
   type CommentOverlayState,
 } from './overlay';
 
 const ADAPTERS: SiteAdapter[] = [youtubeAdapter, facebookAdapter];
 const COMMENT_CONTAINER_SELECTOR = 'div[role="article"], ytd-comment-view-model, ytd-comment-renderer';
+const ACTIVE_ATTR = 'data-nt120-active';
+const BLUR_STYLE_ID = 'nt120-global-blur-style';
+const NON_TEXT_RELEASE_MS = 120;
+
+function isMessengerRoute(): boolean {
+  try {
+    const path = window.location.pathname.toLowerCase();
+    return path === '/messages' || path.startsWith('/messages/') || path.startsWith('/e2ee/');
+  } catch {
+    return false;
+  }
+}
+
+function syncActiveAttr(enabled: boolean): void {
+  const root = document.documentElement;
+  if (!root) return;
+  if (enabled && !isMessengerRoute()) {
+    root.setAttribute(ACTIVE_ATTR, '1');
+  } else {
+    root.removeAttribute(ACTIVE_ATTR);
+  }
+}
 
 interface TrackedComment {
   rootEl: HTMLElement;
   text: string;
   overlay: CommentOverlayState;
+  replyToggleEl?: HTMLElement | null;
   classifiedModel?: ModelMode;
   lastAttemptFailedModel?: ModelMode;
   everClassified?: boolean;
   inflight?: boolean;
+  skeletonActive?: boolean;
+  skeletonTimer?: number;
 }
 
 function activeAdapter(): SiteAdapter | null {
   const url = new URL(window.location.href);
   return ADAPTERS.find((a) => a.matches(url)) ?? null;
+}
+
+function safetyTimeoutMs(model: ModelMode): number {
+  if (model === 'tfidf_local') return 1500;
+  if (model === 'bamibert') return 5000;
+  return 2500;
 }
 
 function computePriority(rect: DOMRect, vh: number): number {
@@ -41,15 +75,89 @@ function startContentScript(): void {
   if (!adapter) return;
 
   let currentSettings: ExtensionSettings = { ...DEFAULT_SETTINGS };
+  let settingsLoaded = false;
+  let lastPathname = window.location.pathname;
+
+  ensurePageBlurStyles();
+  syncActiveAttr(true);
+
   const tracked = new Map<HTMLElement, TrackedComment>();
-  const pendingMutationNodes = new Set<HTMLElement>();
+  const nonTextTimers = new Map<HTMLElement, number>();
+  const nonTextReleased = new WeakSet<HTMLElement>();
   let activeBatches = 0;
   let flushTimer: number | null = null;
-  let mutTimerId: number | null = null;
+
+  function isActiveForPage(): boolean {
+    return currentSettings.enabled && !isMessengerRoute();
+  }
+
+  function cancelNonTextRelease(el: HTMLElement): void {
+    const timer = nonTextTimers.get(el);
+    if (timer !== undefined) {
+      window.clearTimeout(timer);
+      nonTextTimers.delete(el);
+    }
+    nonTextReleased.delete(el);
+  }
+
+  function cancelAllNonTextReleases(): void {
+    for (const timer of nonTextTimers.values()) {
+      window.clearTimeout(timer);
+    }
+    nonTextTimers.clear();
+  }
+
+  function stopSkeleton(item: TrackedComment): void {
+    if (item.skeletonTimer !== undefined) {
+      window.clearTimeout(item.skeletonTimer);
+      item.skeletonTimer = undefined;
+    }
+    if (item.skeletonActive) {
+      clearCommentSkeleton(item.rootEl, item.replyToggleEl);
+      item.skeletonActive = false;
+    }
+  }
+
+  function stopAllSkeletons(): void {
+    for (const item of tracked.values()) {
+      stopSkeleton(item);
+    }
+  }
+
+  function startSkeleton(item: TrackedComment): void {
+    if (!isActiveForPage() || item.everClassified || item.skeletonActive) return;
+    showCommentSkeleton(item.rootEl, item.replyToggleEl);
+    item.skeletonActive = true;
+    item.skeletonTimer = window.setTimeout(() => {
+      item.skeletonTimer = undefined;
+      stopSkeleton(item);
+    }, safetyTimeoutMs(currentSettings.model));
+  }
+
+  function scheduleNonTextRelease(el: HTMLElement): void {
+    if (
+      !isActiveForPage() ||
+      tracked.has(el) ||
+      nonTextTimers.has(el) ||
+      nonTextReleased.has(el) ||
+      el.hasAttribute('data-nt120-done')
+    ) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      nonTextTimers.delete(el);
+      if (!el.isConnected || tracked.has(el) || !isActiveForPage()) return;
+      if (!registerRoot(el)) {
+        nonTextReleased.add(el);
+        markCommentDone(el);
+      }
+    }, NON_TEXT_RELEASE_MS);
+    nonTextTimers.set(el, timer);
+  }
 
   const io = new IntersectionObserver(
     (entries) => {
-      if (!currentSettings.enabled) return;
+      if (!settingsLoaded || !isActiveForPage()) return;
       let sawWork = false;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -57,8 +165,8 @@ function startContentScript(): void {
         if (!item || item.inflight) continue;
         if (item.classifiedModel === currentSettings.model && item.overlay.lastResult) continue;
         if (item.lastAttemptFailedModel === currentSettings.model) continue;
-        if (!item.everClassified && !item.overlay.lastResult) {
-          renderOverlayLoading(item.overlay, currentSettings.model, currentSettings);
+        if (!item.everClassified) {
+          startSkeleton(item);
         }
         sawWork = true;
       }
@@ -106,16 +214,18 @@ function startContentScript(): void {
         for (const item of valid) {
           item.inflight = false;
           item.lastAttemptFailedModel = reqModel;
-          if (!item.overlay.lastResult && !item.overlay.lastError) {
-            clearOverlay(item.overlay);
-          }
+          stopSkeleton(item);
         }
+        stopAllSkeletons();
         return;
       }
 
-      if (!currentSettings.enabled || currentSettings.model !== reqModel) {
+      if (!settingsLoaded || !isActiveForPage() || currentSettings.model !== reqModel) {
         for (const item of valid) {
           item.inflight = false;
+          if (!currentSettings.enabled) {
+            stopSkeleton(item);
+          }
         }
         recheckVisible();
         return;
@@ -126,7 +236,9 @@ function startContentScript(): void {
           item.inflight = false;
           item.lastAttemptFailedModel = reqModel;
           renderOverlayError(item.overlay, reqModel, response.message);
+          stopSkeleton(item);
         }
+        stopAllSkeletons();
         return;
       }
 
@@ -141,28 +253,29 @@ function startContentScript(): void {
         if (res) {
           renderOverlayResult(item.overlay, res, response.model, currentSettings);
         }
+        stopSkeleton(item);
       }
     } catch {
       for (const item of valid) {
         item.inflight = false;
         item.lastAttemptFailedModel = reqModel;
-        if (!item.overlay.lastResult && !item.overlay.lastError) {
-          clearOverlay(item.overlay);
-        }
+        stopSkeleton(item);
       }
+      stopAllSkeletons();
     } finally {
       activeBatches = Math.max(0, activeBatches - 1);
-      if (batchSucceeded && currentSettings.enabled) {
+      if (batchSucceeded && settingsLoaded && isActiveForPage()) {
         scheduleClassifyFlush(0);
       }
     }
   }
 
   function flushClassifyQueue(): void {
-    if (!currentSettings.enabled) return;
+    if (!settingsLoaded || !isActiveForPage()) return;
 
-    for (const [rootEl] of tracked) {
+    for (const [rootEl, item] of tracked) {
       if (!rootEl.isConnected) {
+        stopSkeleton(item);
         io.unobserve(rootEl);
         tracked.delete(rootEl);
       }
@@ -174,7 +287,7 @@ function startContentScript(): void {
     const vh = window.innerHeight || 800;
     const isBamibert = currentSettings.model === 'bamibert';
 
-    // Single read pass for layout coordinates before writing loading skeletons
+    // Single read pass for layout coordinates before dispatching batches
     const scored: Array<{ item: TrackedComment; priority: number }> = [];
     for (const item of tracked.values()) {
       if (item.inflight) continue;
@@ -197,8 +310,8 @@ function startContentScript(): void {
       const batch = scored.slice(offset, offset + batchSize).map((x) => x.item);
       offset += batch.length;
       for (const item of batch) {
-        if (!item.everClassified && !item.overlay.lastResult) {
-          renderOverlayLoading(item.overlay, currentSettings.model, currentSettings);
+        if (!item.everClassified) {
+          startSkeleton(item);
         }
       }
       void classifyItems(batch);
@@ -206,20 +319,27 @@ function startContentScript(): void {
   }
 
   function registerRoot(rootEl: HTMLElement): boolean {
+    if (!isActiveForPage()) return false;
     const extracted = adapter!.extractComment(rootEl);
     if (!extracted) return false;
 
+    cancelNonTextRelease(rootEl);
+
     const prev = tracked.get(rootEl);
     if (prev) {
+      if (extracted.replyToggleEl && prev.replyToggleEl !== extracted.replyToggleEl) {
+        prev.replyToggleEl = extracted.replyToggleEl;
+        if (prev.skeletonActive) {
+          showCommentSkeleton(prev.rootEl, prev.replyToggleEl);
+        }
+      }
       if (prev.text !== extracted.text) {
         prev.text = extracted.text;
         prev.classifiedModel = undefined;
         prev.lastAttemptFailedModel = undefined;
         prev.everClassified = false;
         prev.overlay.revealedByUser = false;
-        if (currentSettings.enabled && currentSettings.model !== 'bamibert') {
-          renderOverlayLoading(prev.overlay, currentSettings.model, currentSettings);
-        }
+        startSkeleton(prev);
         return true;
       }
       return false;
@@ -230,96 +350,139 @@ function startContentScript(): void {
       rootEl,
       text: extracted.text,
       overlay,
+      replyToggleEl: extracted.replyToggleEl,
     };
     tracked.set(rootEl, item);
-    if (currentSettings.enabled && currentSettings.model !== 'bamibert') {
-      renderOverlayLoading(item.overlay, currentSettings.model, currentSettings);
-    }
+    startSkeleton(item);
     io.observe(rootEl);
     return true;
+  }
+
+  function tryHandleCandidateRoot(rootEl: HTMLElement): boolean {
+    if (!rootEl.isConnected) return false;
+    if (registerRoot(rootEl)) {
+      return true;
+    }
+    if (isActiveForPage() && !tracked.has(rootEl) && rootEl.matches(COMMENT_CONTAINER_SELECTOR)) {
+      scheduleNonTextRelease(rootEl);
+    }
+    return false;
   }
 
   function scanContainer(container: ParentNode): boolean {
     let found = false;
     for (const rootEl of adapter!.findCommentRoots(container)) {
-      if (registerRoot(rootEl)) {
+      if (tryHandleCandidateRoot(rootEl)) {
         found = true;
       }
     }
     return found;
   }
 
-  function drainMutations(): void {
-    mutTimerId = null;
-    if (!currentSettings.enabled) {
-      pendingMutationNodes.clear();
-      return;
-    }
-    const nodes = Array.from(pendingMutationNodes);
-    pendingMutationNodes.clear();
-
-    let foundNew = false;
-    for (const added of nodes) {
-      if (!added.isConnected) continue;
-      if (registerRoot(added)) {
-        foundNew = true;
-      }
-      const ancestor = added.parentElement?.closest<HTMLElement>(COMMENT_CONTAINER_SELECTOR);
-      if (ancestor && registerRoot(ancestor)) {
-        foundNew = true;
-      }
-      if (scanContainer(added)) {
-        foundNew = true;
-      }
-    }
-    if (foundNew) {
-      scheduleClassifyFlush(0);
-    }
-  }
-
-  function scheduleMutationDrain(): void {
-    if (mutTimerId !== null) return;
-    mutTimerId = window.setTimeout(drainMutations, 16);
-  }
-
   function recheckVisible(): void {
+    const active = isActiveForPage();
     for (const [rootEl, item] of tracked) {
       if (!rootEl.isConnected) {
+        stopSkeleton(item);
         io.unobserve(rootEl);
         tracked.delete(rootEl);
         continue;
       }
-      if (!currentSettings.enabled) {
+      if (!active) {
+        stopSkeleton(item);
         clearOverlay(item.overlay);
         continue;
       }
       if (item.classifiedModel === currentSettings.model && item.overlay.lastResult) {
         renderOverlayResult(item.overlay, item.overlay.lastResult, currentSettings.model, currentSettings);
+        stopSkeleton(item);
       }
     }
-    if (currentSettings.enabled) {
+    if (settingsLoaded && active) {
       scanContainer(document);
       scheduleClassifyFlush(0);
     }
   }
 
+  function handleRouteChange(): void {
+    const pathname = window.location.pathname;
+    if (pathname === lastPathname) return;
+    lastPathname = pathname;
+    const active = isActiveForPage();
+    syncActiveAttr(currentSettings.enabled);
+    if (!active) {
+      cancelAllNonTextReleases();
+      stopAllSkeletons();
+    } else if (settingsLoaded) {
+      scanContainer(document);
+      scheduleClassifyFlush(currentSettings.model === 'tfidf_local' ? 0 : 12);
+    }
+  }
+
   const mo = new MutationObserver((mutations) => {
-    if (!currentSettings.enabled) return;
+    handleRouteChange();
+    if (!isActiveForPage()) return;
+    ensurePageBlurStyles();
+
+    const candidateRoots = new Set<HTMLElement>();
     for (const m of mutations) {
       for (const added of m.addedNodes) {
-        if (!(added instanceof HTMLElement)) continue;
-        if (added.hasAttribute('data-nt120-host') || added.hasAttribute('data-nt120-tip-portal')) {
+        if (added.nodeType === Node.TEXT_NODE) {
+          const host = m.target instanceof HTMLElement ? m.target : added.parentElement;
+          const container = host?.closest<HTMLElement>(COMMENT_CONTAINER_SELECTOR);
+          if (container && container.isConnected) {
+            candidateRoots.add(container);
+          }
           continue;
         }
-        pendingMutationNodes.add(added);
-        scheduleMutationDrain();
+        if (!(added instanceof HTMLElement)) continue;
+        if (
+          added.id === BLUR_STYLE_ID ||
+          added.hasAttribute('data-nt120-host') ||
+          added.hasAttribute('data-nt120-skel') ||
+          added.hasAttribute('data-nt120-tip-portal') ||
+          !added.isConnected
+        ) {
+          continue;
+        }
+        if (added.matches(COMMENT_CONTAINER_SELECTOR)) {
+          candidateRoots.add(added);
+        }
+        const ancestor = added.parentElement?.closest<HTMLElement>(COMMENT_CONTAINER_SELECTOR);
+        if (ancestor && ancestor.isConnected) {
+          candidateRoots.add(ancestor);
+        }
+        if (added.firstElementChild !== null) {
+          for (const rootEl of adapter.findCommentRoots(added)) {
+            candidateRoots.add(rootEl);
+          }
+        }
       }
+    }
+
+    let foundNew = false;
+    for (const rootEl of candidateRoots) {
+      if (tryHandleCandidateRoot(rootEl)) {
+        foundNew = true;
+      }
+    }
+    if (foundNew && settingsLoaded) {
+      scheduleClassifyFlush(currentSettings.model === 'tfidf_local' ? 0 : 12);
     }
   });
 
+  if (document.documentElement) {
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   chrome.runtime.onMessage.addListener((msg: { type?: string; settings?: ExtensionSettings; modelChanged?: boolean }) => {
     if (msg.type === 'SETTINGS_UPDATED' && msg.settings) {
+      settingsLoaded = true;
       currentSettings = msg.settings;
+      syncActiveAttr(currentSettings.enabled);
+      if (!isActiveForPage()) {
+        cancelAllNonTextReleases();
+      }
       for (const item of tracked.values()) {
         item.lastAttemptFailedModel = undefined;
         if (msg.modelChanged) {
@@ -332,19 +495,26 @@ function startContentScript(): void {
     }
   });
 
+  window.addEventListener('popstate', handleRouteChange);
+
   window.addEventListener('yt-navigate-finish', () => {
-    if (!currentSettings.enabled) return;
+    handleRouteChange();
+    if (!settingsLoaded || !isActiveForPage()) return;
     scanContainer(document);
-    scheduleClassifyFlush(16);
+    scheduleClassifyFlush(currentSettings.model === 'tfidf_local' ? 0 : 12);
   });
 
   void loadSettings().then((settings) => {
+    settingsLoaded = true;
     currentSettings = settings;
-    mo.observe(document.body ?? document.documentElement, { childList: true, subtree: true });
-    if (currentSettings.enabled) {
-      scanContainer(document);
-      scheduleClassifyFlush(0);
+    syncActiveAttr(currentSettings.enabled);
+    if (!isActiveForPage()) {
+      cancelAllNonTextReleases();
+      stopAllSkeletons();
+      return;
     }
+    scanContainer(document);
+    scheduleClassifyFlush(0);
   });
 }
 

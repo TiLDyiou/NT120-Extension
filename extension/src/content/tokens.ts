@@ -54,15 +54,93 @@ export const OVERLAY_TOKENS_CSS = `
 `;
 
 export const GLOBAL_BLUR_CSS = `
+  @keyframes nt120-global-skel-pulse {
+    0%, 100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
   .nt120-comment-blurred {
     filter: blur(6px) !important;
     user-select: none !important;
     cursor: pointer !important;
     transition: filter 120ms ease;
   }
+  html[data-nt120-active="1"] ytd-comment-view-model:where(:not([data-nt120-done="1"]):not(.nt120-comment-skeleton)),
+  html[data-nt120-active="1"] ytd-comment-renderer:where(:not([data-nt120-done="1"]):not(.nt120-comment-skeleton)),
+  html[data-nt120-active="1"] div[role="article"]:where(
+    [aria-label*="bình luận" i],
+    [aria-label*="phản hồi" i],
+    [aria-label*="trả lời" i],
+    [aria-label*="comment" i],
+    [aria-label*="reply" i]
+  ):where(:not([aria-label*="tin nhắn" i]):not([aria-label*="message" i]):not([data-nt120-done="1"]):not(.nt120-comment-skeleton)) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  html[data-nt120-active="1"] :is(
+    [data-pagelet*="Chat" i],
+    [data-pagelet*="Messenger" i],
+    [data-pagelet*="MWThread" i],
+    [data-scope="messages_table"],
+    [role="grid"][aria-label*="Tin nhắn" i],
+    [role="grid"][aria-label*="Messages" i],
+    [role="grid"][aria-label*="Cuộc trò chuyện" i],
+    [role="grid"][aria-label*="Conversation" i],
+    [role="region"][aria-label*="Tin nhắn" i],
+    [role="region"][aria-label*="Messages" i],
+    [role="region"][aria-label*="Messenger" i],
+    [role="dialog"][aria-label*="Messenger" i],
+    [role="dialog"][aria-label*="Chat" i],
+    [role="dialog"][aria-label*="Tin nhắn" i],
+    [role="dialog"][aria-label*="Cuộc trò chuyện" i],
+    [role="grid"] [role="row"]
+  ) div[role="article"],
+  html[data-nt120-active="1"] div[role="article"]:is(
+    [data-pagelet*="Chat" i],
+    [data-pagelet*="Messenger" i],
+    [data-pagelet*="MWThread" i],
+    [data-scope="messages_table"]
+  ) {
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .nt120-comment-skeleton {
+    position: relative;
+    overflow: hidden !important;
+  }
+  .nt120-comment-skeleton > :not([data-nt120-skel="1"]) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .nt120-reply-skeleton {
+    position: relative;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .nt120-reply-skeleton::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 116px;
+    height: 11px;
+    border-radius: 9999px;
+    background: rgba(148, 163, 184, 0.24);
+    visibility: visible !important;
+    pointer-events: none !important;
+    animation: nt120-global-skel-pulse 1.2s ease-in-out infinite;
+  }
   @media (prefers-reduced-motion: reduce) {
     .nt120-comment-blurred {
       transition: none !important;
+    }
+    .nt120-reply-skeleton::after {
+      animation: none !important;
+      opacity: 0.75;
     }
   }
 `;

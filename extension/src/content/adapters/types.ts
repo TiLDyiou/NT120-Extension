@@ -3,6 +3,7 @@ export interface ExtractedComment {
   text: string;
   anchorEl: HTMLElement;
   blurEl: HTMLElement;
+  replyToggleEl?: HTMLElement | null;
 }
 
 export interface SiteAdapter {

@@ -23,11 +23,17 @@ export const youtubeAdapter: SiteAdapter = {
       rootEl.querySelector<HTMLElement>('#author-text')?.parentElement ??
       contentEl;
 
+    const replyToggleEl =
+      rootEl
+        .closest('ytd-comment-thread-renderer')
+        ?.querySelector<HTMLElement>('#replies #more-replies') ?? null;
+
     return {
       rootEl,
       text,
       anchorEl,
       blurEl: contentEl,
+      replyToggleEl,
     };
   },
 };

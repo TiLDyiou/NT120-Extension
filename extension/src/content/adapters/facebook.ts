@@ -2,6 +2,8 @@ import type { ExtractedComment, SiteAdapter } from './types';
 
 const COMMENT_ARIA_RE = /(bình luận|phản hồi|trả lời|comment|reply)/i;
 const MESSAGE_ARIA_RE = /(tin nhắn|message)/i;
+const REPLY_TOGGLE_RE =
+  /(xem\s+\d+|xem\s+tất\s+cả|xem\s+thêm|phản hồi|câu trả lời|view\s+\d+|view\s+all|\d+\s+repl)/i;
 const MESSENGER_CONTAINER_SELECTOR = [
   '[data-pagelet*="Chat" i]',
   '[data-pagelet*="Messenger" i]',
@@ -72,6 +74,27 @@ function findPrimaryTextContainer(rootEl: HTMLElement): HTMLElement | null {
   return null;
 }
 
+function matchesReplyToggle(el: Element | null): el is HTMLElement {
+  if (!(el instanceof HTMLElement)) return false;
+  if (el.querySelector('div[role="article"]') !== null) return false;
+  const text = (el.textContent ?? '').trim();
+  return text.length > 0 && text.length <= 80 && REPLY_TOGGLE_RE.test(text);
+}
+
+function findReplyToggleEl(rootEl: HTMLElement): HTMLElement | null {
+  if (matchesReplyToggle(rootEl.nextElementSibling)) {
+    return rootEl.nextElementSibling;
+  }
+  const parent = rootEl.parentElement;
+  if (parent) {
+    const articles = parent.querySelectorAll('div[role="article"]');
+    if (articles.length === 1 && matchesReplyToggle(parent.nextElementSibling)) {
+      return parent.nextElementSibling;
+    }
+  }
+  return null;
+}
+
 export const facebookAdapter: SiteAdapter = {
   id: 'facebook',
   matches(url: URL): boolean {
@@ -99,6 +122,7 @@ export const facebookAdapter: SiteAdapter = {
       text,
       anchorEl,
       blurEl: textEl,
+      replyToggleEl: findReplyToggleEl(rootEl),
     };
   },
 };

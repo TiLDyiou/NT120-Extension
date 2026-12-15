@@ -4,6 +4,8 @@ import type { ClassifyResult, ExtensionSettings, ModelMode } from '../shared/typ
 import { GLOBAL_BLUR_CSS, OVERLAY_TOKENS_CSS } from './tokens';
 
 const HOST_ATTR = 'data-nt120-host';
+const SKEL_HOST_ATTR = 'data-nt120-skel';
+const DONE_ATTR = 'data-nt120-done';
 const BLUR_STYLE_ID = 'nt120-global-blur-style';
 const TIP_PORTAL_ATTR = 'data-nt120-tip-portal';
 const TIP_OFFSET = 6;
@@ -91,19 +93,6 @@ ${OVERLAY_TOKENS_CSS}
   width: calc(var(--nt-dot-size) + 1px);
   height: calc(var(--nt-dot-size) + 1px);
 }
-@keyframes nt120-pulse {
-  0%, 100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
-.skel {
-  background: rgba(148, 163, 184, 0.55);
-  border-color: transparent;
-  animation: nt120-pulse 1.1s ease-in-out infinite;
-}
 .err-dot {
   display: inline-block;
   width: var(--nt-dot-size);
@@ -136,9 +125,71 @@ ${OVERLAY_TOKENS_CSS}
   .eye-btn {
     transition: none;
   }
-  .skel {
+}
+`;
+
+const COMMENT_SKEL_CSS = `
+@keyframes nt120-skel-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.skel-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 4px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  animation: nt120-skel-pulse 1.2s ease-in-out infinite;
+}
+.skel-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.24);
+  flex-shrink: 0;
+}
+.skel-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 2px;
+}
+.skel-line {
+  height: 11px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.24);
+}
+.skel-author {
+  width: 112px;
+}
+.skel-text-1 {
+  width: 88%;
+  max-width: 420px;
+}
+.skel-text-2 {
+  width: 62%;
+  max-width: 300px;
+}
+.skel-meta {
+  width: 92px;
+  height: 10px;
+  margin-top: 2px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel-card {
     animation: none;
-    opacity: 0.6;
+    opacity: 0.75;
   }
 }
 `;
@@ -469,48 +520,73 @@ export function clearOverlay(state: CommentOverlayState): void {
   state.blurEl.removeAttribute('title');
 }
 
-export function renderOverlayLoading(
-  state: CommentOverlayState,
-  model: ModelMode,
-  settings: ExtensionSettings,
+export function markCommentDone(rootEl: HTMLElement): void {
+  rootEl.setAttribute(DONE_ATTR, '1');
+}
+
+export function showCommentSkeleton(
+  rootEl: HTMLElement,
+  replyToggleEl?: HTMLElement | null,
 ): void {
-  if (!settings.enabled || (!settings.showSentimentTag && !settings.showToxicityTag)) {
-    state.tipPayload = undefined;
-    const w = state.shadow.querySelector<HTMLElement>('.wrap');
-    if (w) {
-      hideTooltip(w);
-      w.replaceChildren();
+  ensurePageBlurStyles();
+  rootEl.removeAttribute(DONE_ATTR);
+  rootEl.classList.add('nt120-comment-skeleton');
+
+  const existingSkel = Array.from(rootEl.children).find(
+    (c): c is HTMLElement => c instanceof HTMLElement && c.getAttribute(SKEL_HOST_ATTR) === '1',
+  );
+  if (!existingSkel) {
+    const skelHost = document.createElement('div');
+    skelHost.setAttribute(SKEL_HOST_ATTR, '1');
+    skelHost.style.cssText = 'position: absolute; inset: 0; pointer-events: none; z-index: 10;';
+
+    const shadow = skelHost.attachShadow({ mode: 'open' });
+    const styleEl = document.createElement('style');
+    styleEl.textContent = COMMENT_SKEL_CSS;
+
+    const card = document.createElement('div');
+    card.className = 'skel-card';
+    card.setAttribute('aria-hidden', 'true');
+
+    const avatar = document.createElement('div');
+    avatar.className = 'skel-avatar';
+
+    const body = document.createElement('div');
+    body.className = 'skel-body';
+
+    const author = document.createElement('div');
+    author.className = 'skel-line skel-author';
+    const text1 = document.createElement('div');
+    text1.className = 'skel-line skel-text-1';
+    const text2 = document.createElement('div');
+    text2.className = 'skel-line skel-text-2';
+    const meta = document.createElement('div');
+    meta.className = 'skel-meta';
+
+    body.append(author, text1, text2, meta);
+    card.append(avatar, body);
+    shadow.append(styleEl, card);
+    rootEl.appendChild(skelHost);
+  }
+
+  if (replyToggleEl && !rootEl.contains(replyToggleEl)) {
+    replyToggleEl.classList.add('nt120-reply-skeleton');
+  }
+}
+
+export function clearCommentSkeleton(
+  rootEl: HTMLElement,
+  replyToggleEl?: HTMLElement | null,
+): void {
+  rootEl.setAttribute(DONE_ATTR, '1');
+  rootEl.classList.remove('nt120-comment-skeleton');
+  for (const child of Array.from(rootEl.children)) {
+    if (child instanceof HTMLElement && child.getAttribute(SKEL_HOST_ATTR) === '1') {
+      child.remove();
     }
-    state.host.style.display = 'none';
-    return;
   }
-
-  const wrap = state.shadow.querySelector<HTMLElement>('.wrap');
-  if (!wrap) return;
-  const app = settings.appearance ?? DEFAULT_APPEARANCE;
-  wrap.dataset.size = app.indicatorSize;
-  wrap.dataset.shape = app.indicatorShape;
-  state.host.style.display = 'inline-flex';
-  wrap.replaceChildren();
-  wrap.setAttribute('aria-label', 'Đang phân tích bình luận');
-
-  if (settings.showSentimentTag) {
-    const dot = document.createElement('span');
-    dot.className = 'sent-dot skel';
-    wrap.appendChild(dot);
-  }
-  if (settings.showToxicityTag) {
-    const bar = document.createElement('span');
-    bar.className = 'tox-bar skel';
-    wrap.appendChild(bar);
-  }
-
-  state.tipPayload = {
-    rows: [{ label: 'Đang phân tích...' }],
-    modelLabel: `Model: ${MODEL_LABELS[model]}`,
-  };
-  if (activeTipAnchor === wrap) {
-    showTooltip(wrap, state.tipPayload);
+  if (replyToggleEl) {
+    replyToggleEl.classList.remove('nt120-reply-skeleton');
   }
 }
 
