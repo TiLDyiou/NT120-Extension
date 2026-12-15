@@ -1,0 +1,27 @@
+% DRAW-SPEC
+% message: so sánh Macro-F1 ba chỉ số trên tập challenge; BamiBERT dẫn đầu cả hai trục sau hiệu chỉnh hậu kỳ.
+% reading-order: ba nhóm cột TF-IDF, fastText, BamiBERT; mỗi nhóm gồm Sentiment, Toxicity, Composite.
+% target: 86 mm x 58 mm; chữ >= 8 pt.
+\documentclass[11pt,border=0pt]{standalone}
+\input{../uitlab-figstyle}
+\begin{document}
+\begin{tikzpicture}[lab canvas]
+  \FigCanvas{86}{58}
+  \begin{axis}[lab axis,at={(14mm,13mm)},anchor=south west,width=68mm,height=34mm,
+      ybar,bar width=4.6mm,ymin=0,ymax=0.98,enlarge x limits=0.22,
+      symbolic x coords={TF-IDF,fastText,BamiBERT},xtick=data,
+      ytick={0,0.4,0.8},yticklabels={0,{0,4},{0,8}},ylabel={Macro-F1},
+      axis x line*=bottom,nodes near coords,
+      every node near coord/.append style={font=\fsEight\bfseries,text=lab-ink,
+        /pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=3,
+        /pgf/number format/use comma,rotate=90,anchor=west},
+      legend style={at={(0.5,1.20)},anchor=north,legend columns=3,/tikz/every even column/.append style={column sep=2.2mm}},
+      legend image code/.code={\draw[#1,draw=none] (0cm,-0.08cm) rectangle (0.24cm,0.12cm);}]
+    \addplot[fill=lab-blue,draw=none]   coordinates {(TF-IDF,0.6355) (fastText,0.6439) (BamiBERT,0.6883)};
+    \addplot[fill=lab-teal,draw=none]   coordinates {(TF-IDF,0.6644) (fastText,0.6593) (BamiBERT,0.6792)};
+    \addplot[fill=lab-orange,draw=none] coordinates {(TF-IDF,0.6500) (fastText,0.6516) (BamiBERT,0.6837)};
+    \legend{Sentiment,Toxicity,Composite}
+  \end{axis}
+  \node[note8,anchor=south east] at (84,0.8) {Tập challenge (3.237 câu)};
+\end{tikzpicture}
+\end{document}

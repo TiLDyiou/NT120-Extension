@@ -1,0 +1,42 @@
+% DRAW-SPEC
+% message: từ một bình luận tiếng Việt đầu vào, mô hình dự đoán đồng thời hai trục: 3 mức thái độ và 4 mức độ độc hại tăng dần.
+% reading-order: trái sang phải từ đầu vào rẽ nhánh sang Trục 1 (trên) và Trục 2 (dưới).
+% target: 144 mm x 40 mm; chữ >= 8 pt.
+\documentclass[11pt,border=0pt]{standalone}
+\input{../uitlab-figstyle}
+\begin{document}
+\begin{tikzpicture}[lab canvas,
+    track/.style={draw=#1!55,fill=#1!4,rounded corners=1.4mm,line width=0.6pt,minimum width=108mm,minimum height=17.5mm},
+    sbox/.style={draw=#1!80,fill=white,rounded corners=1mm,line width=0.6pt,text width=30.5mm,minimum width=32.5mm,minimum height=9.5mm,align=center,font=\fsEight,inner sep=0.8mm},
+    tbox/.style={draw=#1!80,fill=white,rounded corners=1mm,line width=0.6pt,text width=23.6mm,minimum width=24.8mm,minimum height=9.5mm,align=center,font=\fsEight,inner sep=0.6mm},
+    tinyflow/.style={-{Stealth[length=1.2mm,width=1.0mm]},line width=0.6pt,draw=lab-grey}]
+  \FigCanvas{144}{40}
+
+  % Đầu vào bên trái
+  \node[card=lab-steel,text width=24.5mm,minimum width=27mm,minimum height=18mm,font=\fsEight,inner sep=1.2mm]
+    (in) at (14.5,20) {\textbf{Đầu vào}\\[3pt]Một bình luận\\tiếng Việt};
+
+  % Hai dải đầu ra bên phải
+  \node[track=lab-blue] (tr1) at (89,30.25) {};
+  \node[head9=lab-blue,anchor=north west] at (36.8,38.1) {Trục 1. Thái độ cảm xúc (Sentiment)};
+  \node[sbox=lab-red]   at (54.5,27.2) {\textbf{\color{lab-red}-1 Tiêu cực}\\chê, phản đối};
+  \node[sbox=lab-steel] at (89.5,27.2) {\textbf{\color{lab-steel}0 Trung tính}\\nêu thông tin};
+  \node[sbox=lab-green] at (124.5,27.2){\textbf{\color{lab-green}+1 Tích cực}\\khen, đồng tình};
+
+  \node[track=lab-teal] (tr2) at (89,9.75) {};
+  \node[head9=lab-teal,anchor=north west] at (36.8,17.6) {Trục 2. Mức độ độc hại (Toxicity)};
+  \node[tbox=lab-blue]   (m0) at (49.2,6.7)  {\textbf{\color{lab-blue}Mức 0}\\Không độc hại};
+  \node[tbox=lab-teal]   (m1) at (75.9,6.7)  {\textbf{\color{lab-teal}Mức 1}\\Thiếu lịch sự};
+  \node[tbox=lab-orange] (m2) at (102.6,6.7) {\textbf{\color{lab-orange}Mức 2}\\Xúc phạm};
+  \node[tbox=lab-red]    (m3) at (129.3,6.7) {\textbf{\color{lab-red}Mức 3}\\Thù ghét, đe dọa};
+  \draw[tinyflow] (m0) -- (m1);
+  \draw[tinyflow] (m1) -- (m2);
+  \draw[tinyflow] (m2) -- (m3);
+
+  % Nhánh rẽ từ đầu vào
+  \coordinate (fk) at (31.5,20);
+  \draw[line width=0.8pt,lab-steel] (in.east) -- (fk);
+  \draw[flow=lab-blue] (fk) |- (tr1.west);
+  \draw[flow=lab-teal] (fk) |- (tr2.west);
+\end{tikzpicture}
+\end{document}

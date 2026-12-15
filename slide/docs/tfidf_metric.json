@@ -1,0 +1,453 @@
+{
+  "schema_version": "1.0",
+  "project": "NT120-TFIDF",
+  "description": "Tổng hợp chính thức toàn bộ kết quả huấn luyện, kiểm định 5-Fold OOF, holdout ablation và Blind Test Challenge của mô hình sản xuất hoàn chỉnh.",
+  "source_files": {
+    "model_artifact": "artifacts/model_pipeline.joblib",
+    "model_metadata": "artifacts/metadata.json",
+    "model_spec": "artifacts/MODEL_SPEC.md",
+    "pipeline_code": "src/step2_train_pipeline.py",
+    "final_training_report": "reports/final_training_report.md",
+    "blind_test_benchmark_report": "reports/blind_test_benchmark_report.md",
+    "holdout_eval_valid_report": "reports/holdout_eval_valid.md",
+    "data_audit_report": "reports/data_audit_report.json"
+  },
+  "official_model": {
+    "name": "Production Model (37k Full Train, max_val)",
+    "artifact_path": "artifacts/model_pipeline.joblib",
+    "file_size_bytes": 30288182,
+    "sha256": "2846420c6d59e33c857b068fdf1412578d8097c1f966131fd90ce6e4ed1c4fce",
+    "data_fingerprint": "d6270dd3342d",
+    "selection_rule": "max_val",
+    "training_sources": [
+      "data/train.csv",
+      "valid_data/valid.csv"
+    ],
+    "pipeline_steps": [
+      "cleaner (MinimalVietnameseCleaner)",
+      "tfidf_pareto (DynamicParetoTfidfExtractor)",
+      "classifier (DualAxisCalibratedClassifier)"
+    ],
+    "label_schema": {
+      "sentiment": {
+        "-1": "Tiêu cực (Negative)",
+        "0": "Trung tính (Neutral)",
+        "1": "Tích cực (Positive)"
+      },
+      "toxicity": {
+        "0": "Không độc hại",
+        "1": "Thiếu lịch sự",
+        "2": "Xúc phạm cá nhân",
+        "3": "Thù ghét/Đe dọa"
+      }
+    },
+    "runtime_environment": {
+      "python": "3.14.10",
+      "scikit_learn": "1.9.1",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1",
+      "joblib": "1.6.0",
+      "hardware": "CPU-only"
+    }
+  },
+  "datasets": {
+    "train_csv_audited": {
+      "path": "data/train.csv",
+      "n_samples": 29474,
+      "sentiment_counts": {
+        "-1": 6070,
+        "0": 14482,
+        "1": 8922
+      },
+      "sentiment_imbalance_ratio": 2.39,
+      "toxicity_counts": {
+        "0": 26082,
+        "1": 2262,
+        "2": 976,
+        "3": 154
+      },
+      "toxicity_imbalance_ratio": 169.36
+    },
+    "valid_csv_holdout": {
+      "path": "valid_data/valid.csv",
+      "n_samples": 7756,
+      "sentiment_counts": {
+        "-1": 1638,
+        "0": 3717,
+        "1": 2401
+      },
+      "toxicity_counts": {
+        "0": 6866,
+        "1": 554,
+        "2": 282,
+        "3": 54
+      }
+    },
+    "full_train_merged_clean": {
+      "sources": [
+        "data/train.csv",
+        "valid_data/valid.csv"
+      ],
+      "n_samples": 37225,
+      "sentiment_counts": {
+        "-1": 7652,
+        "0": 18118,
+        "1": 11455
+      },
+      "toxicity_counts": {
+        "0": 32801,
+        "1": 2745,
+        "2": 1433,
+        "3": 246
+      }
+    },
+    "challenge_blind_test": {
+      "path": "challenge_data/challenge.csv",
+      "n_samples": 3237,
+      "overlap_with_train": 0,
+      "sentiment_counts": {
+        "-1": 1073,
+        "0": 1156,
+        "1": 1008
+      },
+      "sentiment_pct": {
+        "-1": 33.15,
+        "0": 35.71,
+        "1": 31.14
+      },
+      "toxicity_counts": {
+        "0": 2736,
+        "1": 314,
+        "2": 158,
+        "3": 29
+      },
+      "toxicity_pct": {
+        "0": 84.52,
+        "1": 9.7,
+        "2": 4.88,
+        "3": 0.9
+      }
+    }
+  },
+  "training_and_hyperparameters": {
+    "feature_space": {
+      "n_train": 37225,
+      "word_ngram_range": [1, 2],
+      "char_ngram_range": [2, 5],
+      "min_df": 2,
+      "sublinear_tf": true,
+      "v_word_clean": 75855,
+      "v_char_clean": 257769,
+      "v_total_clean": 333624,
+      "pareto_75_raw": 250218,
+      "bound_constraint_1N_to_3N": [37225, 111675],
+      "final_max_features": 111675,
+      "bound_status": "CLAMPED_TO_UPPER_BOUND_3N",
+      "refit_time_sec": 17.04
+    },
+    "best_hyperparameters": {
+      "C_sentiment": 0.22135,
+      "C_toxicity": 0.48012,
+      "alpha_toxicity": 0.0,
+      "toxicity_class_weights": null,
+      "platt_calibration_method": "sigmoid",
+      "platt_calibration_cv_folds": 5,
+      "toxicity_thresholds": [
+        1.0,
+        1.7999999523162842,
+        1.7999999523162842,
+        2.799999952316284
+      ],
+      "toxicity_thresholds_rounded": [1.0, 1.8, 1.8, 2.8]
+    },
+    "best_5fold_cv_records": {
+      "sentiment": {
+        "key": "SENT_C_0.22135",
+        "C": 0.22135,
+        "mean_train_f1": 0.85955,
+        "mean_val_f1": 0.68474,
+        "std_val_f1": 0.0037,
+        "overfit_gap": 0.17481,
+        "penalized_selection_score": 0.59733,
+        "elapsed_sec": 8.64
+      },
+      "toxicity": {
+        "key": "TOX_A_0.0_C_0.48012",
+        "C": 0.48012,
+        "alpha": 0.0,
+        "mean_train_f1": 0.97902,
+        "mean_val_f1": 0.63957,
+        "std_val_f1": 0.0094,
+        "overfit_gap": 0.33944,
+        "penalized_selection_score": 0.46985,
+        "elapsed_sec": 9.52
+      }
+    }
+  },
+  "oof_5fold_results": {
+    "n_samples": 37225,
+    "summary": {
+      "sentiment_macro_f1": 0.6848,
+      "toxicity_macro_f1_raw_argmax": 0.63966,
+      "toxicity_macro_f1_tuned": 0.66798,
+      "toxicity_threshold_net_gain": 0.02832,
+      "combined_macro_f1": 0.67639
+    },
+    "sentiment": {
+      "accuracy": 0.7268,
+      "macro_precision": 0.7204,
+      "macro_recall": 0.6697,
+      "macro_f1": 0.6848,
+      "weighted_precision": 0.725,
+      "weighted_recall": 0.7268,
+      "weighted_f1": 0.7176,
+      "brier_score_loss": 0.13159,
+      "per_class": {
+        "-1": {"precision": 0.6756, "recall": 0.4502, "f1": 0.5403, "support": 7652},
+        "0": {"precision": 0.7205, "recall": 0.8638, "f1": 0.7856, "support": 18118},
+        "1": {"precision": 0.7652, "recall": 0.695, "f1": 0.7284, "support": 11455}
+      }
+    },
+    "toxicity_tuned": {
+      "accuracy": 0.9317,
+      "macro_precision": 0.7823,
+      "macro_recall": 0.6016,
+      "macro_f1": 0.668,
+      "weighted_precision": 0.9246,
+      "weighted_recall": 0.9317,
+      "weighted_f1": 0.925,
+      "brier_score_loss": 0.02784,
+      "per_class": {
+        "0": {"precision": 0.947, "recall": 0.9865, "f1": 0.9663, "support": 32801},
+        "1": {"precision": 0.7677, "recall": 0.5067, "f1": 0.6105, "support": 2745},
+        "2": {"precision": 0.7591, "recall": 0.596, "f1": 0.6677, "support": 1433},
+        "3": {"precision": 0.6555, "recall": 0.3171, "f1": 0.4274, "support": 246}
+      }
+    }
+  },
+  "blind_test_challenge_results": {
+    "dataset": "challenge_data/challenge.csv",
+    "n_samples": 3237,
+    "leaderboard": [
+      {
+        "rank": 1,
+        "model": "Production Model (37k Full Train, max_val)",
+        "artifact_path": "artifacts/model_pipeline.joblib",
+        "n_features": 111675,
+        "sentiment_accuracy": 0.6515,
+        "sentiment_macro_f1": 0.6355,
+        "toxicity_accuracy_tuned": 0.9061,
+        "toxicity_macro_f1_tuned": 0.6644,
+        "toxicity_macro_f1_raw_argmax": 0.5958,
+        "combined_macro_f1": 0.65,
+        "throughput_samples_per_sec": 3356
+      },
+      {
+        "rank": 2,
+        "model": "Train-Only 29k (max_val)",
+        "artifact_path": "artifacts/train_only_max_val/model_pipeline.joblib",
+        "n_features": 88422,
+        "sentiment_accuracy": 0.6426,
+        "sentiment_macro_f1": 0.6253,
+        "toxicity_accuracy_tuned": 0.9064,
+        "toxicity_macro_f1_tuned": 0.6657,
+        "toxicity_macro_f1_raw_argmax": 0.6183,
+        "combined_macro_f1": 0.6455,
+        "throughput_samples_per_sec": 3488
+      },
+      {
+        "rank": 3,
+        "model": "Train-Only 29k (penalized)",
+        "artifact_path": "artifacts/train_only_penalized/model_pipeline.joblib",
+        "n_features": 88422,
+        "sentiment_accuracy": 0.6404,
+        "sentiment_macro_f1": 0.6226,
+        "toxicity_accuracy_tuned": 0.8974,
+        "toxicity_macro_f1_tuned": 0.6393,
+        "toxicity_macro_f1_raw_argmax": 0.6004,
+        "combined_macro_f1": 0.6309,
+        "throughput_samples_per_sec": 3483
+      }
+    ],
+    "production_model_detail": {
+      "combined_macro_f1_tuned": 0.65,
+      "combined_macro_f1_raw_argmax": 0.61565,
+      "sentiment": {
+        "accuracy": 0.6515,
+        "macro_precision": 0.7087,
+        "macro_recall": 0.6464,
+        "macro_f1": 0.6355,
+        "weighted_precision": 0.7049,
+        "weighted_recall": 0.6515,
+        "weighted_f1": 0.6355,
+        "brier_score_loss": 0.15614,
+        "per_class": {
+          "-1": {"precision": 0.8432, "recall": 0.3709, "f1": 0.5152, "support": 1073},
+          "0": {"precision": 0.5657, "recall": 0.8789, "f1": 0.6883, "support": 1156},
+          "1": {"precision": 0.7172, "recall": 0.6895, "f1": 0.7031, "support": 1008}
+        },
+        "confusion_matrix": {
+          "labels": [-1, 0, 1],
+          "matrix": [
+            [398, 506, 169],
+            [35, 1016, 105],
+            [39, 274, 695]
+          ]
+        }
+      },
+      "toxicity_tuned": {
+        "accuracy": 0.9061,
+        "macro_precision": 0.827,
+        "macro_recall": 0.5796,
+        "macro_f1": 0.6644,
+        "weighted_precision": 0.8963,
+        "weighted_recall": 0.9061,
+        "weighted_f1": 0.8917,
+        "brier_score_loss": 0.03881,
+        "macro_f1_net_gain_over_raw_argmax": 0.0686,
+        "benign_false_positive_count": 16,
+        "benign_false_positive_rate": 0.005848,
+        "per_class": {
+          "0": {"precision": 0.9174, "recall": 0.9942, "f1": 0.9542, "support": 2736},
+          "1": {"precision": 0.7607, "recall": 0.3949, "f1": 0.5199, "support": 314},
+          "2": {"precision": 0.8172, "recall": 0.481, "f1": 0.6056, "support": 158},
+          "3": {"precision": 0.8125, "recall": 0.4483, "f1": 0.5778, "support": 29}
+        },
+        "confusion_matrix": {
+          "labels": [0, 1, 2, 3],
+          "matrix": [
+            [2720, 14, 1, 1],
+            [173, 124, 15, 2],
+            [62, 20, 76, 0],
+            [10, 5, 1, 13]
+          ]
+        }
+      },
+      "toxicity_raw_argmax": {
+        "macro_f1": 0.5958,
+        "per_class": {
+          "0": {"precision": 0.906, "recall": 0.9967, "f1": 0.9492, "support": 2736},
+          "1": {"precision": 0.782, "recall": 0.3312, "f1": 0.4653, "support": 314},
+          "2": {"precision": 0.8372, "recall": 0.4557, "f1": 0.5902, "support": 158},
+          "3": {"precision": 0.875, "recall": 0.2414, "f1": 0.3784, "support": 29}
+        }
+      },
+      "oov_and_feature_matrix_stats": {
+        "word_ngrams_total": 47413,
+        "word_ngrams_matched": 20689,
+        "word_ngrams_matched_pct": 43.64,
+        "word_ngrams_oov": 26724,
+        "word_ngrams_oov_pct": 56.36,
+        "char_ngrams_total": 142848,
+        "char_ngrams_matched": 100669,
+        "char_ngrams_matched_pct": 70.47,
+        "char_ngrams_oov": 42179,
+        "char_ngrams_oov_pct": 29.53,
+        "transformed_matrix_shape": [3237, 111675],
+        "matrix_density_pct": 0.2093,
+        "avg_active_features_per_sample": 233.7,
+        "zero_feature_samples": 6,
+        "zero_feature_samples_pct": 0.185
+      },
+      "runtime_performance": {
+        "throughput_samples_per_sec": 3356,
+        "avg_latency_ms": 0.298,
+        "ram_load_steady_mb": 70.86,
+        "ram_load_peak_mb": 94.52
+      },
+      "annotator_subsets": {
+        "An": {
+          "dataset": "challenge_data/An/challenge.csv",
+          "n_samples": 1224,
+          "sentiment_accuracy": 0.8382,
+          "sentiment_macro_f1": 0.7822,
+          "toxicity_accuracy": 0.9567,
+          "toxicity_macro_f1_tuned": 0.5729,
+          "toxicity_macro_f1_raw": 0.5767,
+          "combined_macro_f1": 0.6775
+        },
+        "Dai": {
+          "dataset": "challenge_data/Dai/challenge.csv",
+          "n_samples": 1222,
+          "sentiment_accuracy": 0.5327,
+          "sentiment_macro_f1": 0.5276,
+          "toxicity_accuracy": 0.8691,
+          "toxicity_macro_f1_tuned": 0.4426,
+          "toxicity_macro_f1_raw": 0.4363,
+          "combined_macro_f1": 0.4851
+        },
+        "Huy": {
+          "dataset": "challenge_data/Huy/challenge.csv",
+          "n_samples": 1223,
+          "sentiment_accuracy": 0.8193,
+          "sentiment_macro_f1": 0.7733,
+          "toxicity_accuracy": 0.9387,
+          "toxicity_macro_f1_tuned": 0.5834,
+          "toxicity_macro_f1_raw": 0.5706,
+          "combined_macro_f1": 0.6784
+        }
+      }
+    }
+  },
+  "holdout_valid_ablation": {
+    "dataset": "valid_data/valid.csv",
+    "n_samples": 7756,
+    "note": "Chỉ đánh giá 2 bản train-only (29,474 mẫu) để so sánh luật chọn siêu tham số max_val vs penalized vì mô hình chính thức đã gộp tập valid vào huấn luyện.",
+    "models": {
+      "train_only_max_val": {
+        "artifact_path": "artifacts/train_only_max_val/model_pipeline.joblib",
+        "C_sentiment": 0.22135,
+        "C_toxicity": 0.22135,
+        "alpha_toxicity": 0.0,
+        "sentiment_accuracy": 0.717,
+        "sentiment_macro_f1": 0.6725,
+        "toxicity_accuracy": 0.931,
+        "toxicity_macro_f1_tuned": 0.6503,
+        "toxicity_macro_f1_raw_argmax": 0.621,
+        "combined_macro_f1": 0.6614,
+        "toxicity_per_class_f1": {
+          "0": 0.9657,
+          "1": 0.5829,
+          "2": 0.6575,
+          "3": 0.3951
+        }
+      },
+      "train_only_penalized": {
+        "artifact_path": "artifacts/train_only_penalized/model_pipeline.joblib",
+        "C_sentiment": 0.04705,
+        "C_toxicity": 0.02169,
+        "alpha_toxicity": 0.0,
+        "sentiment_accuracy": 0.71,
+        "sentiment_macro_f1": 0.6632,
+        "toxicity_accuracy": 0.9225,
+        "toxicity_macro_f1_tuned": 0.5976,
+        "toxicity_macro_f1_raw_argmax": 0.5706,
+        "combined_macro_f1": 0.6304,
+        "toxicity_per_class_f1": {
+          "0": 0.9612,
+          "1": 0.4993,
+          "2": 0.5885,
+          "3": 0.3415
+        }
+      }
+    },
+    "max_val_gain_over_penalized": {
+      "sentiment_macro_f1": 0.0093,
+      "toxicity_macro_f1_tuned": 0.0527,
+      "combined_macro_f1": 0.031
+    }
+  },
+  "self_verification_suite": {
+    "status": "7/7 PASS",
+    "tests": {
+      "TEST_01_CLEANER_INTEGRITY": "PASS",
+      "TEST_02_PARETO_BOUNDS": "PASS (max_features=111,675 in [37,225, 111,675])",
+      "TEST_03_PREDICT_DOMAIN": "PASS (Sentiment in {-1, 0, 1}, Toxicity in {0, 1, 2, 3})",
+      "TEST_04_PLATT_CALIBRATION": "PASS (Row probability sums = 1.00000)",
+      "TEST_05_SERIALIZATION": "PASS",
+      "TEST_06_RARE_CLASS_NON_COLLAPSE": "PASS (Toxicity Per-Class F1: C0=0.966, C1=0.610, C2=0.668, C3=0.427)",
+      "TEST_07_OVERALL_MACRO_F1": "PASS (Combined OOF Macro F1 = 0.6764)"
+    }
+  }
+}

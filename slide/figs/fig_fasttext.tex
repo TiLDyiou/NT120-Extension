@@ -1,0 +1,34 @@
+% DRAW-SPEC
+% message: kiến trúc song song Bi-GRU và Conv1D trên biểu diễn subword fastText 300 chiều.
+% reading-order: trái sang phải, phân nhánh song song tại giữa và gộp lại qua Masked Pooling.
+% target: 144 mm x 34 mm; chữ >= 8 pt.
+\documentclass[11pt,border=0pt]{standalone}
+\input{../uitlab-figstyle}
+\begin{document}
+\begin{tikzpicture}[lab canvas,
+    tall/.style={card=#1,text width=22mm,minimum width=23.5mm,minimum height=23mm,font=\fsEight,inner sep=1mm},
+    br/.style={card=#1,text width=29mm,minimum width=31mm,minimum height=11.5mm,font=\fsEight,inner sep=0.9mm}]
+  \FigCanvas{144}{34}
+  \node[tall=lab-steel,text width=20.5mm,minimum width=22mm] (t1) at (12,17)
+    {\textbf{Tách âm tiết}\\[2pt]Giữ dấu xen\\max\_len = 54};
+  \node[tall=lab-blue,text width=23.5mm,minimum width=25mm] (t2) at (40.5,17)
+    {\textbf{Embedding 300d}\\[2pt]24.805 token\\OOV cc.vi.300.bin};
+  \node[br=lab-orange] (t3a) at (74,24.5) {\textbf{Bi-GRU 128$\times$2}\\pack\_padded};
+  \node[br=lab-orange] (t3b) at (74,9.5)  {\textbf{Conv1D k = 2, 3}\\che đệm hai lần};
+  \node[tall=lab-teal,text width=24.5mm,minimum width=26mm] (t4) at (107.5,17)
+    {\textbf{Masked Pooling}\\[2pt]Max + Avg 1.024d\\Linear 64 + ReLU};
+  \node[tall=lab-green,text width=18.5mm,minimum width=20mm] (t5) at (133,17)
+    {\textbf{Hai đầu ra}\\[2pt]$T_{\text{sent}} = 1,47$\\$T_{\text{tox}} = 1,29$};
+
+  \draw[flow=lab-steel] (t1) -- (t2);
+  \coordinate (f1) at (55.5,17);
+  \draw[line width=0.8pt,lab-blue] (t2.east) -- (f1);
+  \draw[flow=lab-blue] (f1) |- (t3a.west);
+  \draw[flow=lab-blue] (f1) |- (t3b.west);
+  \coordinate (m1) at (92,17);
+  \draw[line width=0.8pt,lab-orange] (t3a.east) -| (m1);
+  \draw[line width=0.8pt,lab-orange] (t3b.east) -| (m1);
+  \draw[flow=lab-orange] (m1) -- (t4.west);
+  \draw[flow=lab-teal] (t4) -- (t5);
+\end{tikzpicture}
+\end{document}

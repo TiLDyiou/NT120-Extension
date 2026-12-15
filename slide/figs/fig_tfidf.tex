@@ -1,0 +1,19 @@
+% DRAW-SPEC
+% message: pipeline TF-IDF gồm làm sạch dữ liệu, trích xuất word+char n-gram lọc theo quy tắc Pareto kẹp [N, 3N], tìm C bằng 5-fold CV cho LinearSVC + Platt và nhân ngưỡng Toxicity.
+% reading-order: trái sang phải qua 4 khối bằng nhau.
+% target: 144 mm x 26 mm; chữ >= 8 pt.
+\documentclass[11pt,border=0pt]{standalone}
+\input{../uitlab-figstyle}
+\begin{document}
+\begin{tikzpicture}[lab canvas,
+    st/.style={card=#1,text width=31.5mm,minimum width=33mm,minimum height=21.5mm,font=\fsEight,inner sep=0.75mm}]
+  \FigCanvas{144}{26}
+  \node[st=lab-steel]  (n1) at (17.0,13.0)  {\textbf{Làm sạch dữ liệu}};
+  \node[st=lab-blue]   (n2) at (53.67,13.0) {\textbf{Trích xuất TF-IDF}\\[2pt]Word (1,2) + Char (2,5)\\Số cột Pareto 75\%\\333.624 $\to$ 111.675 cột};
+  \node[st=lab-orange] (n3) at (90.33,13.0) {\textbf{LinearSVC + Platt}\\[2pt]5-fold CV, 12 mức log\\$C \in [0,01;\, 50]$\\$C^* = \arg\max_C \mathrm{F1}_{\mathrm{val}}(C)$};
+  \node[st=lab-green]  (n4) at (127.0,13.0) {\textbf{Quyết định nhãn}\\[2pt]Sentiment argmax\\Tox $\times$ [1; 1,8; 1,8; 2,8]};
+  \draw[flow=lab-steel]  (n1) -- (n2);
+  \draw[flow=lab-blue]   (n2) -- (n3);
+  \draw[flow=lab-orange] (n3) -- (n4);
+\end{tikzpicture}
+\end{document}

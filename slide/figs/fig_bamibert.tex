@@ -1,0 +1,31 @@
+% DRAW-SPEC
+% message: kiến trúc BamiBERT đa nhiệm với tổng hợp đa tầng, hai nhánh riêng và hiệu chỉnh hậu kỳ tau_3 = 0,35.
+% reading-order: trái sang phải, rẽ hai nhánh chuyên biệt rồi hợp nhất đầu ra 5-fold FP32.
+% target: 144 mm x 34 mm; chữ >= 8 pt.
+\documentclass[11pt,border=0pt]{standalone}
+\input{../uitlab-figstyle}
+\begin{document}
+\begin{tikzpicture}[lab canvas,
+    tall/.style={card=#1,text width=26mm,minimum width=27.5mm,minimum height=23mm,font=\fsEight,inner sep=1mm},
+    br/.style={card=#1,text width=30.5mm,minimum width=32mm,minimum height=11.5mm,font=\fsEight,inner sep=0.9mm}]
+  \FigCanvas{144}{34}
+  \node[tall=lab-steel] (b1) at (14.5,17)
+    {\textbf{BamiBERT Encoder}\\[2pt]Dynamic Padding\\max\_len = 256};
+  \node[tall=lab-blue,text width=27mm,minimum width=28.5mm] (b2) at (47.5,17)
+    {\textbf{Tổng hợp đặc trưng}\\[2pt]Multi-Layer Fusion\\Masked Attention};
+  \node[br=lab-orange] (b3a) at (84,24.5) {\textbf{Nhánh Sentiment}\\Label Smoothing};
+  \node[br=lab-orange] (b3b) at (84,9.5)  {\textbf{Nhánh Toxicity}\\Logit-Adjusted CE};
+  \node[tall=lab-green,text width=34.5mm,minimum width=36mm] (b4) at (125,17)
+    {\textbf{5-Fold FP32 ONNX}\\[2pt]Hậu kỳ $\tau_3 = 0,35$\\$\text{bias}_3 = -3,2627$};
+
+  \draw[flow=lab-steel] (b1) -- (b2);
+  \coordinate (f1) at (64.5,17);
+  \draw[line width=0.8pt,lab-blue] (b2.east) -- (f1);
+  \draw[flow=lab-blue] (f1) |- (b3a.west);
+  \draw[flow=lab-blue] (f1) |- (b3b.west);
+  \coordinate (m1) at (103,17);
+  \draw[line width=0.8pt,lab-orange] (b3a.east) -| (m1);
+  \draw[line width=0.8pt,lab-orange] (b3b.east) -| (m1);
+  \draw[flow=lab-orange] (m1) -- (b4.west);
+\end{tikzpicture}
+\end{document}

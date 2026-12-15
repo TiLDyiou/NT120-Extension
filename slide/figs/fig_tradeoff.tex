@@ -1,0 +1,31 @@
+% DRAW-SPEC
+% message: đánh đổi giữa dung lượng mô hình trên đĩa, bộ nhớ RAM và điểm Composite Macro-F1.
+% reading-order: trái là đồ thị Composite theo dung lượng (thang log); phải là thẻ thông số tài nguyên đo thực tế khi suy luận.
+% target: 144 mm x 45 mm; chữ >= 8 pt.
+\documentclass[11pt,border=0pt]{standalone}
+\input{../uitlab-figstyle}
+\begin{document}
+\begin{tikzpicture}[lab canvas,
+    sp/.style={card=#1,text width=62mm,minimum width=65mm,minimum height=11.5mm,font=\fsEight,inner sep=1.2mm,align=left}]
+  \FigCanvas{144}{45}
+  \begin{semilogxaxis}[lab axis,at={(15mm,11mm)},anchor=south west,width=53mm,height=28mm,
+      xmin=10,xmax=5000,ymin=0.635,ymax=0.695,
+      xtick={18,55,2000},xticklabels={18 MB,55 MB,2 GB},
+      ytick={0.64,0.66,0.68},yticklabels={{0,64},{0,66},{0,68}},
+      ylabel={Composite F1},xlabel={Dung lượng gói triển khai},
+      grid=both]
+    \addplot[dashed,lab-grey,line width=0.8pt] coordinates {(18,0.6500) (55,0.6516) (2000,0.6837)};
+    \addplot[only marks,mark=*,mark size=2.6pt,lab-blue]   coordinates {(18,0.6500)};
+    \addplot[only marks,mark=*,mark size=2.6pt,lab-teal]   coordinates {(55,0.6516)};
+    \addplot[only marks,mark=*,mark size=2.6pt,lab-orange] coordinates {(2000,0.6837)};
+    \node[lab8,anchor=north west,text=lab-blue]   at (axis cs:14,0.6485) {\textbf{TF-IDF} 0,650};
+    \node[lab8,anchor=south west,text=lab-teal]   at (axis cs:62,0.653)  {\textbf{fastText} 0,652};
+    \node[lab8,anchor=east,text=lab-orange]       at (axis cs:1450,0.684){\textbf{BamiBERT} 0,684};
+  \end{semilogxaxis}
+
+  \node[head9=lab-navy,anchor=south west] at (77,41) {Tài nguyên đo thực tế khi suy luận};
+  \node[sp=lab-blue]   at (110,33.5) {\textbf{\color{lab-blue}TF-IDF}\\[1pt]Đĩa 18 MB, RAM 18 MB, độ trễ 2,93 ms};
+  \node[sp=lab-teal]   at (110,20.0) {\textbf{\color{lab-teal}fastText}\\[1pt]Đĩa 55 MB, RSS nền 82 MB, độ trễ 1,97 ms};
+  \node[sp=lab-orange] at (110,6.5)  {\textbf{\color{lab-orange}BamiBERT}\\[1pt]Đĩa 2,0 GB, RSS 1,78 GB, nạp lạnh 2,64 s};
+\end{tikzpicture}
+\end{document}

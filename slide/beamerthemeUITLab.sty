@@ -1,8 +1,6 @@
 % =====================================================================
-%  beamerthemeUITLab.sty -- theme slide cho nhóm nghiên cứu
-%  UIT - ĐHQG-HCM. Cùng hệ thiết kế với bộ slide NT120 (2026-2027):
-%  dải tiêu đề xanh có logo ĐHQG-HCM và UIT, chân trang có tên nhóm,
-%  người trình bày và số trang. Biên dịch bằng XeLaTeX.
+%  beamerthemeUITLab.sty -- theme slide cho đồ án UIT - ĐHQG-HCM
+%  Biên dịch bằng XeLaTeX.
 % =====================================================================
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamerthemeUITLab}[2026/10/07 UIT research group theme]
@@ -14,7 +12,7 @@
 \RequirePackage{fontawesome5}
 
 \input{uitlab-palette}
-\newif\iflab@inv   % true: đang vẽ trên nền tối (ô giữ chỗ \ph giữ màu chữ)
+\newif\iflab@inv
 
 % ---------------------------------------------------------------- màu, font
 \setbeamercolor{normal text}{fg=lab-ink,bg=white}
@@ -39,7 +37,7 @@
 \setlength{\leftmargini}{1.4em}
 \setlength{\leftmarginii}{1.2em}
 
-% họa tiết mạng (trang bìa, trang phần, trang kết)
+% họa tiết mạng (trang bìa, trang kết)
 \newcommand{\lab@netmotif}[3]{%
   \begin{scope}[shift={#1},opacity=#3]
     \foreach \y in {0.0,0.9,1.8,2.7}{\foreach \z in {0.45,1.35,2.25}{
@@ -65,28 +63,20 @@
     \node[fill=white,inner sep=2pt,anchor=north east] at (current page.north east)
       {\includegraphics[height=0.95cm]{uit_small.png}};
     \node[anchor=center,text=white,font=\usebeamerfont{frametitle},
-          text width=11.2cm,align=center,inner sep=0pt]
-      at ($(current page.north)+(0,-0.52cm)$)
+          text width=11.4cm,align=center,inner sep=0pt]
+      at ($(current page.north)+(0,-0.525cm)$)
       {\lab@invtrue\strut\insertframetitle\ifx\insertframesubtitle\@empty\else
-       \\[-1pt]{\usebeamerfont{framesubtitle}\color{white!88!lab-blue}\insertframesubtitle}\fi};
+       \\[1pt]{\usebeamerfont{framesubtitle}\color{white!88!lab-blue}\insertframesubtitle}\fi};
   \end{tikzpicture}%
-  \vspace*{0.78cm}%
+  \vspace*{0.86cm}%
 }
 
-% ---------------------------------------------------------------- chân trang
+% ---------------------------------------------------------------- chân trang tối giản (chỉ số trang)
 \setbeamertemplate{footline}{%
-  \lab@invtrue
   \begin{tikzpicture}[remember picture,overlay]
-    \node[anchor=south west,fill=lab-navy,text=white,rounded corners=1.2mm,inner xsep=4pt,
-          inner ysep=2pt,font=\fontsize{6.5}{7.5}\selectfont\bfseries]
-      at ($(current page.south west)+(0.25,0.11)$) {\faUsers\ \groupshort};
-    \fill[left color=lab-sky,right color=lab-steel,rounded corners=0.25cm]
-      ($(current page.south east)+(-8.4,0)$) rectangle ($(current page.south east)+(-1.25,0.46)$);
-    \node[text=white,font=\fontsize{6.8}{8}\selectfont\bfseries,anchor=center,text width=7cm,align=center]
-      at ($(current page.south east)+(-4.82,0.23)$) {\presenter{} · \talkshort};
-    \fill[lab-line!70] ($(current page.south east)+(-1.25,0)$) rectangle ($(current page.south east)+(0,0.46)$);
-    \node[font=\fontsize{7.5}{9}\selectfont\bfseries,text=lab-navy] at ($(current page.south east)+(-0.625,0.23)$)
-      {\insertframenumber/\inserttotalframenumber};
+    \node[anchor=south east,font=\fontsize{7.5}{9}\selectfont\bfseries,text=lab-grey]
+      at ($(current page.south east)+(-0.62,0.18)$)
+      {\insertframenumber\,/\,\inserttotalframenumber};
   \end{tikzpicture}%
 }
 
@@ -107,21 +97,19 @@
     \draw[lab-grey!60,line width=0.6pt] ($(L2.west)+(-0.25,-0.3)$) -- ++(0,0.6);
     \node[anchor=east,inner sep=0pt] at ($(L2.west)+(-0.5,0)$)
       {\includegraphics[height=0.95cm]{vnuhcm_logo.png}};
-    % tên bài, loại bài, phụ đề
+    % tên bài, phụ đề
     \node[anchor=east,align=right,text width=11.4cm,font=\LARGE\bfseries,text=lab-navy] (TT)
-      at ($(current page.east)+(-0.6,0.45)$) {\inserttitle};
-    \node[anchor=south east,align=right,text width=11cm,font=\small\bfseries,text=lab-grey]
-      at ($(TT.north east)+(0,0.08)$) {\groupname\ \textcolor{lab-line}{|}\ \talktype};
-    \node[anchor=north east,align=right,text width=10.5cm,font=\small,text=lab-blue]
-      at ($(TT.south east)+(0,-0.12)$) {\insertsubtitle};
-    % thẻ thông tin
-    \node[anchor=south east,fill=white,draw=lab-line,rounded corners=0.3cm,inner xsep=10pt,inner ysep=4pt,
-          font=\footnotesize,text=lab-navy,align=left,text width=11.4cm]
-      at ($(current page.south east)+(-0.6,0.5)$)
-      {\faUser\ \ \textbf{\presenter} \quad\textcolor{lab-grey}{|}\quad \faUserTie\ \ GVHD: \advisor\\[1pt]
-       \faCalendar*[regular]\ \ \talkvenue, \talkdate \quad\textcolor{lab-grey}{|}\quad \faUniversity\ \ \groupunit};
-    \node[anchor=south west,circle,fill=lab-navy,text=white,minimum size=1.35cm,font=\Large]
-      at ($(current page.south west)+(0.75,0.62)$) {\talkicon};
+      at ($(current page.east)+(-0.6,0.95)$) {\inserttitle};
+    \node[anchor=north east,align=right,text width=10.8cm,font=\normalsize,text=lab-blue]
+      at ($(TT.south east)+(0,-0.20)$) {\insertsubtitle};
+    % thẻ thông tin sinh viên + GVHD
+    \node[anchor=south east,fill=white,draw=lab-line,rounded corners=0.3cm,inner xsep=11pt,inner ysep=7.5pt,
+          font=\footnotesize,text=lab-navy,align=left,text width=11.6cm]
+      at ($(current page.south east)+(-0.6,0.55)$)
+      {\textbf{Sinh viên thực hiện}\\[3pt]
+       Trầm Tính Ân (24520074), Nguyễn Đức Đại (24520245)\\[2pt]
+       Đinh Võ Gia Huy (24520656)\\[6pt]
+       \textbf{GVHD}\ \ \advisor};
   \end{tikzpicture}%
 }
 
@@ -138,11 +126,8 @@
       at ($(current page.west)+(1.0,0.55)$) {#1};
     \node[anchor=north west,text width=10.5cm,font=\LARGE\bfseries,text=white]
       at ($(current page.west)+(1.05,-0.55)$) {#2};
-    \node[anchor=south west,font=\scriptsize,text=white!70]
-      at ($(current page.south west)+(1.05,0.5)$) {\groupname\ · \talkshort};
   \end{tikzpicture}
   \end{frame}}}
-% \partsection{01}{Phương pháp}: trang phần + mục lục
 \newcommand{\partsection}[2]{\section{#2}\lab@sectionpage{#1}{#2}}
 
 % ---------------------------------------------------------------- mục lục
