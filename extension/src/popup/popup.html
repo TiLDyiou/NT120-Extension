@@ -147,13 +147,15 @@
             <label class="inline-label-sm" for="accentColorInput">Màu giao diện</label>
             <span class="swatch-pair">
               <span class="hex-code" id="accentHexText">#0369A1</span>
-              <input
-                type="color"
+              <button
+                type="button"
                 class="color-swatch"
                 id="accentColorInput"
-                value="#0369A1"
+                data-color-target="accent"
+                data-color-label="Màu giao diện"
                 aria-label="Chọn màu giao diện"
-              />
+                aria-expanded="false"
+              ></button>
             </span>
           </div>
 
@@ -223,69 +225,115 @@
           <div class="inline-row">
             <span class="inline-label-sm">Thái độ</span>
             <span class="swatch-group">
-              <input
-                type="color"
+              <button
+                type="button"
                 class="color-swatch"
                 id="colorSentNeg"
-                value="#DC2626"
+                data-color-target="sentNeg"
+                data-color-label="Thái độ · Tiêu cực"
                 title="Tiêu cực (-1)"
                 aria-label="Màu thái độ tiêu cực"
-              />
-              <input
-                type="color"
+                aria-expanded="false"
+              ></button>
+              <button
+                type="button"
                 class="color-swatch"
                 id="colorSentNeu"
-                value="#64748B"
+                data-color-target="sentNeu"
+                data-color-label="Thái độ · Trung tính"
                 title="Trung tính (0)"
                 aria-label="Màu thái độ trung tính"
-              />
-              <input
-                type="color"
+                aria-expanded="false"
+              ></button>
+              <button
+                type="button"
                 class="color-swatch"
                 id="colorSentPos"
-                value="#15803D"
+                data-color-target="sentPos"
+                data-color-label="Thái độ · Tích cực"
                 title="Tích cực (+1)"
                 aria-label="Màu thái độ tích cực"
-              />
+                aria-expanded="false"
+              ></button>
             </span>
           </div>
 
           <div class="inline-row">
             <span class="inline-label-sm">Độc hại</span>
             <span class="swatch-group">
-              <input
-                type="color"
+              <button
+                type="button"
                 class="color-swatch"
                 id="colorTox0"
-                value="#0D9488"
+                data-color-target="tox0"
+                data-color-label="Độc hại · Mức 0"
                 title="T0: Không độc hại"
                 aria-label="Màu độc hại mức T0"
-              />
-              <input
-                type="color"
+                aria-expanded="false"
+              ></button>
+              <button
+                type="button"
                 class="color-swatch"
                 id="colorTox1"
-                value="#B57C00"
+                data-color-target="tox1"
+                data-color-label="Độc hại · Mức 1"
                 title="T1: Thiếu lịch sự"
                 aria-label="Màu độc hại mức T1"
-              />
-              <input
-                type="color"
+                aria-expanded="false"
+              ></button>
+              <button
+                type="button"
                 class="color-swatch"
                 id="colorTox2"
-                value="#D95300"
+                data-color-target="tox2"
+                data-color-label="Độc hại · Mức 2"
                 title="T2: Xúc phạm"
                 aria-label="Màu độc hại mức T2"
-              />
-              <input
-                type="color"
+                aria-expanded="false"
+              ></button>
+              <button
+                type="button"
                 class="color-swatch"
                 id="colorTox3"
-                value="#E11D48"
+                data-color-target="tox3"
+                data-color-label="Độc hại · Mức 3"
                 title="T3: Thù ghét / Đe dọa"
                 aria-label="Màu độc hại mức T3"
-              />
+                aria-expanded="false"
+              ></button>
             </span>
+          </div>
+
+          <div class="color-picker-panel" id="colorPickerPanel" hidden>
+            <div class="cp-header">
+              <span class="cp-title" id="cpTitle">Màu giao diện</span>
+              <button type="button" class="cp-close" id="cpCloseBtn">Xong</button>
+            </div>
+            <div class="cp-sv" id="cpSv">
+              <span class="cp-sv-thumb" id="cpSvThumb"></span>
+            </div>
+            <input
+              type="range"
+              class="cp-hue"
+              id="cpHue"
+              min="0"
+              max="360"
+              value="201"
+              aria-label="Sắc độ"
+            />
+            <div class="cp-presets" id="cpPresets"></div>
+            <div class="cp-footer">
+              <span class="cp-preview" id="cpPreview" aria-hidden="true"></span>
+              <input
+                type="text"
+                class="input mono cp-hex-input"
+                id="cpHexInput"
+                maxlength="7"
+                spellcheck="false"
+                autocomplete="off"
+                aria-label="Mã màu hex"
+              />
+            </div>
           </div>
 
           <div class="appearance-footer">

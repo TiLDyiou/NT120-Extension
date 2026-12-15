@@ -31,6 +31,7 @@ const showSentimentCheck = document.getElementById('showSentimentCheck') as HTML
 const showToxicityCheck = document.getElementById('showToxicityCheck') as HTMLInputElement;
 const blurThresholdSelect = document.getElementById('blurThresholdSelect') as HTMLSelectElement;
 
+const appearanceDetails = document.getElementById('appearanceDetails') as HTMLDetailsElement;
 const themeSummaryText = document.getElementById('themeSummaryText') as HTMLElement;
 const themeRadios = Array.from(
   document.querySelectorAll<HTMLInputElement>('input[name="theme"]'),
@@ -41,18 +42,33 @@ const sizeRadios = Array.from(
 const shapeRadios = Array.from(
   document.querySelectorAll<HTMLInputElement>('input[name="indicatorShape"]'),
 );
-const accentColorInput = document.getElementById('accentColorInput') as HTMLInputElement;
+const accentColorInput = document.getElementById('accentColorInput') as HTMLButtonElement;
 const accentHexText = document.getElementById('accentHexText') as HTMLElement;
 const resetAppearanceBtn = document.getElementById('resetAppearanceBtn') as HTMLButtonElement;
 
-const indicatorColorInputs: Array<[HTMLInputElement, keyof IndicatorColors]> = [
-  [document.getElementById('colorSentNeg') as HTMLInputElement, 'sentNeg'],
-  [document.getElementById('colorSentNeu') as HTMLInputElement, 'sentNeu'],
-  [document.getElementById('colorSentPos') as HTMLInputElement, 'sentPos'],
-  [document.getElementById('colorTox0') as HTMLInputElement, 'tox0'],
-  [document.getElementById('colorTox1') as HTMLInputElement, 'tox1'],
-  [document.getElementById('colorTox2') as HTMLInputElement, 'tox2'],
-  [document.getElementById('colorTox3') as HTMLInputElement, 'tox3'],
+const colorPickerPanel = document.getElementById('colorPickerPanel') as HTMLElement;
+const cpTitle = document.getElementById('cpTitle') as HTMLElement;
+const cpCloseBtn = document.getElementById('cpCloseBtn') as HTMLButtonElement;
+const cpSv = document.getElementById('cpSv') as HTMLElement;
+const cpSvThumb = document.getElementById('cpSvThumb') as HTMLElement;
+const cpHue = document.getElementById('cpHue') as HTMLInputElement;
+const cpPresets = document.getElementById('cpPresets') as HTMLElement;
+const cpPreview = document.getElementById('cpPreview') as HTMLElement;
+const cpHexInput = document.getElementById('cpHexInput') as HTMLInputElement;
+
+const indicatorColorInputs: Array<[HTMLButtonElement, keyof IndicatorColors]> = [
+  [document.getElementById('colorSentNeg') as HTMLButtonElement, 'sentNeg'],
+  [document.getElementById('colorSentNeu') as HTMLButtonElement, 'sentNeu'],
+  [document.getElementById('colorSentPos') as HTMLButtonElement, 'sentPos'],
+  [document.getElementById('colorTox0') as HTMLButtonElement, 'tox0'],
+  [document.getElementById('colorTox1') as HTMLButtonElement, 'tox1'],
+  [document.getElementById('colorTox2') as HTMLButtonElement, 'tox2'],
+  [document.getElementById('colorTox3') as HTMLButtonElement, 'tox3'],
+];
+
+const allColorButtons: HTMLButtonElement[] = [
+  accentColorInput,
+  ...indicatorColorInputs.map(([btn]) => btn),
 ];
 
 const serverDetails = document.getElementById('serverDetails') as HTMLDetailsElement;
@@ -91,7 +107,123 @@ function computeOnAccent(hex: string): string {
   return lum > 0.45 ? '#0F172A' : '#FFFFFF';
 }
 
-function applyAppearanceToDom(app: AppearanceSettings): void {
+type ColorTarget = 'accent' | keyof IndicatorColors;
+
+const ACCENT_PRESETS = [
+  '#0369A1',
+  '#2563EB',
+  '#7C3AED',
+  '#0D9488',
+  '#15803D',
+  '#D97706',
+  '#DC2626',
+  '#E11D48',
+];
+const INDICATOR_PRESETS = [
+  '#DC2626',
+  '#64748B',
+  '#15803D',
+  '#0D9488',
+  '#B57C00',
+  '#D95300',
+  '#E11D48',
+  '#2563EB',
+];
+
+let activeColorTarget: ColorTarget | null = null;
+let activeColorButton: HTMLButtonElement | null = null;
+let pickerState = { h: 201, s: 0.98, v: 0.63 };
+let draggingSv = false;
+
+function hexToHsv(hex: string): { h: number; s: number; v: number } {
+  const clean = hex.trim().replace(/^#/, '');
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { h: 201, s: 0.98, v: 0.63 };
+  const r = parseInt(clean.slice(0, 2), 16) / 255;
+  const g = parseInt(clean.slice(2, 4), 16) / 255;
+  const b = parseInt(clean.slice(4, 6), 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  const v = max;
+  const s = max === 0 ? 0 : d / max;
+  let h = 0;
+  if (d !== 0) {
+    if (max === r) h = 60 * (((g - b) / d) % 6);
+    else if (max === g) h = 60 * ((b - r) / d + 2);
+    else h = 60 * ((r - g) / d + 4);
+    if (h < 0) h += 360;
+  }
+  return { h, s, v };
+}
+
+function hsvToHex(h: number, s: number, v: number): string {
+  const hue = ((h % 360) + 360) % 360;
+  const sat = Math.max(0, Math.min(1, s));
+  const val = Math.max(0, Math.min(1, v));
+  const c = val * sat;
+  const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
+  const m = val - c;
+  const sector = Math.floor(hue / 60);
+  const rgb = [
+    [c, x, 0],
+    [x, c, 0],
+    [0, c, x],
+    [0, x, c],
+    [x, 0, c],
+    [c, 0, x],
+  ][sector] ?? [c, 0, x];
+  return (
+    '#' +
+    rgb
+      .map((n) =>
+        Math.round((n + m) * 255)
+          .toString(16)
+          .padStart(2, '0')
+          .toUpperCase(),
+      )
+      .join('')
+  );
+}
+
+function parseHexInput(raw: string): string | null {
+  const cleaned = raw.trim().replace(/^#/, '');
+  return /^[0-9a-fA-F]{6}$/.test(cleaned) ? `#${cleaned.toUpperCase()}` : null;
+}
+
+function getTargetHex(target: ColorTarget): string {
+  return (
+    target === 'accent' ? latestAppearance.accentColor : latestAppearance.colors[target]
+  ).toUpperCase();
+}
+
+function setTargetHex(target: ColorTarget, hex: string): void {
+  const upper = hex.toUpperCase();
+  if (target === 'accent') {
+    latestAppearance = { ...latestAppearance, accentColor: upper };
+  } else {
+    latestAppearance = {
+      ...latestAppearance,
+      colors: { ...latestAppearance.colors, [target]: upper },
+    };
+  }
+}
+
+function syncPickerUi(hex: string, syncHexField: boolean): void {
+  const upper = hex.toUpperCase();
+  cpSv.style.setProperty('--cp-hue', String(Math.round(pickerState.h)));
+  cpSvThumb.style.left = `${(pickerState.s * 100).toFixed(2)}%`;
+  cpSvThumb.style.top = `${((1 - pickerState.v) * 100).toFixed(2)}%`;
+  cpHue.value = String(Math.round(pickerState.h));
+  cpPreview.style.setProperty('--preview-color', upper);
+  if (syncHexField && document.activeElement !== cpHexInput) {
+    cpHexInput.value = upper;
+  }
+  for (const presetBtn of Array.from(cpPresets.querySelectorAll<HTMLButtonElement>('.cp-preset'))) {
+    presetBtn.classList.toggle('is-selected', presetBtn.dataset.hex === upper);
+  }
+}
+
+function applyAppearanceToDom(app: AppearanceSettings, syncHexField = true): void {
   const root = document.documentElement;
   root.dataset.theme = app.theme;
   root.dataset.indicatorSize = app.indicatorSize;
@@ -114,13 +246,12 @@ function applyAppearanceToDom(app: AppearanceSettings): void {
   for (const r of sizeRadios) r.checked = r.value === app.indicatorSize;
   for (const r of shapeRadios) r.checked = r.value === app.indicatorShape;
 
-  if (document.activeElement !== accentColorInput) {
-    accentColorInput.value = app.accentColor.toLowerCase();
+  accentColorInput.style.setProperty('--swatch-color', app.accentColor);
+  for (const [btn, key] of indicatorColorInputs) {
+    btn.style.setProperty('--swatch-color', app.colors[key]);
   }
-  for (const [input, key] of indicatorColorInputs) {
-    if (document.activeElement !== input) {
-      input.value = app.colors[key].toLowerCase();
-    }
+  if (!colorPickerPanel.hidden && activeColorTarget) {
+    syncPickerUi(getTargetHex(activeColorTarget), syncHexField);
   }
 }
 
@@ -298,46 +429,190 @@ for (const radio of shapeRadios) {
   });
 }
 
-accentColorInput.addEventListener('input', () => {
-  latestAppearance = {
-    ...latestAppearance,
-    accentColor: accentColorInput.value.toUpperCase(),
-  };
-  applyAppearanceToDom(latestAppearance);
-});
-
-accentColorInput.addEventListener('change', () => {
-  latestAppearance = {
-    ...latestAppearance,
-    accentColor: accentColorInput.value.toUpperCase(),
-  };
-  applyAppearanceToDom(latestAppearance);
-  void updateSettings({ appearance: latestAppearance });
-});
-
-for (const [input, key] of indicatorColorInputs) {
-  input.addEventListener('input', () => {
-    latestAppearance = {
-      ...latestAppearance,
-      colors: { ...latestAppearance.colors, [key]: input.value.toUpperCase() },
-    };
-    applyAppearanceToDom(latestAppearance);
-  });
-  input.addEventListener('change', () => {
-    latestAppearance = {
-      ...latestAppearance,
-      colors: { ...latestAppearance.colors, [key]: input.value.toUpperCase() },
-    };
-    applyAppearanceToDom(latestAppearance);
+function applyColorChange(hex: string, persist: boolean, syncHexField = true): void {
+  if (!activeColorTarget) return;
+  setTargetHex(activeColorTarget, hex);
+  applyAppearanceToDom(latestAppearance, syncHexField);
+  if (persist) {
     void updateSettings({ appearance: latestAppearance });
-  });
+  }
 }
+
+function renderPresets(target: ColorTarget): void {
+  const palette = target === 'accent' ? ACCENT_PRESETS : INDICATOR_PRESETS;
+  const frag = document.createDocumentFragment();
+  for (const hex of palette) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cp-preset';
+    btn.dataset.hex = hex;
+    btn.title = hex;
+    btn.setAttribute('aria-label', `Chọn màu ${hex}`);
+    btn.style.setProperty('--preset-color', hex);
+    frag.appendChild(btn);
+  }
+  cpPresets.replaceChildren(frag);
+}
+
+function closeColorPicker(restoreFocus = false): void {
+  if (colorPickerPanel.hidden) return;
+  colorPickerPanel.hidden = true;
+  const prevBtn = activeColorButton;
+  if (prevBtn) {
+    prevBtn.classList.remove('is-active');
+    prevBtn.setAttribute('aria-expanded', 'false');
+  }
+  activeColorTarget = null;
+  activeColorButton = null;
+  draggingSv = false;
+  if (restoreFocus && prevBtn) {
+    prevBtn.focus();
+  }
+}
+
+function openColorPicker(btn: HTMLButtonElement): void {
+  const target = btn.dataset.colorTarget as ColorTarget | undefined;
+  if (!target) return;
+  if (activeColorButton === btn && !colorPickerPanel.hidden) {
+    closeColorPicker(false);
+    return;
+  }
+
+  if (activeColorButton) {
+    activeColorButton.classList.remove('is-active');
+    activeColorButton.setAttribute('aria-expanded', 'false');
+  }
+
+  btn.closest('.inline-row')?.insertAdjacentElement('afterend', colorPickerPanel);
+  activeColorTarget = target;
+  activeColorButton = btn;
+  btn.classList.add('is-active');
+  btn.setAttribute('aria-expanded', 'true');
+
+  cpTitle.textContent = btn.dataset.colorLabel ?? 'Chọn màu';
+  const currentHex = getTargetHex(target);
+  pickerState = hexToHsv(currentHex);
+  renderPresets(target);
+  colorPickerPanel.hidden = false;
+  syncPickerUi(currentHex, true);
+  cpHexInput.value = currentHex;
+  colorPickerPanel.scrollIntoView({ block: 'nearest' });
+}
+
+function updateFromSvPointer(ev: PointerEvent, persist: boolean): void {
+  const rect = cpSv.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  pickerState.s = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+  pickerState.v = Math.max(0, Math.min(1, 1 - (ev.clientY - rect.top) / rect.height));
+  applyColorChange(hsvToHex(pickerState.h, pickerState.s, pickerState.v), persist);
+}
+
+for (const btn of allColorButtons) {
+  btn.addEventListener('click', () => openColorPicker(btn));
+}
+
+cpSv.addEventListener('pointerdown', (ev) => {
+  if (ev.button !== 0 || !activeColorTarget) return;
+  draggingSv = true;
+  cpSv.setPointerCapture(ev.pointerId);
+  updateFromSvPointer(ev, false);
+});
+
+cpSv.addEventListener('pointermove', (ev) => {
+  if (!draggingSv || !activeColorTarget) return;
+  updateFromSvPointer(ev, false);
+});
+
+cpSv.addEventListener('pointerup', (ev) => {
+  if (!draggingSv || !activeColorTarget) return;
+  draggingSv = false;
+  updateFromSvPointer(ev, true);
+});
+
+cpSv.addEventListener('pointercancel', () => {
+  if (!draggingSv || !activeColorTarget) return;
+  draggingSv = false;
+  applyColorChange(getTargetHex(activeColorTarget), true);
+});
+
+cpHue.addEventListener('input', () => {
+  pickerState.h = Number(cpHue.value);
+  applyColorChange(hsvToHex(pickerState.h, pickerState.s, pickerState.v), false);
+});
+
+cpHue.addEventListener('change', () => {
+  pickerState.h = Number(cpHue.value);
+  applyColorChange(hsvToHex(pickerState.h, pickerState.s, pickerState.v), true);
+});
+
+cpPresets.addEventListener('click', (ev) => {
+  const btn = (ev.target as HTMLElement | null)?.closest<HTMLButtonElement>('.cp-preset');
+  const hex = btn?.dataset.hex;
+  if (!hex || !activeColorTarget) return;
+  const hsv = hexToHsv(hex);
+  if (hsv.s > 0) pickerState.h = hsv.h;
+  pickerState.s = hsv.s;
+  pickerState.v = hsv.v;
+  applyColorChange(hex, true);
+});
+
+cpHexInput.addEventListener('input', () => {
+  const hex = parseHexInput(cpHexInput.value);
+  if (!hex || !activeColorTarget) return;
+  const hsv = hexToHsv(hex);
+  if (hsv.s > 0) pickerState.h = hsv.h;
+  pickerState.s = hsv.s;
+  pickerState.v = hsv.v;
+  applyColorChange(hex, false, false);
+});
+
+function commitHexInput(): void {
+  if (!activeColorTarget) return;
+  const hex = parseHexInput(cpHexInput.value);
+  if (hex) {
+    const hsv = hexToHsv(hex);
+    if (hsv.s > 0) pickerState.h = hsv.h;
+    pickerState.s = hsv.s;
+    pickerState.v = hsv.v;
+    cpHexInput.value = hex;
+    applyColorChange(hex, true);
+  } else {
+    cpHexInput.value = getTargetHex(activeColorTarget);
+  }
+}
+
+cpHexInput.addEventListener('change', commitHexInput);
+cpHexInput.addEventListener('blur', commitHexInput);
+cpHexInput.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Enter') {
+    ev.preventDefault();
+    cpHexInput.blur();
+  }
+});
+
+cpCloseBtn.addEventListener('click', () => closeColorPicker(true));
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && !colorPickerPanel.hidden) {
+    ev.preventDefault();
+    closeColorPicker(true);
+  }
+});
+
+appearanceDetails.addEventListener('toggle', () => {
+  if (!appearanceDetails.open) {
+    closeColorPicker(false);
+  }
+});
 
 resetAppearanceBtn.addEventListener('click', () => {
   latestAppearance = {
     ...DEFAULT_APPEARANCE,
     colors: { ...DEFAULT_APPEARANCE.colors },
   };
+  if (!colorPickerPanel.hidden && activeColorTarget) {
+    pickerState = hexToHsv(getTargetHex(activeColorTarget));
+  }
   applyAppearanceToDom(latestAppearance);
   void updateSettings({ appearance: latestAppearance });
 });
