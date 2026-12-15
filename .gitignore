@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+/extension/dist/
+/server/target/
+/server/data/
+/relay/.wrangler/
+__pycache__/
+*.pyc
+
+# Local secrets & keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Large model weights & generated binary artifacts (> GitHub 100 MB limit)
+/models/
+/artifacts_runtime/
+
+# Agent & OS scratch
+/.orchestrator/
+.DS_Store

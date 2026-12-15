@@ -1,0 +1,25 @@
+name = "nt120-api-relay"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+
+[durable_objects]
+bindings = [{ name = "TUNNEL", class_name = "TunnelRelay" }]
+
+# SQLite-backed Durable Objects are required on Cloudflare Workers Free plan (no credit card)
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TunnelRelay"]
+
+[assets]
+directory = "../artifacts_runtime/tfidf"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+# Optional external CDN override when not using the built-in [assets] binding above.
+# Vi du: "https://github.com/<user>/<repo>/releases/download/tfidf-v1"
+TFIDF_ASSETS_BASE_URL = ""
+
+# Secret bat buoc (cai bang `npx wrangler secret put <TEN>`):
+#   npx wrangler secret put RELAY_SECRET   # trung voi RELAY_SECRET trong ~/nt120/.env tren Muse VM
+#   npx wrangler secret put API_KEY        # trung voi API_KEY trong ~/nt120/.env (dung check tai TF-IDF static)

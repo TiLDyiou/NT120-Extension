@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="auto" data-indicator-size="md" data-indicator-shape="dot_bar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NT120 Comment Guard</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="shell" id="appShell">
+      <header class="header">
+        <div class="brand">
+          <img class="brand-icon" src="./icons/icon48.png" alt="" width="18" height="18" />
+          <h1 class="brand-title">NT120 Comment Guard</h1>
+        </div>
+        <label class="switch" aria-label="Bật hoặc tắt phân loại bình luận">
+          <input type="checkbox" id="enabledToggle" />
+          <span class="switch-track"></span>
+        </label>
+      </header>
+
+      <div class="alert-banner" id="connectionAlert" hidden role="status"></div>
+
+      <section class="section" aria-labelledby="modelHeading">
+        <h2 class="section-title" id="modelHeading">Mô hình</h2>
+        <div class="model-grid" role="radiogroup" aria-labelledby="modelHeading">
+          <label class="model-option">
+            <input type="radio" class="sr-only" name="model" value="tfidf_local" />
+            <span class="model-label">TF-IDF Local</span>
+          </label>
+          <label class="model-option">
+            <input type="radio" class="sr-only" name="model" value="tfidf_server" />
+            <span class="model-label">TF-IDF Server</span>
+          </label>
+          <label class="model-option">
+            <input type="radio" class="sr-only" name="model" value="fasttext" />
+            <span class="model-label">FastText</span>
+          </label>
+          <label class="model-option">
+            <input type="radio" class="sr-only" name="model" value="bamibert" />
+            <span class="model-label">BamiBERT</span>
+          </label>
+        </div>
+
+        <div class="local-box" id="localBox" hidden>
+          <div class="local-row">
+            <span class="local-label" id="localStatusText">Chưa tải (~18 MB)</span>
+            <div class="local-actions">
+              <button type="button" class="btn btn-primary" id="downloadTfidfBtn">
+                Tải về
+              </button>
+              <button type="button" class="btn btn-ghost" id="deleteTfidfBtn" hidden>
+                Xóa
+              </button>
+            </div>
+          </div>
+          <div class="progress-wrap" id="downloadProgressWrap" hidden>
+            <div class="progress-track">
+              <div class="progress-fill" id="downloadProgressFill"></div>
+            </div>
+            <span class="progress-label" id="downloadProgressText">0%</span>
+          </div>
+          <div class="inline-error" id="localErrorText" hidden></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="displayHeading">
+        <h2 class="section-title" id="displayHeading">Hiển thị</h2>
+        <div class="control-stack">
+          <label class="check-row">
+            <input type="checkbox" id="showSentimentCheck" />
+            <span class="check-label">Thái độ</span>
+            <span class="legend-dots" aria-hidden="true">
+              <span class="leg-dot neg"></span>
+              <span class="leg-dot neu"></span>
+              <span class="leg-dot pos"></span>
+            </span>
+          </label>
+
+          <label class="check-row">
+            <input type="checkbox" id="showToxicityCheck" />
+            <span class="check-label">Độc hại</span>
+            <span class="legend-bars" aria-hidden="true">
+              <span class="leg-bar t0"></span>
+              <span class="leg-bar t1"></span>
+              <span class="leg-bar t2"></span>
+              <span class="leg-bar t3"></span>
+            </span>
+          </label>
+
+          <div class="inline-row">
+            <label class="inline-label" for="blurThresholdSelect">Làm mờ</label>
+            <select class="select select-compact" id="blurThresholdSelect">
+              <option value="0">Tắt</option>
+              <option value="1">Từ mức 1</option>
+              <option value="2">Từ mức 2</option>
+              <option value="3">Chỉ mức 3</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <details class="collapse-section" id="appearanceDetails">
+        <summary class="collapse-summary" id="appearanceSummary">
+          <span class="summary-title">Giao diện</span>
+          <span class="summary-right">
+            <span class="accent-preview-dot" aria-hidden="true"></span>
+            <span class="summary-meta" id="themeSummaryText">Tự động</span>
+            <svg
+              class="chevron"
+              width="12"
+              height="12"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 3.5L10.5 8L6 12.5" />
+            </svg>
+          </span>
+        </summary>
+
+        <div class="collapse-body control-stack">
+          <div class="field-row">
+            <span class="field-label" id="themeLabel">Chế độ</span>
+            <div class="seg-3" role="radiogroup" aria-labelledby="themeLabel">
+              <label class="seg-option">
+                <input type="radio" class="sr-only" name="theme" value="auto" />
+                <span>Tự động</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" class="sr-only" name="theme" value="light" />
+                <span>Sáng</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" class="sr-only" name="theme" value="dark" />
+                <span>Tối</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="inline-row">
+            <label class="inline-label-sm" for="accentColorInput">Màu giao diện</label>
+            <span class="swatch-pair">
+              <span class="hex-code" id="accentHexText">#0369A1</span>
+              <input
+                type="color"
+                class="color-swatch"
+                id="accentColorInput"
+                value="#0369A1"
+                aria-label="Chọn màu giao diện"
+              />
+            </span>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label" id="sizeLabel">Kích thước</span>
+            <div class="seg-3" role="radiogroup" aria-labelledby="sizeLabel">
+              <label class="seg-option">
+                <input type="radio" class="sr-only" name="indicatorSize" value="sm" />
+                <span>Nhỏ</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" class="sr-only" name="indicatorSize" value="md" />
+                <span>Vừa</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" class="sr-only" name="indicatorSize" value="lg" />
+                <span>Lớn</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label" id="shapeLabel">Kiểu hiển thị</span>
+            <div class="seg-3" role="radiogroup" aria-labelledby="shapeLabel">
+              <label class="seg-option" title="Chấm tròn &amp; Vạch">
+                <input
+                  type="radio"
+                  class="sr-only"
+                  name="indicatorShape"
+                  value="dot_bar"
+                  aria-label="Chấm tròn và vạch"
+                />
+                <span class="shape-preview" aria-hidden="true">
+                  <span class="sp-dot"></span>
+                  <span class="sp-bar"></span>
+                </span>
+              </label>
+              <label class="seg-option" title="Chấm tròn">
+                <input
+                  type="radio"
+                  class="sr-only"
+                  name="indicatorShape"
+                  value="dots"
+                  aria-label="Chấm tròn"
+                />
+                <span class="shape-preview" aria-hidden="true">
+                  <span class="sp-dot"></span>
+                  <span class="sp-dot sp-tox"></span>
+                </span>
+              </label>
+              <label class="seg-option" title="Vuông bo góc">
+                <input
+                  type="radio"
+                  class="sr-only"
+                  name="indicatorShape"
+                  value="squares"
+                  aria-label="Vuông bo góc"
+                />
+                <span class="shape-preview" aria-hidden="true">
+                  <span class="sp-sq"></span>
+                  <span class="sp-sq sp-tox"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="inline-row">
+            <span class="inline-label-sm">Thái độ</span>
+            <span class="swatch-group">
+              <input
+                type="color"
+                class="color-swatch"
+                id="colorSentNeg"
+                value="#DC2626"
+                title="Tiêu cực (-1)"
+                aria-label="Màu thái độ tiêu cực"
+              />
+              <input
+                type="color"
+                class="color-swatch"
+                id="colorSentNeu"
+                value="#64748B"
+                title="Trung tính (0)"
+                aria-label="Màu thái độ trung tính"
+              />
+              <input
+                type="color"
+                class="color-swatch"
+                id="colorSentPos"
+                value="#15803D"
+                title="Tích cực (+1)"
+                aria-label="Màu thái độ tích cực"
+              />
+            </span>
+          </div>
+
+          <div class="inline-row">
+            <span class="inline-label-sm">Độc hại</span>
+            <span class="swatch-group">
+              <input
+                type="color"
+                class="color-swatch"
+                id="colorTox0"
+                value="#0D9488"
+                title="T0: Không độc hại"
+                aria-label="Màu độc hại mức T0"
+              />
+              <input
+                type="color"
+                class="color-swatch"
+                id="colorTox1"
+                value="#B57C00"
+                title="T1: Thiếu lịch sự"
+                aria-label="Màu độc hại mức T1"
+              />
+              <input
+                type="color"
+                class="color-swatch"
+                id="colorTox2"
+                value="#D95300"
+                title="T2: Xúc phạm"
+                aria-label="Màu độc hại mức T2"
+              />
+              <input
+                type="color"
+                class="color-swatch"
+                id="colorTox3"
+                value="#E11D48"
+                title="T3: Thù ghét / Đe dọa"
+                aria-label="Màu độc hại mức T3"
+              />
+            </span>
+          </div>
+
+          <div class="appearance-footer">
+            <button type="button" class="btn btn-secondary" id="resetAppearanceBtn">
+              Đặt lại mặc định
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <details class="collapse-section" id="serverDetails">
+        <summary class="collapse-summary" id="serverSummary">
+          <span class="summary-title">Máy chủ</span>
+          <span class="summary-right">
+            <span class="status-indicator" id="connectionPill" data-state="checking">...</span>
+            <svg
+              class="chevron"
+              width="12"
+              height="12"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 3.5L10.5 8L6 12.5" />
+            </svg>
+          </span>
+        </summary>
+
+        <form class="collapse-body control-stack" id="serverForm">
+          <div class="field-row">
+            <label class="field-label" for="serverUrlInput">Server URL</label>
+            <input
+              class="input mono"
+              id="serverUrlInput"
+              type="url"
+              placeholder="https://nt120-api-relay.dain03242.workers.dev"
+              spellcheck="false"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="field-row">
+            <label class="field-label" for="apiKeyInput">X-API-Key</label>
+            <div class="input-group">
+              <input
+                class="input mono"
+                id="apiKeyInput"
+                type="password"
+                placeholder="Nhập API Key từ server/.env"
+                spellcheck="false"
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                class="btn-icon"
+                id="toggleKeyBtn"
+                aria-label="Hiện hoặc ẩn API Key"
+              >
+                Hiện
+              </button>
+            </div>
+          </div>
+
+          <div class="server-footer">
+            <span class="server-meta" id="serverMetaText">Chưa kết nối tới máy chủ</span>
+            <button type="submit" class="btn btn-secondary" id="testConnBtn">Lưu</button>
+          </div>
+        </form>
+      </details>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+services:
+  nt120-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nt120-api-server
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      BIND_ADDR: "0.0.0.0:8080"
+      TFIDF_DIR: "/app/models/tfidf"
+      FASTTEXT_DIR: "/app/models/fasttext"
+      BAMIBERT_DIR: "/app/models/bamibert"
+      FASTTEXT_IDX_PATH: "/app/models/fasttext/cc.vi.300.idx"
+      FASTTEXT_BIN_PATH: "/app/fasttext_bin/cc.vi.300.bin"
+      OOV_DATA_DIR: "/app/data/oov"
+      MALLOC_ARENA_MAX: "2"
+    volumes:
+      - ../artifacts_runtime/tfidf:/app/models/tfidf:ro
+      - ../artifacts_runtime/fasttext:/app/models/fasttext:ro
+      - ../models/exported_model_bamibert:/app/models/bamibert:ro
+      - ${FASTTEXT_BIN_HOST_DIR:-/home/tildy/Documents/Projects/NT120/NT120-fastText/embeddings}:/app/fasttext_bin:ro
+      - ./data/oov:/app/data/oov:rw
+    mem_limit: 5500m
+    memswap_limit: 6500m
