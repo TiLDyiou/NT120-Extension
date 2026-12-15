@@ -1,29 +1,37 @@
 % DRAW-SPEC
-% message: kiến trúc BamiBERT đa nhiệm với tổng hợp đa tầng, hai nhánh riêng và hiệu chỉnh hậu kỳ tau_3 = 0,35.
-% reading-order: trái sang phải, rẽ hai nhánh chuyên biệt rồi hợp nhất đầu ra 5-fold FP32.
-% target: 144 mm x 34 mm; chữ >= 8 pt.
+% message: sơ đồ tổng quan BamiBERT đa nhiệm gộp biểu diễn đa tầng qua cơ chế chú ý, tách hai nhánh suy luận chuyên biệt và tổ hợp 5-Fold.
+% reading-order: trái sang phải, từ BamiBERT Encoder qua gộp đa tầng, rẽ hai nhánh chuyên biệt rồi hợp nhất qua tổ hợp 5-Fold.
+% target: 144 mm x 35 mm; chữ >= 8 pt.
 \documentclass[11pt,border=0pt]{standalone}
 \input{../uitlab-figstyle}
 \begin{document}
 \begin{tikzpicture}[lab canvas,
-    tall/.style={card=#1,text width=26mm,minimum width=27.5mm,minimum height=23mm,font=\fsEight,inner sep=1mm},
-    br/.style={card=#1,text width=30.5mm,minimum width=32mm,minimum height=11.5mm,font=\fsEight,inner sep=0.9mm}]
-  \FigCanvas{144}{34}
-  \node[tall=lab-steel] (b1) at (14.5,17)
-    {\textbf{BamiBERT Encoder}\\[2pt]Dynamic Padding\\max\_len = 256};
-  \node[tall=lab-blue,text width=27mm,minimum width=28.5mm] (b2) at (47.5,17)
-    {\textbf{Tổng hợp đặc trưng}\\[2pt]Multi-Layer Fusion\\Masked Attention};
-  \node[br=lab-orange] (b3a) at (84,24.5) {\textbf{Nhánh Sentiment}\\Label Smoothing};
-  \node[br=lab-orange] (b3b) at (84,9.5)  {\textbf{Nhánh Toxicity}\\Logit-Adjusted CE};
-  \node[tall=lab-green,text width=34.5mm,minimum width=36mm] (b4) at (125,17)
-    {\textbf{5-Fold FP32 ONNX}\\[2pt]Hậu kỳ $\tau_3 = 0,35$\\$\text{bias}_3 = -3,2627$};
+    tall/.style={card=#1,minimum height=32.0mm,font=\fsNine,inner sep=1.2mm},
+    br/.style={card=#1,minimum height=14.4mm,font=\fsNine,inner sep=1.0mm}]
+  \FigCanvas{144}{35}
+
+  \node[tall=lab-steel,text width=28.4mm,minimum width=31.0mm] (b1) at (15.8,17.5)
+    {\textbf{BamiBERT}\\[3pt]{\fsEight Mã hóa ngữ cảnh\\sâu hai chiều}};
+
+  \node[tall=lab-blue,text width=29.2mm,minimum width=31.8mm] (b2) at (51.9,17.5)
+    {\textbf{Gộp đa tầng}\\[3pt]{\fsEight Hợp nhất tầng cuối\\Chú ý có mặt nạ}};
+
+  \node[br=lab-orange,text width=31.0mm,minimum width=33.6mm] (b3a) at (90.4,26.3)
+    {\textbf{Nhánh Sentiment}\\[2pt]{\fsEight Làm mịn nhãn}};
+  \node[br=lab-orange,text width=31.0mm,minimum width=33.6mm] (b3b) at (90.4,8.7)
+    {\textbf{Nhánh Toxicity}\\[2pt]{\fsEight Bù tần suất lớp}};
+
+  \node[tall=lab-green,text width=28.4mm,minimum width=31.0mm] (b4) at (128.2,17.5)
+    {\textbf{Tổ hợp 5-Fold}\\[3pt]{\fsEight Trung bình xác suất\\Hậu chỉnh lớp hiếm}};
 
   \draw[flow=lab-steel] (b1) -- (b2);
-  \coordinate (f1) at (64.5,17);
+
+  \coordinate (f1) at (70.3,17.5);
   \draw[line width=0.8pt,lab-blue] (b2.east) -- (f1);
   \draw[flow=lab-blue] (f1) |- (b3a.west);
   \draw[flow=lab-blue] (f1) |- (b3b.west);
-  \coordinate (m1) at (103,17);
+
+  \coordinate (m1) at (109.6,17.5);
   \draw[line width=0.8pt,lab-orange] (b3a.east) -| (m1);
   \draw[line width=0.8pt,lab-orange] (b3b.east) -| (m1);
   \draw[flow=lab-orange] (m1) -- (b4.west);

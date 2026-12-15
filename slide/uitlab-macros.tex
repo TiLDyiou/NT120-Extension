@@ -89,7 +89,7 @@
     \end{columns}
   \end{frame}}
 
-% \closingframe{lời cảm ơn}{dòng phụ}
+% \closingframe{lời cảm ơn}
 \makeatletter
 \newcommand{\closingframe}[2]{%
   {\setbeamertemplate{frametitle}{}\setbeamertemplate{footline}{}%
@@ -99,11 +99,7 @@
     \shade[left color=lab-navy,right color=lab-blue!70!lab-navy]
       (current page.south west) rectangle (current page.north east);
     \lab@netmotif{($(current page.south west)+(12.6,4.5)$)}{white}{0.07}
-    \node[font=\fontsize{30}{34}\selectfont\bfseries,text=white] at ($(current page.center)+(0,1.5)$) {#1};
-    \node[font=\large,text=lab-sky] at ($(current page.center)+(0,0.4)$) {#2};
-    \node[font=\small,text=white!88,align=center] at ($(current page.center)+(0,-0.85)$)
-      {Trầm Tính Ân (24520074), Nguyễn Đức Đại (24520245), Đinh Võ Gia Huy (24520656)\\[4pt]
-       Lớp \talkvenue, GVHD \advisor};
+    \node[font=\fontsize{30}{34}\selectfont\bfseries,text=white] at ($(current page.center)+(0,0.35)$) {#1};
     \node[anchor=south,inner sep=0pt] at ($(current page.south)+(0,0.45)$)
       {\colorbox{white}{\includegraphics[height=0.75cm]{vnuhcm_logo.png}\hspace{3mm}\includegraphics[height=0.75cm]{uit_logo.png}}};
   \end{tikzpicture}

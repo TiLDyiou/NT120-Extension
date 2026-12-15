@@ -1,46 +1,46 @@
 % DRAW-SPEC
 % message: mức độ lệch lớp cực mạnh trên trục Toxicity (mức 0 gấp 133,4 lần mức 3) và phân bố cân bằng hơn trên Sentiment.
-% reading-order: trên là thanh ngang Toxicity 4 mức; dưới là thanh tỷ lệ Sentiment 3 mức.
+% reading-order: trên là thanh ngang Toxicity 4 mức kèm thẻ nhấn độ lệch; dưới là thanh tỷ lệ Sentiment 3 mức.
 % data/source: 37.230 mẫu train + valid từ bamibert_metric.json và fasttext config.json.
-% target: 84 mm x 56 mm; chữ >= 8 pt.
+% target: 136 mm x 48 mm; chữ >= 8 pt.
 \documentclass[11pt,border=0pt]{standalone}
 \input{../uitlab-figstyle}
 \begin{document}
 \begin{tikzpicture}[lab canvas]
-  \FigCanvas{84}{56}
-  \node[head9=lab-navy,anchor=north west] at (0.5,55.5) {Phân bố Toxicity (37.230 câu)};
+  \FigCanvas{136}{48}
+  \node[head9=lab-navy,anchor=north west] at (1.0,47.5) {Phân bố Toxicity (37.230 câu)};
 
-  % Trục dọc + 4 thanh ngang tự vẽ (max 32.806 -> 34 mm từ x=14.2 tới 48.2)
-  \draw[lab-grey!70,line width=0.6pt] (14.2,21.5) -- (14.2,50);
-  % Mức 0: 32.806 (34.0 mm)
-  \node[lab8,anchor=east,font=\fsEight\bfseries] at (13.6,46.2) {Mức 0};
-  \fill[lab-blue,rounded corners=0.6mm] (14.2,44.0) rectangle (48.2,48.4);
-  \node[lab8,anchor=west] at (49.2,46.2) {\textbf{32.806} (88,12\%)};
-  % Mức 1: 2.745 (2.85 mm)
-  \node[lab8,anchor=east,font=\fsEight\bfseries] at (13.6,39.2) {Mức 1};
-  \fill[lab-teal,rounded corners=0.4mm] (14.2,37.0) rectangle (17.05,41.4);
-  \node[lab8,anchor=west] at (18.0,39.2) {\textbf{2.745} (7,37\%)};
-  % Mức 2: 1.433 (1.49 mm)
-  \node[lab8,anchor=east,font=\fsEight\bfseries] at (13.6,32.2) {Mức 2};
-  \fill[lab-orange,rounded corners=0.4mm] (14.2,30.0) rectangle (15.69,34.4);
-  \node[lab8,anchor=west] at (16.7,32.2) {\textbf{1.433} (3,85\%)};
-  % Mức 3: 246 (hiển thị 1.0 mm cho dễ thấy)
-  \node[lab8,anchor=east,font=\fsEight\bfseries,text=lab-red] at (13.6,25.2) {Mức 3};
-  \fill[lab-red,rounded corners=0.3mm] (14.2,23.0) rectangle (15.2,27.4);
-  \node[lab8,anchor=west,text=lab-red] at (16.2,25.2) {\textbf{246} (0,66\%)};
+  % Trục dọc + 4 thanh ngang (max 32.806 -> 62 mm từ x=16.5 tới 78.5)
+  \draw[lab-grey!70,line width=0.6pt] (16.5,18.8) -- (16.5,42.8);
+  % Mức 0: 32.806 (62.0 mm)
+  \node[lab8,anchor=east,font=\fsEight\bfseries] at (15.5,39.5) {Mức 0};
+  \fill[lab-blue,rounded corners=0.6mm] (16.5,37.4) rectangle (78.5,41.6);
+  \node[lab8,anchor=west] at (79.8,39.5) {\textbf{32.806} (88,12\%)};
+  % Mức 1: 2.745 (5.19 mm)
+  \node[lab8,anchor=east,font=\fsEight\bfseries] at (15.5,33.3) {Mức 1};
+  \fill[lab-teal,rounded corners=0.5mm] (16.5,31.2) rectangle (21.69,35.4);
+  \node[lab8,anchor=west] at (22.9,33.3) {\textbf{2.745} (7,37\%)};
+  % Mức 2: 1.433 (2.71 mm)
+  \node[lab8,anchor=east,font=\fsEight\bfseries] at (15.5,27.1) {Mức 2};
+  \fill[lab-orange,rounded corners=0.4mm] (16.5,25.0) rectangle (19.21,29.2);
+  \node[lab8,anchor=west] at (20.5,27.1) {\textbf{1.433} (3,85\%)};
+  % Mức 3: 246 (hiển thị 1.2 mm cho dễ thấy)
+  \node[lab8,anchor=east,font=\fsEight\bfseries,text=lab-red] at (15.5,20.9) {Mức 3};
+  \fill[lab-red,rounded corners=0.35mm] (16.5,18.8) rectangle (17.7,23.0);
+  \node[lab8,anchor=west,text=lab-red] at (19.0,20.9) {\textbf{246} (0,66\%)};
 
-  \node[card=lab-red,text width=28mm,font=\fsEight,inner sep=1.2mm] at (67.5,29)
-    {\textbf{\color{lab-red}Lệch lớp 133,4 lần}\\giữa mức 0 và mức 3};
+  \node[card=lab-red,text width=36mm,minimum width=39mm,font=\fsEight,inner sep=1.4mm] at (114.5,27.2)
+    {\textbf{\color{lab-red}Lệch lớp 133,4 lần}\\[1pt]giữa mức 0 và mức 3};
 
-  \node[head9=lab-navy,anchor=south west] at (0.5,14.5) {Phân bố Sentiment (37.230 câu)};
-  \node[lab8,anchor=south] at (9.4,9.2) {Tiêu cực -1};
-  \node[lab8,anchor=south] at (37.8,9.2) {Trung tính 0};
-  \node[lab8,anchor=south] at (70.4,9.2) {Tích cực +1};
-  \fill[lab-red!85,rounded corners=0.8mm]   (1,2.2) rectangle (17.85,8.6);
-  \fill[lab-green!85,rounded corners=0.8mm] (57.47,2.2) rectangle (83,8.6);
-  \fill[lab-steel!80] (17.55,2.2) rectangle (57.77,8.6);
-  \node[font=\fsEight\bfseries,text=white] at (9.4,5.4)  {20,55\%};
-  \node[font=\fsEight\bfseries,text=white] at (37.8,5.4) {48,68\%};
-  \node[font=\fsEight\bfseries,text=white] at (70.4,5.4) {30,77\%};
+  \node[head9=lab-navy,anchor=south west] at (1.0,12.8) {Phân bố Sentiment (37.230 câu)};
+  \node[lab8,anchor=south] at (14.8,7.8)  {Tiêu cực -1};
+  \node[lab8,anchor=south] at (61.2,7.8)  {Trung tính 0};
+  \node[lab8,anchor=south] at (114.4,7.8) {Tích cực +1};
+  \fill[lab-red!85,rounded corners=0.8mm]   (1.0,1.2)   rectangle (28.9,7.2);
+  \fill[lab-green!85,rounded corners=0.8mm] (93.4,1.2)  rectangle (135.0,7.2);
+  \fill[lab-steel!80]                       (28.5,1.2)  rectangle (93.8,7.2);
+  \node[font=\fsEight\bfseries,text=white] at (14.8,4.2)  {20,55\%};
+  \node[font=\fsEight\bfseries,text=white] at (61.2,4.2)  {48,68\%};
+  \node[font=\fsEight\bfseries,text=white] at (114.4,4.2) {30,77\%};
 \end{tikzpicture}
 \end{document}

@@ -35,107 +35,115 @@
 \end{frame}
 
 % =====================================================================
-% Slide 5. Bộ dữ liệu và mức độ lệch lớp
+% Slide 3. Bộ dữ liệu và mức độ lệch lớp
 % =====================================================================
 \begin{frame}{Bộ dữ liệu và mức độ lệch lớp}
-  \begin{columns}[T]
-    \begin{column}{0.59\textwidth}
-      \includegraphics{fig_imbalance.pdf}
-    \end{column}
-    \begin{column}{0.38\textwidth}
-      \footnotesize
-      \renewcommand{\arraystretch}{1.15}
-      \begin{tabularx}{\linewidth}{@{}l r X@{}}
-        \toprule
-        \textbf{Tập} & \textbf{Số câu} & \textbf{Vai trò} \\\midrule
-        train     & 29.474 & Huấn luyện \\
-        valid     & 7.756  & Kiểm định \\
-        challenge & 3.237  & Tập mù \\\bottomrule
-      \end{tabularx}
-      \vspace{2.5mm}
-      \begin{eqcard}{lab-blue}{Nguồn dữ liệu}
-        Tổng hợp từ ViHSD [1] và UIT-ViCTSD [2].
-      \end{eqcard}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% =====================================================================
-% Slide 6. Mô hình 1. TF-IDF và LinearSVC
-% =====================================================================
-\begin{frame}{Mô hình 1. TF-IDF và LinearSVC}
-  \centering\includegraphics{fig_tfidf.pdf}\par\vspace{3.0mm}
+  \centering\includegraphics{fig_imbalance.pdf}\par\vspace{2.5mm}
   \raggedright
-  \begin{cardgrid}{3}
-    \begin{eqcard}{lab-blue}{Lọc n-gram TF-IDF}
-      Trích xuất 333.624 n-gram, dùng quy tắc Pareto 75\% kẹp trong $[N, 3N]$ rồi xếp hạng cân bằng lớp còn 111.675 cột.
-    \end{eqcard}
-    \begin{eqcard}{lab-teal}{Nhân ngưỡng Toxicity}
-      Nhân xác suất Platt với [1; 1,8; 1,8; 2,8] giúp Toxicity Macro-F1 tăng từ 0,5958 lên 0,6644 trên challenge.
-    \end{eqcard}
-    \begin{eqcard}{lab-green}{Bền từ mới và gọn nhẹ}
-      Đặc trưng ký tự khớp 70,47\% trước 56,36\% word OOV, huấn luyện 17 giây và đạt 3.356 câu mỗi giây trên CPU.
-    \end{eqcard}
-  \end{cardgrid}
+  \begin{takeaway}[lab-blue]
+    \textbf{Nguồn dữ liệu}\quad Tổng hợp từ ViHSD [1] và UIT-ViCTSD [2].
+  \end{takeaway}
 \end{frame}
 
+% Khung dòng công thức tối giản: bên trái nêu mục đích ngắn gọn, bên phải hiển thị công thức lớn
+\newcommand{\formrow}[4]{%
+  \begin{tcolorbox}[enhanced,colback=#1!5!white,colframe=#1!28!white,
+    boxrule=0.5pt,arc=2.0mm,borderline west={2.8pt}{0pt}{#1},
+    left=2.8mm,right=2.2mm,top=1.5mm,bottom=1.5mm,
+    before skip=0pt,after skip=2.8mm]
+    \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.39\linewidth}
+        \raggedright{\footnotesize\bfseries\color{#1}#2}\\[2pt]
+        {\footnotesize\linespread{1.12}\selectfont\color{lab-ink}#3}
+      \end{column}
+      \begin{column}{0.58\linewidth}
+        \tikz\node[fill=white,draw=lab-line,line width=0.5pt,rounded corners=1.4mm,
+          inner xsep=1.6mm,inner ysep=1.7mm,
+          text width=\dimexpr\linewidth-3.2mm-1pt\relax,
+          minimum height=11.5mm,align=center,
+          font=\fontsize{9.2}{11.2}\selectfont]{#4};%
+      \end{column}
+    \end{columns}
+  \end{tcolorbox}}
+
 % =====================================================================
-% Slide 8. Mô hình 2. fastText và Bi-GRU song song Conv1D
+% Slide 4. Mô hình 1 (1/2) -- Tổng quan kiến trúc
 % =====================================================================
-\begin{frame}{Mô hình 2. fastText và Bi-GRU song song Conv1D}
-  \centering\includegraphics{fig_fasttext.pdf}\par\vspace{2.5mm}
+\begin{frame}{Mô hình 1. Tổng quan TF-IDF và LinearSVC}
+  \centering\includegraphics{fig_tfidf.pdf}\par\vspace{4.0mm}
   \raggedright
-  \begin{cardgrid}{3}
-    \begin{eqcard}{lab-blue}{Hai nhánh song song}
-      Conv1D (k = 2, 3) bắt cụm âm tiết cục bộ còn Bi-GRU đọc ngữ cảnh xa hai chiều, che đệm ở mọi tầng.
-    \end{eqcard}
-    \begin{eqcard}{lab-orange}{Trọng số và hiệu chuẩn}
-      Trọng số làm dịu $w_k = \min\big((N / 4 n_k)^{0,5},\, 10\big)$ tránh nổ gradient. Giữ $\beta = 0$ sau Temperature Scaling.
-    \end{eqcard}
-    \begin{eqcard}{lab-green}{Cấu hình chốt R2\_17}
-      Mở tinh chỉnh Embedding từ đầu với 8,03 triệu tham số, độ lệch chuẩn Composite 0,0038 qua 3 seed.
-    \end{eqcard}
-  \end{cardgrid}
+  \begin{takeaway}[lab-blue]
+    \textbf{Ý tưởng chính}\quad Biểu diễn bình luận thành vector tần suất thưa để phân lớp tuyến tính nhanh, kết hợp bù ngưỡng thu hồi lớp độc hại hiếm.
+  \end{takeaway}
 \end{frame}
 
 % =====================================================================
-% Slide 9. Mô hình 3. BamiBERT đa nhiệm
+% Slide 5. Mô hình 1 (2/2) -- Công thức trọng tâm
 % =====================================================================
-\begin{frame}{Mô hình 3. BamiBERT đa nhiệm}
-  \centering\includegraphics{fig_bamibert.pdf}\par\vspace{2.5mm}
+\begin{frame}{Mô hình 1. Công thức trọng tâm}
+  \formrow{lab-blue}{1. Lọc đặc trưng cân bằng lớp}
+    {Giữ lại từ khóa riêng của lớp hiếm khi rút gọn chiều.}
+    {$s(g) = 0,5\,\bar{x}(g) + 0,5\max_{c} \bar{x}_c(g)$}
+  \formrow{lab-orange}{2. Phân lớp biên lớn LinearSVC}
+    {Mở rộng biên phân tách tuyến tính và chống học vẹt.}
+    {$\min_{w}\; \tfrac{1}{2}\|w\|_2^2 + C\sum_{i=1}^{N}\max(0,\, 1 - y_i f_i)^2$}
+  \formrow{lab-green}{3. Hiệu chuẩn và bù ngưỡng}
+    {Đổi điểm biên sang xác suất và nâng độ nhạy lớp hiếm.}
+    {$P_c = \sigma(A_c f_c + B_c), \quad \hat{y}_{\mathrm{tox}} = \arg\max_{c}(\tau_c P_c)$}
+\end{frame}
+
+% =====================================================================
+% Slide 6. Mô hình 2 (1/2) -- Tổng quan kiến trúc
+% =====================================================================
+\begin{frame}{Mô hình 2. Tổng quan fastText, Bi-GRU và Conv1D}
+  \centering\includegraphics{fig_fasttext.pdf}\par\vspace{4.0mm}
   \raggedright
-  \begin{cardgrid}{3}
-    \begin{eqcard}{lab-blue}{Hai nhánh chuyên biệt}
-      Tổ hợp nhiều tầng cuối và Masked Attention Pooling, tách riêng nhánh Sentiment dùng Label Smoothing.
-    \end{eqcard}
-    \begin{eqcard}{lab-orange}{Hậu kỳ $\tau_3 = 0,35$}
-      Huấn luyện Logit-Adjusted CE ($\tau = 1,0$) rồi cộng bù $-3,2627$ ở mức 3, cải thiện cả 5 fold OOF.
-    \end{eqcard}
-    \begin{eqcard}{lab-green}{Đóng gói 5-Fold FP32}
-      Gộp 5 fold vào một đồ thị ONNX duy nhất kèm tham số bù hậu kỳ để suy luận độc lập.
-    \end{eqcard}
-  \end{cardgrid}
+  \begin{takeaway}[lab-blue]
+    \textbf{Ý tưởng chính}\quad Xử lý từ ngoài từ điển bằng vector ký tự con, đồng thời kết hợp cụm từ ghép cục bộ với ngữ cảnh toàn câu.
+  \end{takeaway}
 \end{frame}
 
 % =====================================================================
-% Slide 10. Thiết lập thực nghiệm và thước đo
+% Slide 7. Mô hình 2 (2/2) -- Công thức trọng tâm
 % =====================================================================
-\begin{frame}{Thiết lập thực nghiệm và thước đo}
-  \begin{cardgrid}{2}
-    \begin{eqcard}{lab-blue}{Giao thức tập mù}
-      Huấn luyện và chọn siêu tham số hoàn toàn trên 37.230 mẫu huấn luyện và kiểm định. Tập challenge 3.237 câu chỉ chấm đúng một lần.
-    \end{eqcard}
-    \begin{eqcard}{lab-teal}{Thước đo chính Macro-F1}
-      Tính trung bình cộng F1 giữa các lớp của từng trục. Điểm Composite là trung bình cộng hai trục Sentiment và Toxicity.
-    \end{eqcard}
-    \begin{eqcard}{lab-orange}{Chỉ số bổ trợ}
-      Theo dõi PR-AUC cho lớp hiếm, QWK theo thứ tự mức độc hại, ECE cho độ tin cậy xác suất và tỷ lệ báo nhầm FPR.
-    \end{eqcard}
-    \begin{eqcard}{lab-steel}{Phần cứng và tính tái lập}
-      Huấn luyện fastText và BamiBERT trên GPU RTX 3050 6 GB, TF-IDF trên CPU. Mô hình fastText báo trung bình qua 3 seed độc lập.
-    \end{eqcard}
-  \end{cardgrid}
+\begin{frame}{Mô hình 2. Công thức trọng tâm}
+  \formrow{lab-blue}{1. Nhúng từ bằng ký tự con}
+    {Tự sinh vector cho từ viết sai hoặc ngoài từ điển.}
+    {$x_w = \frac{1}{|\mathcal{G}_w|} \sum_{g \in \mathcal{G}_w} z_g$}
+  \formrow{lab-orange}{2. Gộp đặc trưng có mặt nạ}
+    {Tổng hợp câu từ $\ell$ âm tiết thật, loại bỏ phần đệm.}
+    {$u = \Big[\max_{t \le \ell} h_t \;\Big\|\; \frac{1}{\ell}\sum_{t=1}^{\ell} h_t\Big]$}
+  \formrow{lab-green}{3. Trọng số làm dịu và nhiệt độ}
+    {Ổn định đạo hàm lớp hiếm và giảm độ tự tin ảo.}
+    {$w_k = \min\!\big((N / 4 n_k)^{\alpha},\, C_0\big), \quad P_k = \mathrm{softmax}(z / T)_k$}
 \end{frame}
+
+% =====================================================================
+% Slide 8. Mô hình 3 (1/2) -- Tổng quan kiến trúc
+% =====================================================================
+\begin{frame}{Mô hình 3. Tổng quan BamiBERT đa nhiệm}
+  \centering\includegraphics{fig_bamibert.pdf}\par\vspace{4.0mm}
+  \raggedright
+  \begin{takeaway}[lab-blue]
+    \textbf{Ý tưởng chính}\quad Khai thác ngữ cảnh sâu của Transformer và tách hai nhánh riêng để phân biệt phê bình lịch sự với ngôn từ độc hại.
+  \end{takeaway}
+\end{frame}
+
+% =====================================================================
+% Slide 9. Mô hình 3 (2/2) -- Công thức trọng tâm
+% =====================================================================
+\begin{frame}{Mô hình 3. Công thức trọng tâm}
+  \formrow{lab-blue}{1. Gộp câu bằng Chú ý mặt nạ}
+    {Tập trung vào từ khóa quyết định trên biểu diễn đa tầng.}
+    {$\alpha_t = \mathrm{softmax}_t(w^\top \tilde{h}_t + m_t), \quad c = \sum_{t=1}^{L} \alpha_t \tilde{h}_t$}
+  \formrow{lab-orange}{2. Hàm mất mát riêng từng trục}
+    {Làm mịn biên cảm xúc mờ và mở rộng biên lớp hiếm.}
+    {$q_c = (1 - \varepsilon)y_c + \tfrac{\varepsilon}{3}, \quad \mathcal{L}_{\mathrm{LA}} = \mathrm{CE}(z + \tau_0 \ln \pi,\, y)$}
+  \formrow{lab-green}{3. Hậu chỉnh và tổ hợp 5-Fold}
+    {Cân bằng lại độ nhạy khi suy luận để giảm báo nhầm.}
+    {$z'_3 = z_3 + (\tau_0 - \tau_3)\ln \pi_3, \quad \bar{P} = \tfrac{1}{5}\sum_{m=1}^{5} \mathrm{softmax}(z'_m)$}
+\end{frame}
+
 
 % =====================================================================
 % Slide 11. Kết quả tổng quan trên tập challenge
@@ -242,21 +250,24 @@
 
 
 % =====================================================================
-% Slide 18. Kết luận và hướng phát triển
+% Slide 12. Kết luận và hướng phát triển
 % =====================================================================
 \begin{frame}{Kết luận và hướng phát triển}
-  \begin{cardgrid}{2}
-    \begin{eqcard}{lab-green}{Kết luận chính}
-      \textbf{Hiệu năng và chi phí}\ \ BamiBERT đạt Composite cao nhất 0,6837, trong khi TF-IDF 18 MB đạt 0,6500 và fastText 55 MB đạt 0,6516.\\[6pt]
-      \textbf{Xử lý lệch lớp}\ \ Nhân ngưỡng TF-IDF, trọng số làm dịu fastText và hậu kỳ $\tau_3 = 0,35$ giữ Toxicity Macro-F1 từ 0,659 đến 0,679.\\[6pt]
-      \textbf{Lựa chọn mô hình}\ \ TF-IDF gọn nhẹ 18 MB dễ triển khai trên thiết bị hạn chế tài nguyên, còn BamiBERT phù hợp bài toán ưu tiên độ chính xác.
+  \begin{cardgrid}{3}
+    \begin{eqcard}[before upper={\fontsize{8.3}{10.1}\selectfont\raggedright}]{lab-blue}{Ngữ cảnh tạo khác biệt}
+      Từ vựng và ký tự đã bắt tốt từ độc hại bề mặt, nhưng cần ngữ cảnh sâu của BamiBERT để tách rõ sắc thái cảm xúc và phê bình lịch sự, vượt TF-IDF 0,053 điểm Sentiment F1.
     \end{eqcard}
-    \begin{eqcard}{lab-orange}{Hướng phát triển}
-      Chưng cất tri thức hoặc lượng tử hóa BamiBERT xuống INT8 để giảm mức RAM 1,78 GB và thời gian nạp lạnh 2,64 giây.\\[6pt]
-      Bổ sung dữ liệu câu mỉa mai, trường hợp công kích ngầm và tăng số lượng mẫu mức 3.\\[6pt]
-      Đưa ngữ cảnh tiêu đề bài đăng hoặc bình luận cha vào đầu vào để giảm nhầm lẫn giữa hai trục.
+    \begin{eqcard}[before upper={\fontsize{8.3}{10.1}\selectfont\raggedright}]{lab-green}{Hiệu chỉnh hơn quy mô}
+      Mô hình lớn không tự giải quyết độ lệch lớp 133,4 lần. BamiBERT chưa chỉnh hậu kỳ đạt 0,6520 Toxicity F1, thấp hơn TF-IDF đã chỉnh ngưỡng 0,6644, còn bù logit giảm 94\% báo nhầm mức 3.
+    \end{eqcard}
+    \begin{eqcard}[before upper={\fontsize{8.3}{10.1}\selectfont\raggedright}]{lab-purple}{Đánh đổi về tài nguyên}
+      TF-IDF 18 MB và fastText 55 MB giữ 95\% điểm Composite của BamiBERT với RAM thấp hơn gần 100 lần. BamiBERT tăng 0,034 điểm Composite nhưng cần 1,78 GB RAM, hợp bài toán ưu tiên độ chính xác.
     \end{eqcard}
   \end{cardgrid}
+  \vspace{2.5mm}
+  \begin{takeaway}[lab-orange]
+    \textbf{Hướng phát triển}\quad Chưng cất tri thức hoặc lượng tử hóa BamiBERT xuống INT8 để giảm RAM, ghép ngữ cảnh bài đăng gốc và bổ sung mẫu mức 3 để xử lý câu mỉa mai.
+  \end{takeaway}
 \end{frame}
 
 % =====================================================================
@@ -275,6 +286,6 @@
 % =====================================================================
 % Slide 20. Cảm ơn
 % =====================================================================
-\closingframe{Trân trọng cảm ơn}{Kính mong nhận được ý kiến đóng góp của thầy và các bạn}
+\closingframe{Trân trọng cảm ơn}{}
 
 \end{document}

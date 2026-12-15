@@ -1,19 +1,41 @@
 % DRAW-SPEC
-% message: pipeline TF-IDF gồm làm sạch dữ liệu, trích xuất word+char n-gram lọc theo quy tắc Pareto kẹp [N, 3N], tìm C bằng 5-fold CV cho LinearSVC + Platt và nhân ngưỡng Toxicity.
-% reading-order: trái sang phải qua 4 khối bằng nhau.
-% target: 144 mm x 26 mm; chữ >= 8 pt.
+% message: sơ đồ tổng quan mô hình TF-IDF và LinearSVC từ trích xuất song song cụm từ và chuỗi ký tự, lọc đặc trưng cân bằng đến phân lớp hai trục.
+% reading-order: trái sang phải; hai nhánh đặc trưng gộp vào bộ lọc rồi qua LinearSVC tách thành hai đầu ra.
+% target: 144 mm x 35 mm; chữ >= 8 pt.
 \documentclass[11pt,border=0pt]{standalone}
 \input{../uitlab-figstyle}
 \begin{document}
 \begin{tikzpicture}[lab canvas,
-    st/.style={card=#1,text width=31.5mm,minimum width=33mm,minimum height=21.5mm,font=\fsEight,inner sep=0.75mm}]
-  \FigCanvas{144}{26}
-  \node[st=lab-steel]  (n1) at (17.0,13.0)  {\textbf{Làm sạch dữ liệu}};
-  \node[st=lab-blue]   (n2) at (53.67,13.0) {\textbf{Trích xuất TF-IDF}\\[2pt]Word (1,2) + Char (2,5)\\Số cột Pareto 75\%\\333.624 $\to$ 111.675 cột};
-  \node[st=lab-orange] (n3) at (90.33,13.0) {\textbf{LinearSVC + Platt}\\[2pt]5-fold CV, 12 mức log\\$C \in [0,01;\, 50]$\\$C^* = \arg\max_C \mathrm{F1}_{\mathrm{val}}(C)$};
-  \node[st=lab-green]  (n4) at (127.0,13.0) {\textbf{Quyết định nhãn}\\[2pt]Sentiment argmax\\Tox $\times$ [1; 1,8; 1,8; 2,8]};
-  \draw[flow=lab-steel]  (n1) -- (n2);
-  \draw[flow=lab-blue]   (n2) -- (n3);
-  \draw[flow=lab-orange] (n3) -- (n4);
+    tall/.style={card=#1,minimum height=32.0mm,font=\fsNine,inner sep=1.2mm},
+    br/.style={card=#1,minimum height=14.4mm,font=\fsNine,inner sep=1.0mm}]
+  \FigCanvas{144}{35}
+
+  \node[br=lab-blue,text width=29.5mm,minimum width=32.2mm] (n1a) at (16.4,26.3)
+    {\textbf{Word n-gram}\\[2pt]{\fsEight Cụm từ vựng}};
+  \node[br=lab-blue,text width=29.5mm,minimum width=32.2mm] (n1b) at (16.4,8.7)
+    {\textbf{Char n-gram}\\[2pt]{\fsEight Chuỗi ký tự con}};
+
+  \node[tall=lab-blue,text width=28.8mm,minimum width=31.4mm] (n2) at (53.6,17.5)
+    {\textbf{Lọc đặc trưng}\\[3pt]{\fsEight Giảm chiều nhiễu\\Giữ từ lớp hiếm}};
+
+  \node[tall=lab-orange,text width=29.2mm,minimum width=31.8mm] (n3) at (90.1,17.5)
+    {\textbf{LinearSVC}\\[3pt]{\fsEight Phân lớp biên lớn\\Hiệu chuẩn Platt}};
+
+  \node[br=lab-green,text width=29.5mm,minimum width=32.0mm] (n4a) at (127.7,26.3)
+    {\textbf{Trục Sentiment}\\[2pt]{\fsEight 3 mức thái độ}};
+  \node[br=lab-green,text width=29.5mm,minimum width=32.0mm] (n4b) at (127.7,8.7)
+    {\textbf{Trục Toxicity}\\[2pt]{\fsEight 4 mức, bù ngưỡng}};
+
+  \coordinate (m1) at (34.8,17.5);
+  \draw[line width=0.8pt,lab-blue] (n1a.east) -| (m1);
+  \draw[line width=0.8pt,lab-blue] (n1b.east) -| (m1);
+  \draw[flow=lab-blue] (m1) -- (n2.west);
+
+  \draw[flow=lab-blue] (n2) -- (n3);
+
+  \coordinate (f1) at (108.4,17.5);
+  \draw[line width=0.8pt,lab-orange] (n3.east) -- (f1);
+  \draw[flow=lab-orange] (f1) |- (n4a.west);
+  \draw[flow=lab-orange] (f1) |- (n4b.west);
 \end{tikzpicture}
 \end{document}

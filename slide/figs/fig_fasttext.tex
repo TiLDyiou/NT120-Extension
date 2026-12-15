@@ -1,34 +1,44 @@
 % DRAW-SPEC
-% message: kiến trúc song song Bi-GRU và Conv1D trên biểu diễn subword fastText 300 chiều.
-% reading-order: trái sang phải, phân nhánh song song tại giữa và gộp lại qua Masked Pooling.
-% target: 144 mm x 34 mm; chữ >= 8 pt.
+% message: sơ đồ tổng quan mô hình fastText nhúng subword, trích xuất song song Bi-GRU và Conv1D, gộp Masked Pooling cho hai đầu ra.
+% reading-order: trái sang phải, phân hai nhánh song song rồi hợp nhất tại Masked Pooling trước khi tách hai đầu ra.
+% target: 144 mm x 35 mm; chữ >= 8 pt.
 \documentclass[11pt,border=0pt]{standalone}
 \input{../uitlab-figstyle}
 \begin{document}
 \begin{tikzpicture}[lab canvas,
-    tall/.style={card=#1,text width=22mm,minimum width=23.5mm,minimum height=23mm,font=\fsEight,inner sep=1mm},
-    br/.style={card=#1,text width=29mm,minimum width=31mm,minimum height=11.5mm,font=\fsEight,inner sep=0.9mm}]
-  \FigCanvas{144}{34}
-  \node[tall=lab-steel,text width=20.5mm,minimum width=22mm] (t1) at (12,17)
-    {\textbf{Tách âm tiết}\\[2pt]Giữ dấu xen\\max\_len = 54};
-  \node[tall=lab-blue,text width=23.5mm,minimum width=25mm] (t2) at (40.5,17)
-    {\textbf{Embedding 300d}\\[2pt]24.805 token\\OOV cc.vi.300.bin};
-  \node[br=lab-orange] (t3a) at (74,24.5) {\textbf{Bi-GRU 128$\times$2}\\pack\_padded};
-  \node[br=lab-orange] (t3b) at (74,9.5)  {\textbf{Conv1D k = 2, 3}\\che đệm hai lần};
-  \node[tall=lab-teal,text width=24.5mm,minimum width=26mm] (t4) at (107.5,17)
-    {\textbf{Masked Pooling}\\[2pt]Max + Avg 1.024d\\Linear 64 + ReLU};
-  \node[tall=lab-green,text width=18.5mm,minimum width=20mm] (t5) at (133,17)
-    {\textbf{Hai đầu ra}\\[2pt]$T_{\text{sent}} = 1,47$\\$T_{\text{tox}} = 1,29$};
+    tall/.style={card=#1,minimum height=32.0mm,font=\fsNine,inner sep=1.2mm},
+    br/.style={card=#1,minimum height=14.4mm,font=\fsNine,inner sep=1.0mm}]
+  \FigCanvas{144}{35}
 
-  \draw[flow=lab-steel] (t1) -- (t2);
-  \coordinate (f1) at (55.5,17);
-  \draw[line width=0.8pt,lab-blue] (t2.east) -- (f1);
-  \draw[flow=lab-blue] (f1) |- (t3a.west);
-  \draw[flow=lab-blue] (f1) |- (t3b.west);
-  \coordinate (m1) at (92,17);
-  \draw[line width=0.8pt,lab-orange] (t3a.east) -| (m1);
-  \draw[line width=0.8pt,lab-orange] (t3b.east) -| (m1);
-  \draw[flow=lab-orange] (m1) -- (t4.west);
-  \draw[flow=lab-teal] (t4) -- (t5);
+  \node[tall=lab-blue,text width=28.6mm,minimum width=31.2mm] (t1) at (15.9,17.5)
+    {\textbf{Nhúng fastText}\\[3pt]{\fsEight Vector âm tiết\\và ký tự con}};
+
+  \node[br=lab-orange,text width=30.6mm,minimum width=33.2mm] (t2a) at (53.8,26.3)
+    {\textbf{Nhánh Bi-GRU}\\[2pt]{\fsEight Ngữ cảnh toàn câu}};
+  \node[br=lab-orange,text width=30.6mm,minimum width=33.2mm] (t2b) at (53.8,8.7)
+    {\textbf{Nhánh Conv1D}\\[2pt]{\fsEight Cụm từ ghép cục bộ}};
+
+  \node[tall=lab-teal,text width=28.4mm,minimum width=31.0mm] (t3) at (91.5,17.5)
+    {\textbf{Masked Pooling}\\[3pt]{\fsEight Gộp cực đại, trung bình\\Loại bỏ phần đệm}};
+
+  \node[br=lab-green,text width=28.8mm,minimum width=31.2mm] (t4a) at (128.1,26.3)
+    {\textbf{Trục Sentiment}\\[2pt]{\fsEight 3 mức thái độ}};
+  \node[br=lab-green,text width=28.8mm,minimum width=31.2mm] (t4b) at (128.1,8.7)
+    {\textbf{Trục Toxicity}\\[2pt]{\fsEight 4 mức độc hại}};
+
+  \coordinate (f1) at (33.9,17.5);
+  \draw[line width=0.8pt,lab-blue] (t1.east) -- (f1);
+  \draw[flow=lab-blue] (f1) |- (t2a.west);
+  \draw[flow=lab-blue] (f1) |- (t2b.west);
+
+  \coordinate (m1) at (72.8,17.5);
+  \draw[line width=0.8pt,lab-orange] (t2a.east) -| (m1);
+  \draw[line width=0.8pt,lab-orange] (t2b.east) -| (m1);
+  \draw[flow=lab-orange] (m1) -- (t3.west);
+
+  \coordinate (f2) at (109.4,17.5);
+  \draw[line width=0.8pt,lab-teal] (t3.east) -- (f2);
+  \draw[flow=lab-teal] (f2) |- (t4a.west);
+  \draw[flow=lab-teal] (f2) |- (t4b.west);
 \end{tikzpicture}
 \end{document}
