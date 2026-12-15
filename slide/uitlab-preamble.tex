@@ -1,0 +1,55 @@
+% =====================================================================
+%  uitlab-preamble.tex -- dùng chung cho mọi bài trình bày của nhóm
+%    \documentclass[aspectratio=169,11pt]{beamer}
+%    \input{uitlab-preamble}
+%  Biên dịch: xelatex (hoặc python build.py). Cần font Montserrat
+%  (có sẵn trong MiKTeX/TeX Live; bản cài cho máy: thư mục ../fonts).
+% =====================================================================
+\graphicspath{{assets/}{figs/}}
+
+% ---- font: chữ, toán và hình cùng một mặt chữ
+\usepackage{fontspec}
+\setmainfont{Montserrat}[
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setsansfont{Montserrat}[
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setmonofont{Consolas}[Scale=0.92]   % không có Consolas: đổi thành {DejaVu Sans Mono}
+\usefonttheme{professionalfonts}
+\usefonttheme[onlymath]{serif}
+
+\usetheme{UITLab}
+
+% ---- gói tiện ích
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,multirow,colortbl}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{listings}
+\usepackage{qrcode}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xurl}
+\hypersetup{colorlinks=true,urlcolor=lab-blue,linkcolor=lab-navy}
+
+% tiếng Việt: không ngắt từ bằng gạch nối; không chèn khoảng trắng thừa sau dấu câu
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\frenchspacing
+
+\input{uitlab-math}
+% ô giữ chỗ cần thay: \ph{Tên bài báo} -> chữ cam nghiêng ‹Tên bài báo›
+% (không viết <...> trong slide: beamer hiểu \item <...> là lệnh overlay)
+% (trên nền tối -- chân trang, trang phần, trang kết -- giữ màu chữ của nền)
+\makeatletter
+\newcommand{\ph}[1]{\leavevmode{\iflab@inv\else\color{lab-orange}\fi\itshape ‹#1›}}
+\makeatother
+\input{config}
+\input{uitlab-macros}
+
+% \texttt trong chữ nhỏ: Consolas co 0,92 cho ra dưới 8 pt -> nâng lên tối thiểu 8 pt
+\makeatletter
+\renewcommand{\texttt}[1]{\ifmmode\hbox{\ttfamily #1}\else{\ttfamily
+  \ifdim\f@size pt<8.7pt\fontsize{8.7}{\f@baselineskip}\selectfont\fi #1}\fi}
+\makeatother

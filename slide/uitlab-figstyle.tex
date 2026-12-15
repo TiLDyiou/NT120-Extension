@@ -1,0 +1,71 @@
+% =====================================================================
+%  uitlab-figstyle.tex -- preamble cho hình standalone trong figs/
+%    \documentclass[11pt,border=0pt]{standalone}
+%    \input{../uitlab-figstyle}
+%    \begin{tikzpicture}[lab canvas]\FigCanvas{144}{50} ... \end{tikzpicture}
+%  - Tọa độ tính bằng mm; khung = kích thước THẬT trên slide (rộng chữ 144 mm,
+%    cao tối đa khoảng 68 mm cho hình đứng một mình, 50 mm nếu có thêm 1 hộp chữ).
+%  - Chèn bằng \includegraphics{fig_x.pdf}, KHÔNG co giãn (không dùng width=...).
+%  - Chữ: thân 9 pt (\fsNine), phụ 8 pt (\fsEight); không dùng chữ nhỏ hơn 8 pt.
+%  - Mỗi hình có khối % DRAW-SPEC ở đầu tệp (thông điệp, thứ tự đọc, dữ liệu, kích thước).
+% =====================================================================
+\usepackage{fontspec}
+\setmainfont{Montserrat}[
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setsansfont{Montserrat}[
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setmonofont{Consolas}[Scale=0.92]
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,shapes.misc,fit,backgrounds}
+\usepackage{fontawesome5}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{../uitlab-palette}
+\input{../uitlab-math}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\frenchspacing
+
+\newcommand{\fsEight}{\fontsize{8}{9.6}\selectfont}
+\newcommand{\fsNine}{\fontsize{9}{10.8}\selectfont}
+\newcommand{\FigCanvas}[2]{\def\FigW{#1}\def\FigH{#2}%
+  \path[use as bounding box] (0,0) rectangle (#1,#2);}
+\tikzset{
+  lab canvas/.style={x=1mm,y=1mm,font=\fsNine,line cap=round,line join=round},
+  card/.style={draw=#1,fill=#1!7,rounded corners=1.2mm,line width=0.7pt,align=center,
+     inner sep=1.4mm,font=\fsNine,text=lab-ink},
+  card/.default=lab-blue,
+  solid card/.style={fill=#1,text=white,rounded corners=1.2mm,align=center,inner sep=1.4mm,
+     font=\fsNine\bfseries},
+  solid card/.default=lab-blue,
+  note8/.style={font=\fsEight,text=lab-grey,align=left,inner sep=0.6mm},
+  lab8/.style={font=\fsEight,text=lab-ink,inner sep=0.6mm},
+  head9/.style={font=\fsNine\bfseries,text=#1,inner sep=0.6mm},
+  head9/.default=lab-navy,
+  flow/.style={-{Stealth[length=2.2mm,width=1.8mm]},line width=0.8pt,draw=#1},
+  flow/.default=lab-navy,
+  dflow/.style={flow=#1,dashed},
+  dflow/.default=lab-grey,
+  badge/.style={circle,fill=#1,text=white,font=\fsEight\bfseries,inner sep=0pt,minimum size=4.2mm},
+  badge/.default=lab-orange,
+}
+\pgfplotsset{
+  lab axis/.style={
+    axis lines=left, axis line style={lab-grey!70,line width=0.6pt},
+    tick style={lab-grey!70},
+    tick label style={font=\fsEight,text=lab-grey},
+    label style={font=\fsNine,text=lab-ink},
+    title style={font=\fsNine\bfseries,text=lab-navy},
+    legend style={font=\fsEight,draw=lab-line,fill=white,fill opacity=0.92,text opacity=1,
+      rounded corners=1pt,inner sep=1.5pt},
+    legend cell align=left,
+    grid style={lab-line!70,line width=0.3pt},
+    every axis plot/.append style={line width=1pt},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    scale only axis},
+}

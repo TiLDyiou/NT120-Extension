@@ -1,0 +1,30 @@
+% DRAW-SPEC
+% message: một pipeline chung, ba thế hệ mô hình song song, cùng cho hai đầu ra; sản phẩm là extension.
+% reading-order: trái -> phải theo luồng dữ liệu; ba thẻ cam là ba họ mô hình đề xuất.
+% nodes: dữ liệu, tiền xử lý, 3 mô hình, hai đầu ra, sản phẩm.
+% encoding: dữ liệu/kế thừa xanh; mô hình đề xuất cam; đầu ra xanh lá. Kèm chữ, không chỉ dựa màu.
+% target: 144 mm x 50 mm; chữ >= 8 pt.
+\documentclass[11pt,border=0pt]{standalone}
+\input{../uitlab-figstyle}
+\begin{document}
+\begin{tikzpicture}[lab canvas,
+    st/.style={card=#1,text width=24mm,minimum width=26mm,minimum height=12mm,font=\fsEight,inner sep=0.7mm},
+    mdl/.style={solid card=lab-orange,text width=27mm,minimum width=29mm,minimum height=10mm,
+                font=\fsEight,inner sep=0.7mm}]
+  \FigCanvas{144}{50}
+  \node[st=lab-steel] (a) at (14,37) {\textbf{Dữ liệu}\\ViHSD + ViCTSD\\40.467 câu};
+  \node[st=lab-blue]  (b) at (44,37) {\textbf{Tiền xử lý tối giản}\\NFC · giữ HOA\\emoji · teencode};
+  \node[mdl] (m1) at (78,45) {\textbf{TF-IDF + LinearSVC}};
+  \node[mdl] (m2) at (78,37) {\textbf{fastText + Bi-GRU$\parallel$Conv1D}};
+  \node[mdl] (m3) at (78,29) {\textbf{BaMiBERT (Transformer)}};
+  \node[st=lab-green,text width=22mm,minimum width=24mm] (o) at (114,37)
+    {\textbf{Hai đầu ra}\\Sentiment (3)\\Toxicity (4)};
+  \draw[flow] (a) -- (b);
+  \foreach \m in {m1,m2,m3}{\draw[flow=lab-steel] (b) -- (\m);}
+  \foreach \m in {m1,m2,m3}{\draw[flow=lab-steel] (\m) -- (o);}
+  \node[card=lab-orange,text width=124mm,font=\fsEight,inner sep=1mm] (p) at (72,8)
+    {\textbf{Sản phẩm}: tiện ích Chrome \emph{Comment Guard} phủ nhãn trực tiếp lên bình luận YouTube \& Facebook
+     — TF-IDF chạy trong trình duyệt, fastText (ONNX) và BaMiBERT (INT8) chạy trên máy chủ.};
+  \draw[dflow=lab-orange] (o) |- (p);
+\end{tikzpicture}
+\end{document}

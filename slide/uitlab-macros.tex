@@ -1,0 +1,129 @@
+% =====================================================================
+%  uitlab-macros.tex -- hộp nội dung, thẻ bài báo, thẻ số liệu, ghi nguồn
+%  Mọi chữ trên slide >= 8 pt (\footnotesize trở lên); riêng ghi nguồn >= 6 pt.
+% =====================================================================
+
+% ---------------------------------------------------------- hộp có tiêu đề
+% \begin{labbox}{màu}{biểu tượng}{tiêu đề} ... \end{labbox}
+\newtcolorbox{labbox}[4][]{enhanced,colback=#2!6!white,colframe=#2,
+  boxrule=0.6pt,arc=2.5mm,left=2mm,right=2mm,top=1mm,bottom=1mm,
+  fonttitle=\footnotesize\bfseries,coltitle=white,colbacktitle=#2,
+  title={#3\ \ #4},attach boxed title to top left={xshift=2.5mm,yshift=-2mm},
+  boxed title style={arc=1.5mm,boxrule=0pt},before upper={\footnotesize\raggedright},#1}
+
+% hộp chung
+\newenvironment{keybox}[1][Ý chính]{\begin{labbox}{lab-blue}{\faKey}{#1}}{\end{labbox}}
+\newenvironment{warnbox}[1][Lưu ý]{\begin{labbox}{lab-red}{\faExclamationTriangle}{#1}}{\end{labbox}}
+\newenvironment{tipbox}[1][Gợi ý]{\begin{labbox}{lab-green}{\faLightbulb[regular]}{#1}}{\end{labbox}}
+\newenvironment{termbox}[1][Định nghĩa]{\begin{labbox}{lab-blue}{\faBookOpen}{#1}}{\end{labbox}}
+\newenvironment{stepbox}[1][Từng bước]{\begin{labbox}{lab-teal}{\faListOl}{#1}}{\end{labbox}}
+\newenvironment{exbox}[1][Ví dụ]{\begin{labbox}{lab-teal}{\faCalculator}{#1}}{\end{labbox}}
+\newenvironment{probbox}[1][Bài toán]{\begin{labbox}{lab-steel}{\faBriefcase}{#1}}{\end{labbox}}
+% hộp riêng cho trình bày nghiên cứu
+\newenvironment{rqbox}[1][Câu hỏi nghiên cứu]{\begin{labbox}{lab-purple}{\faQuestionCircle}{#1}}{\end{labbox}}
+\newenvironment{contribbox}[1][Đóng góp]{\begin{labbox}{lab-green}{\faStar}{#1}}{\end{labbox}}
+\newenvironment{resultbox}[1][Kết quả]{\begin{labbox}{lab-teal}{\faChartBar}{#1}}{\end{labbox}}
+\newenvironment{limitbox}[1][Hạn chế]{\begin{labbox}{lab-orange}{\faExclamationCircle}{#1}}{\end{labbox}}
+\newenvironment{strengthbox}[1][Điểm mạnh]{\begin{labbox}{lab-green}{\faThumbsUp[regular]}{#1}}{\end{labbox}}
+\newenvironment{weakbox}[1][Điểm yếu]{\begin{labbox}{lab-red}{\faThumbsDown[regular]}{#1}}{\end{labbox}}
+\newenvironment{discussbox}[1][Câu hỏi thảo luận]{\begin{labbox}{lab-purple}{\faComments[regular]}{#1}}{\end{labbox}}
+\newenvironment{ideabox}[1][Áp dụng cho nhóm]{\begin{labbox}{lab-orange}{\faRocket}{#1}}{\end{labbox}}
+
+% hộp không tiêu đề, viền trái
+\newtcolorbox{plainbox}[1][lab-blue]{enhanced,colback=#1!7!white,colframe=#1!7!white,
+  boxrule=0pt,arc=2mm,left=2mm,right=2mm,top=1mm,bottom=1mm,before upper={\small\raggedright},
+  borderline west={2.5pt}{0pt}{#1}}
+
+% ---------------------------------------------------------- thẻ bài báo
+% \papercard{tên bài}{tác giả}{nơi công bố, năm}{đường dẫn DOI/arXiv}
+\newcommand{\papercard}[4]{%
+  \begin{tcolorbox}[enhanced,colback=lab-light,colframe=lab-blue,boxrule=0.8pt,arc=2.5mm,
+     left=3mm,right=3mm,top=2mm,bottom=2mm,sidebyside,lefthand ratio=0.78,
+     sidebyside align=center,segmentation style={draw=none}]
+    {\color{lab-navy}\large\bfseries #1\par}\vspace{2mm}
+    {\small\faUsers\ \ #2\par}\vspace{1mm}
+    {\small\faUniversity\ \ #3\par}\vspace{1mm}
+    {\footnotesize\color{lab-grey}\faLink\ \ \url{#4}\par}
+    \tcblower\centering
+    \qrcode[height=2cm]{#4}\\[1mm]{\footnotesize\color{lab-grey}quét để mở}
+  \end{tcolorbox}}
+
+% ---------------------------------------------------------- thẻ số liệu
+% \statcard{màu}{con số}{nhãn}
+\newcommand{\statcard}[3]{%
+  \begin{tcolorbox}[enhanced,colback=#1!8!white,colframe=#1!8!white,arc=2.5mm,
+     boxrule=0pt,halign=center,valign=center,left=1mm,right=1mm,top=1.2mm,bottom=1.2mm,
+     borderline north={2pt}{0pt}{#1}]
+   {\color{#1}\large\bfseries #2}\\[1pt]{\footnotesize\color{lab-grey}#3}
+  \end{tcolorbox}}
+
+% ---------------------------------------------------------- nhấn mạnh
+\newcommand{\hl}[1]{\textcolor{lab-blue}{\textbf{#1}}}
+\newcommand{\hlr}[1]{\textcolor{lab-red}{\textbf{#1}}}
+\newcommand{\hlg}[1]{\textcolor{lab-green}{\textbf{#1}}}
+\newcommand{\hlo}[1]{\textcolor{lab-orange}{\textbf{#1}}}
+\newcommand{\muted}[1]{\textcolor{lab-grey}{#1}}
+\newcommand{\term}[2]{\textbf{#1}~\textcolor{lab-grey}{\textit{(#2)}}}
+\newcommand{\cmark}{\textcolor{lab-green}{\faCheck}}
+\newcommand{\xmark}{\textcolor{lab-red}{\faTimes}}
+\newcommand{\pmark}{\textcolor{lab-orange}{\faAdjust}}   % một phần
+\newcommand{\tagpill}[2][lab-blue]{\tikz[baseline=(t.base)]\node[fill=#1,text=white,
+  rounded corners=1.6mm,inner xsep=4pt,inner ysep=1.5pt,font=\footnotesize\bfseries](t){#2};}
+
+% cách đọc hình: một dòng ngay dưới hình
+\newcommand{\readfig}[1]{{\footnotesize\raggedright\textcolor{lab-grey}{\faEye[regular]\ \textbf{Cách đọc hình:}}\ #1\par}}
+% câu dẫn mở đầu một phần
+\newcommand{\leadq}[1]{\begin{plainbox}[lab-orange]\faCompass\ \textbf{Vấn đề:}\ #1\end{plainbox}}
+
+% ghi nguồn ở góc dưới trái (>= 6 pt); \srcnote{Tác giả, Hội nghị năm}
+\newcommand{\srcnote}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+   \node[anchor=south west,font=\fontsize{6}{7}\selectfont,text=lab-grey,text width=5.6cm,
+     align=left,inner sep=1pt]
+     at ($(current page.south west)+(1.9,0.05)$) {\textbf{Nguồn:} #1};
+  \end{tikzpicture}}
+
+% ---------------------------------------------------------- trang mục lục, trang kết, phụ lục
+\newcommand{\outlineframe}[1][Nội dung trình bày]{%
+  \begin{frame}{#1}
+    \begin{columns}[c]
+    \begin{column}{0.62\textwidth}\tableofcontents\end{column}
+    \begin{column}{0.34\textwidth}\centering
+      {\color{lab-line}\fontsize{70}{70}\selectfont\talkicon}
+    \end{column}
+    \end{columns}
+  \end{frame}}
+
+% \closingframe{lời cảm ơn}{dòng phụ}
+\newcommand{\closingframe}[2]{%
+  {\setbeamertemplate{frametitle}{}
+  \begin{frame}[plain,noframenumbering]
+  \csname lab@invtrue\endcsname
+  \begin{tikzpicture}[remember picture,overlay]
+    \shade[left color=lab-navy,right color=lab-blue!70!lab-navy]
+      (current page.south west) rectangle (current page.north east);
+    \node[font=\fontsize{30}{34}\selectfont\bfseries,text=white] at ($(current page.center)+(0,1.4)$) {#1};
+    \node[font=\large,text=lab-sky] at ($(current page.center)+(0,0.3)$) {#2};
+    \node[font=\small,text=white!85,align=center] at ($(current page.center)+(0,-0.8)$)
+      {\faUser\ \presenter\quad\faEnvelope[regular]\ \presenteremail\\[2pt]\groupname};
+    \node[anchor=south,inner sep=0pt] at ($(current page.south)+(0,0.45)$)
+      {\colorbox{white}{\includegraphics[height=0.75cm]{vnuhcm_logo.png}\hspace{3mm}\includegraphics[height=0.75cm]{uit_logo.png}}};
+  \end{tikzpicture}
+  \end{frame}}}
+
+% \backupslides: mở phần phụ lục (slide dự phòng cho hỏi đáp)
+\makeatletter
+\newcommand{\backupslides}{\appendix\lab@sectionpage{\faIcon{layer-group}}{Phụ lục: slide dự phòng}}
+\makeatother
+
+% ---------------------------------------------------------- code
+\definecolor{code-bg}{HTML}{F5F8FC}
+\definecolor{code-kw}{HTML}{0B61A4}
+\definecolor{code-str}{HTML}{1F8A5B}
+\definecolor{code-com}{HTML}{7B8494}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{code-bg},
+  keywordstyle=\color{code-kw}\bfseries,stringstyle=\color{code-str},
+  commentstyle=\color{code-com}\itshape,numbers=none,
+  frame=single,framerule=0pt,rulecolor=\color{code-bg},framesep=3pt,
+  showstringspaces=false,tabsize=4,columns=fullflexible,keepspaces=true,
+  breaklines=true,upquote=true}

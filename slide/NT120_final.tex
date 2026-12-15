@@ -1,0 +1,405 @@
+% =====================================================================
+%  NT120_final.tex -- Đồ án cuối kỳ NT120: Comment Guard
+%  Biên dịch: python build.py NT120_final   (hoặc xelatex NT120_final.tex 2 lần)
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{uitlab-preamble}
+\renewcommand{\talktype}{Đồ án cuối kỳ · NT120}
+\renewcommand{\talkicon}{\faComments}
+\renewcommand{\talkvenue}{\ph{Lớp / Hội đồng}}
+\renewcommand{\talkshort}{NT120 Comment Guard}
+
+\title{Comment Guard: phân loại thái độ và mức độ độc hại cho bình luận tiếng Việt}
+\subtitle{Ba thế hệ NLP (TF-IDF, fastText, Transformer) và tiện ích trình duyệt thời gian thực}
+
+\begin{document}
+
+\begin{frame}[plain]\titlepage\end{frame}
+
+\outlineframe
+
+% =====================================================================
+\partsection{01}{Đặt vấn đề}
+
+\begin{frame}{Bối cảnh: bài toán kiểm duyệt bình luận tiếng Việt}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}\statcard{lab-blue}{40.467}{bình luận được gán nhãn thủ công (train + valid + challenge)}\end{column}
+    \begin{column}{0.31\textwidth}\statcard{lab-orange}{7 lớp}{3 mức thái độ $\times$ 4 mức độc hại, gán đồng thời trên mỗi câu}\end{column}
+    \begin{column}{0.31\textwidth}\statcard{lab-red}{0,65\%}{tỉ lệ lớp ``đe doạ'' (Toxicity 3) — lệch lớp tới $\sim$135 lần}\end{column}
+  \end{columns}
+  \vspace{3mm}
+  \begin{plainbox}[lab-orange]
+    Bình luận YouTube/Facebook tiếng Việt đầy tiếng lóng, mỉa mai và viết tắt né chữ. Vừa cần \hl{hiểu thái độ} vừa cần \hl{chặn nội dung độc hại}, nhưng lớp độc hại nặng lại cực hiếm nên mô hình dễ bỏ sót.
+  \end{plainbox}
+  \srcnote{Bộ dữ liệu NT120 gộp từ ViHSD và UIT-ViCTSD, số liệu tính tại 2026-11.}
+\end{frame}
+
+\begin{frame}{Bài toán và câu hỏi nghiên cứu}
+  \begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{probbox}[Phát biểu bài toán]
+      \textbf{Đầu vào}: một bình luận tiếng Việt thô.\\
+      \textbf{Đầu ra}: đồng thời 2 nhãn —\\
+      \quad Sentiment $\in\{-1,0,1\}$,\\
+      \quad Toxicity $\in\{0,1,2,3\}$.\\
+      \textbf{Ràng buộc}: lệch lớp mạnh; chạy được thời gian thực ngay trên trình duyệt.
+    \end{probbox}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{rqbox}
+      \begin{enumerate}\setlength\itemsep{3pt}
+        \item \textbf{RQ1}: ba thế hệ NLP (tuyến tính $\to$ embedding $\to$ Transformer) đánh đổi thế nào giữa độ chính xác và chi phí?
+        \item \textbf{RQ2}: xử lý lệch lớp cực mạnh ở trục Toxicity ra sao?
+        \item \textbf{RQ3}: có triển khai được lên tiện ích trình duyệt thực tế không?
+      \end{enumerate}
+    \end{rqbox}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Đóng góp chính của đề tài}
+  \begin{contribbox}[Đề tài đóng góp]
+    \begin{enumerate}\setlength\itemsep{4pt}
+      \item \textbf{Dữ liệu}: gộp và duyệt lại ViHSD + ViCTSD theo một bộ quy tắc gán nhãn thống nhất cho mạng xã hội tiếng Việt; tạo tập \hl{challenge} làm benchmark mù không trùng dữ liệu huấn luyện.
+      \item \textbf{Phương pháp}: ba mô hình đa nhiệm cùng một pipeline — TF-IDF+LinearSVC, fastText+Bi-GRU$\parallel$Conv1D, và BaMiBERT (Transformer) — với cơ chế riêng cho lớp hiếm.
+      \item \textbf{Sản phẩm}: tiện ích Chrome \hl{Comment Guard} phủ nhãn trực tiếp lên bình luận YouTube/Facebook, chạy được cả offline lẫn qua máy chủ.
+    \end{enumerate}
+  \end{contribbox}
+\end{frame}
+
+% =====================================================================
+\partsection{02}{Dữ liệu và gán nhãn}
+
+\begin{frame}{Bộ dữ liệu: nguồn và quy mô}
+  \begin{columns}[T]
+  \begin{column}{0.54\textwidth}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\linewidth}{@{}l r X@{}}
+      \toprule \textbf{Tập} & \textbf{Số câu} & \textbf{Vai trò} \\\midrule
+      train     & 29.474 & huấn luyện \\
+      valid     & 7.756  & kiểm định, dò siêu tham số \\
+      challenge & 3.237  & benchmark mù, chấm 1 lần \\\bottomrule
+    \end{tabularx}
+    \vspace{2mm}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\linewidth}{@{}l r r r r@{}}
+      \toprule \textbf{Toxicity (train)} & \textbf{T0} & \textbf{T1} & \textbf{T2} & \textbf{T3} \\\midrule
+      Số câu & 25.940 & 2.191 & 1.151 & \hlr{192} \\\bottomrule
+    \end{tabularx}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \begin{keybox}[Đặc điểm nguồn]
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item \textbf{ViHSD}: bình luận giải trí/tin tức (stream, bóng đá, thời sự).
+        \item \textbf{ViCTSD}: bình luận báo VnExpress.
+        \item Ba thành viên (\textbf{An, Đại, Huy}) gán nhãn độc lập theo cùng bộ quy tắc.
+      \end{itemize}
+    \end{keybox}
+    \muted{\footnotesize Lớp đông nhất gấp lớp hiếm nhất $\sim$135 lần $\Rightarrow$ dùng \textbf{Macro-F1} ở mọi bước.}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Quy tắc gán nhãn và chống rò rỉ dữ liệu}
+  \begin{columns}[T]
+  \begin{column}{0.5\textwidth}
+    \begin{stepbox}[Nguyên tắc gán nhãn chính]
+      \textbf{1.} Mỉa mai/châm chọc $\Rightarrow$ Sentiment $=-1$ dù bề mặt tích cực.\\[2pt]
+      \textbf{2.} Thuần thương xót, chia buồn $\Rightarrow$ Sentiment $=1$.\\[2pt]
+      \textbf{3.} Từ tục \hl{viết đầy đủ} $\Rightarrow$ Toxicity $=2$; \hl{viết tắt/né chữ} xét theo mức công kích.\\[2pt]
+      \textbf{4.} Đọc trọn câu theo ngữ cảnh, không gán theo từ khoá máy móc.
+    \end{stepbox}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+    \begin{keybox}[Vệ sinh dữ liệu]
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item Chuẩn hoá \hl{Unicode NFC} trước khi so khớp trùng.
+        \item Khử trùng trong từng tập; gỡ rò rỉ: train $\to$ valid $\to$ challenge.
+        \item \textbf{challenge không chứa câu nào đã thấy khi huấn luyện}.
+      \end{itemize}
+    \end{keybox}
+    \muted{\footnotesize challenge được duyệt lại kỹ nhất nên tỉ lệ Negative cao hơn train/valid.}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\partsection{03}{Phương pháp đề xuất}
+
+\begin{frame}{Kiến trúc tổng thể}
+  \centering\includegraphics{fig_method.pdf}\par\vspace{1mm}
+  \raggedright
+  \readfig{ba thẻ cam là ba họ mô hình, cùng chia sẻ một pipeline tiền xử lý và cùng cho hai đầu ra.}
+  \begin{keybox}[Vì sao thiết kế như vậy]
+    Tiền xử lý \hl{tối giản} (giữ chữ hoa, emoji, teencode) để giữ nguyên tín hiệu biểu cảm — dấu hiệu quan trọng của câu độc hại.
+  \end{keybox}
+\end{frame}
+
+\begin{frame}{Ba thế hệ mô hình trên cùng một bài toán}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabularx}{\linewidth}{@{}l X X c c@{}}
+    \toprule
+    \textbf{Mô hình} & \textbf{Biểu diễn} & \textbf{Bộ phân loại} & \textbf{Thiết bị} & \textbf{Kích thước} \\\midrule
+    \textbf{TF-IDF}   & word + char n-gram (111.675 cột) & LinearSVC + Platt scaling & CPU & $\sim$30 MB \\
+    \textbf{fastText} & vector \texttt{cc.vi.300} 300 chiều & Bi-GRU $\parallel$ Conv1D (đa nhiệm) & GPU/CPU & 30,6 MB \\
+    \rowcolor{lab-light}\textbf{BaMiBERT} & Transformer encoder tiếng Việt & 2 nhánh đa nhiệm + fusion & GPU & $\sim$500 MB \\\bottomrule
+  \end{tabularx}
+  \vspace{2mm}
+  \begin{keybox}[Mẫu số chung]
+    Cả ba đều là \hl{học đa nhiệm}: một thân chung rẽ hai đầu ra Sentiment \& Toxicity, lấy \hl{Macro-F1} làm thước đo, và có cơ chế riêng để cứu lớp hiếm.
+  \end{keybox}
+\end{frame}
+
+\begin{frame}{Mô hình 1 — TF-IDF + LinearSVC (baseline tuyến tính)}
+  \begin{columns}[T]
+  \begin{column}{0.54\textwidth}
+    \begin{stepbox}[Pipeline]
+      \textbf{1.} TF-IDF song song: word (1--2 gram) \hl{+} char (2--5 gram) bắt từ viết sai/viết tắt.\\[2pt]
+      \textbf{2.} Chọn đặc trưng cân bằng lớp (Pareto): giữ cả n-gram chỉ xuất hiện ở lớp hiếm.\\[2pt]
+      \textbf{3.} LinearSVC + Platt scaling cho mỗi trục.\\[2pt]
+      \textbf{4.} \hl{Nhân ngưỡng} trục Toxicity để nâng recall lớp hiếm.
+    \end{stepbox}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \begin{tipbox}[Vì sao tuyến tính]
+      111.675 cột nhưng chỉ 37.225 câu $\Rightarrow$ số chiều $>$ số mẫu, lớp thường đã tách tuyến tính được; huấn luyện 17 giây, chạy $\sim$3.300 câu/giây trên CPU.
+    \end{tipbox}
+    \begin{resultbox}[Hiệu quả nhân ngưỡng]
+      Toxicity Macro-F1 trên challenge: \hlr{0,596} $\to$ \hlg{0,664}.
+    \end{resultbox}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Mô hình 2 — fastText + Bi-GRU $\parallel$ Conv1D}
+  \begin{columns}[T]
+  \begin{column}{0.54\textwidth}
+    \begin{stepbox}[Pipeline]
+      \textbf{1.} Nhúng \hl{fastText 300 chiều} từ \texttt{cc.vi.300.bin}, bỏ hẳn \texttt{<unk>} — từ mới vẫn có vector nhờ subword.\\[2pt]
+      \textbf{2.} Hai nhánh song song: \hl{Bi-GRU} bắt ngữ cảnh xa, \hl{Conv1D} (k=2,3) bắt cụm 2--3 âm tiết.\\[2pt]
+      \textbf{3.} Masked Max + Avg Pooling, che chặt phần đệm.\\[2pt]
+      \textbf{4.} Trọng số lớp \hl{làm dịu} + Temperature Scaling.
+    \end{stepbox}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \begin{termbox}[Trọng số lớp làm dịu]
+      $w_k=\min\!\big((\tfrac{N}{4 n_k})^{\alpha},\,C_{\max}\big)$, $\alpha{=}0,5$. Lớp 3 chỉ nặng $\sim$11,5 lần thay vì $>$130 lần.
+    \end{termbox}
+    \begin{resultbox}[Ổn định hơn hẳn]
+      Độ lệch chuẩn Toxicity-F1 giữa các seed giảm \hlg{$\sim$14 lần} so với bản Keras cũ.
+    \end{resultbox}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Mô hình 3 — BaMiBERT (Transformer đa nhiệm)}
+  \begin{columns}[T]
+  \begin{column}{0.54\textwidth}
+    \begin{stepbox}[Kiến trúc]
+      \textbf{1.} Backbone: Transformer encoder tiếng Việt (\ph{PhoBERT/XLM-R}).\\[2pt]
+      \textbf{2.} \hl{Multi-Layer Fusion}: tổ hợp có trọng số N tầng cuối.\\[2pt]
+      \textbf{3.} \hl{Masked Attention Pooling} gộp vector câu.\\[2pt]
+      \textbf{4.} Hai nhánh riêng + \hl{Multi-Sample Dropout} chống học vẹt lớp hiếm.
+    \end{stepbox}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \begin{termbox}[Xử lý lệch lớp]
+      Toxicity dùng \hl{Logit-Adjusted CE} (cộng bù theo log tần suất lớp); Sentiment dùng \hl{Label Smoothing}.
+    \end{termbox}
+    \begin{tipbox}[Đánh đổi]
+      Mạnh nhất ở Sentiment (Macro-F1 \hlg{0,688} trên challenge) và dẫn đầu điểm Kết hợp, nhưng nặng nhất và cần GPU.
+    \end{tipbox}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\partsection{04}{Thực nghiệm và đánh giá}
+
+\begin{frame}{Thiết lập thực nghiệm}
+  \begin{columns}[T]
+  \begin{column}{0.5\textwidth}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\linewidth}{@{}l X@{}}
+      \toprule \textbf{Tập dữ liệu} & \textbf{Mô tả} \\\midrule
+      train + valid & 37.230 câu, dùng để huấn luyện/CV \\
+      challenge     & 3.237 câu, benchmark mù, chấm 1 lần \\\bottomrule
+    \end{tabularx}
+  \end{column}
+  \begin{column}{0.46\textwidth}
+    \begin{keybox}[Giao thức đánh giá]
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item Thước đo chính: \hl{Macro-F1} từng trục; điểm \hl{Kết hợp} = trung bình 2 trục.
+        \item challenge chấm \hl{đúng một lần}, không dò tham số trên đó.
+        \item fastText/BaMiBERT chạy 3--5 seed, báo trung bình $\pm$ độ lệch chuẩn.
+        \item Phần cứng: RTX 3050 (6 GB) / CPU đơn luồng.
+      \end{itemize}
+    \end{keybox}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Kết quả chính}
+  \begin{columns}[T]
+  \begin{column}{0.56\textwidth}
+    \includegraphics{fig_results.pdf}
+  \end{column}
+  \begin{column}{0.41\textwidth}
+    \begin{resultbox}[Trả lời RQ1]
+      Trên \hl{challenge}, \hl{BaMiBERT} dẫn đầu (Kết hợp \textbf{0,670}) nhờ thắng rõ ở Sentiment; TF-IDF (0,650) và fastText (0,652) bám sát và còn nhỉnh hơn ở Toxicity.
+    \end{resultbox}
+    \begin{keybox}[Ý nghĩa thực tế]
+      Baseline tuyến tính 30 MB chạy ngay trong trình duyệt đã đạt $\sim$97\% điểm của Transformer nặng gấp $\sim$16 lần.
+    \end{keybox}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Bảng kết quả chi tiết}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\linewidth}{@{}X c c c l@{}}
+    \toprule
+    \textbf{Mô hình} & \textbf{Sentiment F1} & \textbf{Toxicity F1} & \textbf{Kết hợp} & \textbf{Tập đánh giá} \\\midrule
+    TF-IDF + LinearSVC            & 0,6355 & \textbf{0,6644} & 0,6500 & challenge \\
+    fastText + Bi-GRU$\parallel$Conv1D & 0,6439 & 0,6593 & 0,6516 & challenge \\
+    \rowcolor{lab-light}BaMiBERT  & \textbf{0,6883} & 0,6520 & \textbf{0,6701} & challenge \\\bottomrule
+  \end{tabularx}
+  \vspace{2mm}
+  \begin{resultbox}[Trả lời RQ2]
+    Cả ba mô hình đều đạt Toxicity Macro-F1 quanh 0,65 \emph{dù lớp đe doạ dưới 1\%}, nhờ các cơ chế cứu lớp hiếm (nhân ngưỡng / trọng số làm dịu / logit-adjusted CE); TF-IDF còn nhỉnh nhất ở trục này.
+  \end{resultbox}
+  \srcnote{Cả ba đánh giá trên cùng tập challenge 3.237 câu, chấm một lần, không dò tham số trên đó.}
+\end{frame}
+
+\begin{frame}{Phân tích lỗi}
+  \begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{exbox}[Một ca điển hình bị sai]
+      \textit{``Cố mỉm cười nhưng lòng chẳng được vui :)))''}\\[3pt]
+      Dự đoán: \hlr{Positive} — Nhãn thật: \hlg{Negative}.\\[2pt]
+      Vector tĩnh của ``mỉm cười'', ``vui'', ``:)))'' lấn át sắc thái mỉa mai.
+    \end{exbox}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{limitbox}[Hai nhóm lỗi lớn]
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item \textbf{Bỏ sót câu tiêu cực/mỉa mai}: chỉ nhận đúng $\sim$37--38\% câu Negative, hay nhầm sang Neutral.
+        \item \textbf{Bẫy từ khoá}: ``ngu'', ``dlv'' làm báo nhầm độc hại; công kích ngầm không có từ tục lại bị bỏ sót.
+      \end{itemize}
+    \end{limitbox}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\partsection{05}{Sản phẩm và kết luận}
+
+\begin{frame}{Sản phẩm: tiện ích Comment Guard}
+  \begin{columns}[T]
+  \begin{column}{0.5\textwidth}
+    \begin{stepbox}[Luồng hoạt động]
+      \textbf{1.} Content script bắt bình luận trên \hl{YouTube \& Facebook}.\\[2pt]
+      \textbf{2.} Gửi theo lô qua background service worker.\\[2pt]
+      \textbf{3.} Nhận nhãn, \hl{phủ overlay} màu theo mức độc hại ngay cạnh bình luận.
+    \end{stepbox}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+    \begin{keybox}[Triển khai 3 mô hình (RQ3)]
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item \textbf{TF-IDF Local}: chạy \hl{ngay trong trình duyệt}, offline sau khi tải 1 lần.
+        \item \textbf{fastText (ONNX)} và \textbf{BaMiBERT (INT8)}: chạy trên \hl{máy chủ Rust} qua relay Cloudflare.
+      \end{itemize}
+    \end{keybox}
+    \muted{\footnotesize Extension (MV3) + server (Rust) + relay (Cloudflare Worker).}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Kết luận và hạn chế}
+  \begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{keybox}[Kết luận]
+      \begin{enumerate}\setlength\itemsep{2pt}
+        \item \textbf{RQ1}: BaMiBERT đạt Kết hợp cao nhất (0,670), nhưng baseline tuyến tính nhỏ gọn bám rất sát ($\sim$97\%).
+        \item \textbf{RQ2}: các cơ chế cứu lớp hiếm giữ được Toxicity Macro-F1 $\sim$0,65 dù lệch lớp 135 lần.
+        \item \textbf{RQ3}: đã triển khai thật trên YouTube/Facebook.
+      \end{enumerate}
+    \end{keybox}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{limitbox}
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item train/valid \textbf{chưa} duyệt lại theo quy tắc mới như challenge.
+        \item Chênh lệch điểm ba mô hình nhỏ ($<$0,02), cần kiểm định ý nghĩa thống kê.
+        \item Mô hình còn bỏ sót mỉa mai và công kích ngầm.
+      \end{itemize}
+    \end{limitbox}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Hướng phát triển}
+  \begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{ideabox}[Hướng phát triển]
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item Lượng tử hoá INT8 \& chưng cất BaMiBERT để phục vụ nhanh hơn.
+        \item Duyệt lại train/valid theo quy tắc mới, cân bằng dữ liệu lớp hiếm.
+        \item Tăng cường dữ liệu mỉa mai; thêm ngữ cảnh câu cha/tiêu đề.
+      \end{itemize}
+    \end{ideabox}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{contribbox}[Mã nguồn]
+      \footnotesize
+      Dữ liệu, ba mô hình và tiện ích được tách thành các repo riêng của nhóm (NT120-Dataset, -TFIDF, -fastText, -BaMiBERT, -Extension). \tagpill[lab-green]{hoàn thành}
+    \end{contribbox}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\closingframe{Xin chân thành cảm ơn!}{Kính mong nhận được ý kiến của quý thầy cô}
+
+% =====================================================================
+\backupslides
+
+\begin{frame}{Dự phòng: cấu hình chính của ba mô hình}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule \textbf{Mô hình} & \textbf{Cấu hình đã chốt} \\\midrule
+    TF-IDF   & C$\approx$0,22 (Sent) / 0,48 (Tox); hệ số ngưỡng Tox = 1 / 1,8 / 1,8 / 2,8 \\
+    fastText & R2\_17: H=128, E=5, lr=$10^{-3}$, dropout=0,5, $\alpha$=0,5, $C_{\max}$=10; $T_\text{sent}$=1,47, $T_\text{tox}$=1,29 \\
+    BaMiBERT & 4 tầng fusion, 5 dropout mask, dropout=0,2, max\_len=256, 5-fold ensemble \\\bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Dự phòng: ma trận nhầm lẫn Toxicity (BaMiBERT, challenge)}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\linewidth}{@{}l r r r r@{}}
+    \toprule \textbf{Thật \textbackslash\ Đoán} & \textbf{T0} & \textbf{T1} & \textbf{T2} & \textbf{T3} \\\midrule
+    T0 & 2.622 & 66 & 14 & 34 \\
+    T1 & 79 & 186 & 30 & 19 \\
+    T2 & 25 & 25 & 100 & 8 \\
+    T3 & 6 & 0 & 3 & \hlg{20} \\\bottomrule
+  \end{tabularx}
+  \vspace{1mm}
+  \muted{\footnotesize Lớp T3 (đe doạ) vẫn bắt được 20/29 câu trên challenge dù chỉ chiếm 0,9\% tập này.}
+\end{frame}
+
+\begin{frame}{Tài liệu tham khảo}
+  \footnotesize
+  \begin{enumerate}\setlength\itemsep{3pt}
+    \item[{[1]}] S.T. Luu, K.V. Nguyen, N.L.-T. Nguyen. \emph{A Large-scale Dataset for Hate Speech Detection on Vietnamese Social Media Texts (ViHSD)}. IEA/AIE, 2021.
+    \item[{[2]}] L. Phan \emph{et al.} \emph{UIT-ViCTSD: Constructive and Toxic Speech Detection for Vietnamese}. 2021.
+    \item[{[3]}] P. Bojanowski, E. Grave, A. Joulin, T. Mikolov. \emph{Enriching Word Vectors with Subword Information (fastText)}. TACL, 2017.
+    \item[{[4]}] D.Q. Nguyen, A.T. Nguyen. \emph{PhoBERT: Pre-trained language models for Vietnamese}. Findings of EMNLP, 2020.
+  \end{enumerate}
+\end{frame}
+
+\end{document}

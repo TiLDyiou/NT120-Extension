@@ -1,0 +1,45 @@
+% =====================================================================
+%  uitlab-math.tex -- toán dùng cùng font Montserrat với chữ ("math follows
+%  the text face"). Dùng chung cho slide (uitlab-preamble) và hình standalone (uitlab-figstyle).
+%  - mathastext: chữ cái Latin trong toán -> Montserrat nghiêng.
+%  - Với XeTeX, mathastext 1.4e KHÔNG đổi được chữ số và + = ( ) ... (vẫn ra CMR10),
+%    nên đặt \Umathcode trực tiếp cho các ký tự đó và cho các ký hiệu Montserrat có sẵn
+%    (π × · − ≈ ≤ ≥ → ≠). Ký hiệu không có trong Montserrat (⇒, chữ Hy Lạp khác π) giữ CM.
+% =====================================================================
+\usepackage[italic,defaultmathsizes]{mathastext}
+\DeclareSymbolFont{ntup}{TU}{\sfdefault}{m}{n}
+\SetSymbolFont{ntup}{bold}{TU}{\sfdefault}{b}{n}
+\DeclareSymbolFont{ntit}{TU}{\sfdefault}{m}{it}
+\SetSymbolFont{ntit}{bold}{TU}{\sfdefault}{b}{it}
+% mathastext đặt lại mathcode của chữ số, + = ... lúc \begin{document}, nên phải đặt SAU nó.
+\AtBeginDocument{%
+% chữ số (lớp 7 = ord "biến": \mathbf{...} đổi được sang đậm)
+\Umathcode`0=7 \symntup `0 \Umathcode`1=7 \symntup `1 \Umathcode`2=7 \symntup `2
+\Umathcode`3=7 \symntup `3 \Umathcode`4=7 \symntup `4 \Umathcode`5=7 \symntup `5
+\Umathcode`6=7 \symntup `6 \Umathcode`7=7 \symntup `7 \Umathcode`8=7 \symntup `8
+\Umathcode`9=7 \symntup `9
+% phép toán (2 = bin), quan hệ (3 = rel), ngoặc (4 = open, 5 = close), dấu câu
+\Umathcode`+=2 \symntup `+
+\Umathcode`==3 \symntup `=
+\Umathcode`<=3 \symntup `<
+\Umathcode`>=3 \symntup `>
+\Umathcode`(=4 \symntup `(
+\Umathcode`)=5 \symntup `)
+\Umathcode`[=4 \symntup `[
+\Umathcode`]=5 \symntup `]
+\Umathcode`/=0 \symntup `/
+\Umathcode`-=2 \symntup "2212
+}
+% ký hiệu Montserrat có sẵn
+\Umathchardef\pi=0 \symntit "03C0
+\Umathchardef\times=2 \symntup "00D7
+\Umathchardef\cdot=2 \symntup "00B7
+\Umathchardef\approx=3 \symntup "2248
+\Umathchardef\le=3 \symntup "2264
+\Umathchardef\leq=3 \symntup "2264
+\Umathchardef\ge=3 \symntup "2265
+\Umathchardef\geq=3 \symntup "2265
+\Umathchardef\neq=3 \symntup "2260
+\Umathchardef\ne=3 \symntup "2260
+\Umathchardef\rightarrow=3 \symntup "2192
+\Umathchardef\to=3 \symntup "2192
