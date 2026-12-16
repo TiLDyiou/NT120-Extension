@@ -8,8 +8,7 @@
 \begin{tikzpicture}[lab canvas,
     track/.style={draw=#1!55,fill=#1!4,rounded corners=1.4mm,line width=0.6pt,minimum width=108mm,minimum height=17.5mm},
     sbox/.style={draw=#1!80,fill=white,rounded corners=1mm,line width=0.6pt,text width=30.5mm,minimum width=32.5mm,minimum height=9.5mm,align=center,font=\fsEight,inner sep=0.8mm},
-    tbox/.style={draw=#1!80,fill=white,rounded corners=1mm,line width=0.6pt,text width=23.6mm,minimum width=24.8mm,minimum height=9.5mm,align=center,font=\fsEight,inner sep=0.6mm},
-    tinyflow/.style={-{Stealth[length=1.2mm,width=1.0mm]},line width=0.6pt,draw=lab-grey}]
+    tbox/.style={draw=#1!80,fill=white,rounded corners=1mm,line width=0.6pt,text width=23.6mm,minimum width=24.8mm,minimum height=9.5mm,align=center,font=\fsEight,inner sep=0.6mm}]
   \FigCanvas{144}{40}
 
   % Đầu vào bên trái
@@ -29,9 +28,6 @@
   \node[tbox=lab-teal]   (m1) at (75.9,6.7)  {\textbf{\color{lab-teal}Mức 1}\\Thiếu lịch sự};
   \node[tbox=lab-orange] (m2) at (102.6,6.7) {\textbf{\color{lab-orange}Mức 2}\\Xúc phạm};
   \node[tbox=lab-red]    (m3) at (129.3,6.7) {\textbf{\color{lab-red}Mức 3}\\Thù ghét, đe dọa};
-  \draw[tinyflow] (m0) -- (m1);
-  \draw[tinyflow] (m1) -- (m2);
-  \draw[tinyflow] (m2) -- (m3);
 
   % Nhánh rẽ từ đầu vào
   \coordinate (fk) at (31.5,20);

@@ -1,14 +1,14 @@
 % DRAW-SPEC
-% message: hiệu quả của hiệu chỉnh hậu kỳ trên trục Toxicity và mức 3 của TF-IDF và BamiBERT.
-% reading-order: 4 cặp cột trước và sau hiệu chỉnh trên tập challenge.
-% target: 82 mm x 56 mm; chữ >= 8 pt.
+% message: so sánh F1 trước và sau hiệu chỉnh hậu kỳ trên trục Toxicity và lớp cực hiếm mức 3 của TF-IDF và BamiBERT.
+% reading-order: 4 cặp cột trước (xám) và sau hiệu chỉnh (xanh ngọc) trên tập challenge.
+% target: 76 mm x 47 mm; chữ >= 8 pt.
 \documentclass[11pt,border=0pt]{standalone}
 \input{../uitlab-figstyle}
 \begin{document}
 \begin{tikzpicture}[lab canvas]
-  \FigCanvas{82}{56}
-  \begin{axis}[lab axis,at={(14mm,15mm)},anchor=south west,width=64mm,height=30mm,
-      ybar,bar width=4.8mm,ymin=0,ymax=0.96,enlarge x limits=0.18,
+  \FigCanvas{76}{47}
+  \begin{axis}[lab axis,at={(12.5mm,14.5mm)},anchor=south west,width=61mm,height=24.5mm,
+      ybar,bar width=4.3mm,ymin=0,ymax=1.12,enlarge x limits=0.18,
       symbolic x coords={TF-Tox,TF-M3,BB-Tox,BB-M3},xtick=data,
       xticklabels={{TF-IDF\\Toxicity},{TF-IDF\\Mức 3},{BamiBERT\\Toxicity},{BamiBERT\\Mức 3}},
       xticklabel style={align=center,font=\fsEight},
@@ -17,12 +17,12 @@
       every node near coord/.append style={font=\fsEight\bfseries,text=lab-ink,
         /pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=3,
         /pgf/number format/use comma,rotate=90,anchor=west},
-      legend style={at={(0.5,1.20)},anchor=north,legend columns=2,/tikz/every even column/.append style={column sep=3mm}},
+      legend style={at={(0.5,1.24)},anchor=north,legend columns=2,/tikz/every even column/.append style={column sep=2.5mm}},
       legend image code/.code={\draw[#1,draw=none] (0cm,-0.08cm) rectangle (0.24cm,0.12cm);}]
     \addplot[fill=lab-grey!60,draw=none] coordinates {(TF-Tox,0.5958) (TF-M3,0.3784) (BB-Tox,0.6520) (BB-M3,0.3636)};
     \addplot[fill=lab-teal,draw=none]    coordinates {(TF-Tox,0.6644) (TF-M3,0.5778) (BB-Tox,0.6792) (BB-M3,0.4651)};
     \legend{Trước hiệu chỉnh,Sau hiệu chỉnh}
   \end{axis}
-  \node[note8,anchor=south east] at (80,0.8) {Tập challenge (3.237 câu)};
+  \node[note8,anchor=south east] at (74.5,0.4) {Tập challenge (3.237 câu)};
 \end{tikzpicture}
 \end{document}

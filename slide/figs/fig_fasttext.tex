@@ -1,42 +1,42 @@
 % DRAW-SPEC
-% message: sơ đồ tổng quan mô hình fastText nhúng subword, trích xuất song song Bi-GRU và Conv1D, gộp Masked Pooling cho hai đầu ra.
+% message: sơ đồ tổng quan mô hình fastText biểu diễn từng âm tiết 300 chiều, trích xuất song song Bi-GRU và Conv1D, tóm gọn qua Masked Pooling rồi qua hai đầu ra MLP + Softmax có hiệu chuẩn.
 % reading-order: trái sang phải, phân hai nhánh song song rồi hợp nhất tại Masked Pooling trước khi tách hai đầu ra.
-% target: 144 mm x 35 mm; chữ >= 8 pt.
+% target: 144 mm x 37 mm; chữ >= 8 pt.
 \documentclass[11pt,border=0pt]{standalone}
 \input{../uitlab-figstyle}
 \begin{document}
 \begin{tikzpicture}[lab canvas,
-    tall/.style={card=#1,minimum height=32.0mm,font=\fsNine,inner sep=1.2mm},
-    br/.style={card=#1,minimum height=14.4mm,font=\fsNine,inner sep=1.0mm}]
-  \FigCanvas{144}{35}
+    tall/.style={card=#1,minimum height=35.0mm,font=\fsNine,inner sep=0.9mm},
+    br/.style={card=#1,minimum height=16.6mm,font=\fsNine,inner sep=0.9mm}]
+  \FigCanvas{144}{37}
 
-  \node[tall=lab-blue,text width=28.6mm,minimum width=31.2mm] (t1) at (15.9,17.5)
-    {\textbf{Nhúng fastText}\\[3pt]{\fsEight Vector âm tiết\\và ký tự con}};
+  \node[tall=lab-blue,text width=27.0mm,minimum width=29.0mm] (t1) at (14.8,18.5)
+    {\textbf{Biểu diễn fastText}\\[3pt]{\fsEight Đổi từng âm tiết\\thành vector\\300 chiều}};
 
-  \node[br=lab-orange,text width=30.6mm,minimum width=33.2mm] (t2a) at (53.8,26.3)
-    {\textbf{Nhánh Bi-GRU}\\[2pt]{\fsEight Ngữ cảnh toàn câu}};
-  \node[br=lab-orange,text width=30.6mm,minimum width=33.2mm] (t2b) at (53.8,8.7)
-    {\textbf{Nhánh Conv1D}\\[2pt]{\fsEight Cụm từ ghép cục bộ}};
+  \node[br=lab-orange,text width=22.8mm,minimum width=24.8mm] (t2a) at (46.2,27.8)
+    {\textbf{Nhánh Bi-GRU}};
+  \node[br=lab-orange,text width=22.8mm,minimum width=24.8mm] (t2b) at (46.2,9.2)
+    {\textbf{Nhánh Conv1D}};
 
-  \node[tall=lab-teal,text width=28.4mm,minimum width=31.0mm] (t3) at (91.5,17.5)
-    {\textbf{Masked Pooling}\\[3pt]{\fsEight Gộp cực đại, trung bình\\Loại bỏ phần đệm}};
+  \node[tall=lab-teal,text width=27.0mm,minimum width=29.0mm] (t3) at (77.6,18.5)
+    {\textbf{Masked Pooling}\\[3pt]{\fsEight Tóm gọn cả câu\\thành 1 vector}};
 
-  \node[br=lab-green,text width=28.8mm,minimum width=31.2mm] (t4a) at (128.1,26.3)
-    {\textbf{Trục Sentiment}\\[2pt]{\fsEight 3 mức thái độ}};
-  \node[br=lab-green,text width=28.8mm,minimum width=31.2mm] (t4b) at (128.1,8.7)
-    {\textbf{Trục Toxicity}\\[2pt]{\fsEight 4 mức độc hại}};
+  \node[br=lab-green,text width=44.4mm,minimum width=46.4mm] (t4a) at (120.3,27.8)
+    {\textbf{Trục Sentiment (3 mức)}\\[1.5pt]{\fsEight MLP + Softmax (-1, 0, +1)\\Hiệu chuẩn $T \rightarrow \mathrm{argmax}$}};
+  \node[br=lab-green,text width=44.4mm,minimum width=46.4mm] (t4b) at (120.3,9.2)
+    {\textbf{Trục Toxicity (4 mức)}\\[1.5pt]{\fsEight MLP + Softmax ($0 \rightarrow 3$)\\Hiệu chuẩn $T$, bù $\beta \rightarrow \mathrm{argmax}$}};
 
-  \coordinate (f1) at (33.9,17.5);
+  \coordinate (f1) at (31.55,18.5);
   \draw[line width=0.8pt,lab-blue] (t1.east) -- (f1);
   \draw[flow=lab-blue] (f1) |- (t2a.west);
   \draw[flow=lab-blue] (f1) |- (t2b.west);
 
-  \coordinate (m1) at (72.8,17.5);
+  \coordinate (m1) at (60.85,18.5);
   \draw[line width=0.8pt,lab-orange] (t2a.east) -| (m1);
   \draw[line width=0.8pt,lab-orange] (t2b.east) -| (m1);
   \draw[flow=lab-orange] (m1) -- (t3.west);
 
-  \coordinate (f2) at (109.4,17.5);
+  \coordinate (f2) at (94.6,18.5);
   \draw[line width=0.8pt,lab-teal] (t3.east) -- (f2);
   \draw[flow=lab-teal] (f2) |- (t4a.west);
   \draw[flow=lab-teal] (f2) |- (t4b.west);

@@ -1,41 +1,35 @@
 % DRAW-SPEC
-% message: sơ đồ tổng quan mô hình TF-IDF và LinearSVC từ trích xuất song song cụm từ và chuỗi ký tự, lọc đặc trưng cân bằng đến phân lớp hai trục.
-% reading-order: trái sang phải; hai nhánh đặc trưng gộp vào bộ lọc rồi qua LinearSVC tách thành hai đầu ra.
+% message: quy trình mô hình 1 từ bình luận đầu vào, trích xuất đặc trưng TF-IDF (từ và ký tự), lọc 75% đặc trưng tốt nhất đến hai bộ phân lớp LinearSVC độc lập cho hai trục.
+% reading-order: trái sang phải từ Bình luận -> Trích xuất TF-IDF -> Lọc đặc trưng -> rẽ sang hai bộ LinearSVC riêng biệt.
 % target: 144 mm x 35 mm; chữ >= 8 pt.
 \documentclass[11pt,border=0pt]{standalone}
 \input{../uitlab-figstyle}
 \begin{document}
 \begin{tikzpicture}[lab canvas,
-    tall/.style={card=#1,minimum height=32.0mm,font=\fsNine,inner sep=1.2mm},
-    br/.style={card=#1,minimum height=14.4mm,font=\fsNine,inner sep=1.0mm}]
+    tall/.style={card=#1,minimum height=32.0mm,font=\fsNine,inner sep=0.9mm},
+    br/.style={card=#1,minimum height=14.6mm,font=\fsNine,inner sep=0.85mm}]
   \FigCanvas{144}{35}
 
-  \node[br=lab-blue,text width=29.5mm,minimum width=32.2mm] (n1a) at (16.4,26.3)
-    {\textbf{Word n-gram}\\[2pt]{\fsEight Cụm từ vựng}};
-  \node[br=lab-blue,text width=29.5mm,minimum width=32.2mm] (n1b) at (16.4,8.7)
-    {\textbf{Char n-gram}\\[2pt]{\fsEight Chuỗi ký tự con}};
+  \node[tall=lab-steel,text width=18.2mm,minimum width=20.0mm] (n0) at (10.5,17.5)
+    {\textbf{Bình luận}\\[3pt]{\fsEight Làm sạch nhẹ}};
 
-  \node[tall=lab-blue,text width=28.8mm,minimum width=31.4mm] (n2) at (53.6,17.5)
-    {\textbf{Lọc đặc trưng}\\[3pt]{\fsEight Giảm chiều nhiễu\\Giữ từ lớp hiếm}};
+  \node[tall=lab-blue,text width=39.2mm,minimum width=41.0mm] (n1) at (44.5,17.5)
+    {\textbf{Trích xuất TF-IDF}\\[3pt]{\fsEight Từ (1--2 gram): cụm từ\\Ký tự (2--5 gram):\\lỗi gõ, viết tắt}};
 
-  \node[tall=lab-orange,text width=29.2mm,minimum width=31.8mm] (n3) at (90.1,17.5)
-    {\textbf{LinearSVC}\\[3pt]{\fsEight Phân lớp biên lớn\\Hiệu chuẩn Platt}};
+  \node[tall=lab-teal,text width=26.2mm,minimum width=28.0mm] (n2) at (82.5,17.5)
+    {\textbf{Lọc đặc trưng}\\[3pt]{\fsEight Giữ 75\% đặc trưng\\tốt nhất}};
 
-  \node[br=lab-green,text width=29.5mm,minimum width=32.0mm] (n4a) at (127.7,26.3)
-    {\textbf{Trục Sentiment}\\[2pt]{\fsEight 3 mức thái độ}};
-  \node[br=lab-green,text width=29.5mm,minimum width=32.0mm] (n4b) at (127.7,8.7)
-    {\textbf{Trục Toxicity}\\[2pt]{\fsEight 4 mức, bù ngưỡng}};
+  \node[br=lab-orange,text width=39.5mm,minimum width=41.5mm] (n3a) at (122.75,26.2)
+    {\textbf{LinearSVC Sentiment}\\[2pt]{\fsEight Phân lớp riêng (3 mức)}};
+  \node[br=lab-green,text width=39.5mm,minimum width=41.5mm] (n3b) at (122.75,8.8)
+    {\textbf{LinearSVC Toxicity}\\[2pt]{\fsEight Phân lớp riêng (4 mức)\\Có bù ngưỡng lớp hiếm}};
 
-  \coordinate (m1) at (34.8,17.5);
-  \draw[line width=0.8pt,lab-blue] (n1a.east) -| (m1);
-  \draw[line width=0.8pt,lab-blue] (n1b.east) -| (m1);
-  \draw[flow=lab-blue] (m1) -- (n2.west);
+  \draw[flow=lab-steel] (n0) -- (n1);
+  \draw[flow=lab-blue]  (n1) -- (n2);
 
-  \draw[flow=lab-blue] (n2) -- (n3);
-
-  \coordinate (f1) at (108.4,17.5);
-  \draw[line width=0.8pt,lab-orange] (n3.east) -- (f1);
-  \draw[flow=lab-orange] (f1) |- (n4a.west);
-  \draw[flow=lab-orange] (f1) |- (n4b.west);
+  \coordinate (f1) at (99.2,17.5);
+  \draw[line width=0.8pt,lab-teal] (n2.east) -- (f1);
+  \draw[flow=lab-orange] (f1) |- (n3a.west);
+  \draw[flow=lab-green]  (f1) |- (n3b.west);
 \end{tikzpicture}
 \end{document}

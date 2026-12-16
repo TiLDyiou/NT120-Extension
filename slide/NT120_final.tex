@@ -14,9 +14,9 @@
 \begin{frame}[plain,noframenumbering]\titlepage\end{frame}
 
 % =====================================================================
-% Slide 1. Phát biểu bài toán phân loại hai trục
+% Slide 1. Bài toán phân loại bình luận: Thái độ & Mức độ độc hại
 % =====================================================================
-\begin{frame}{Phát biểu bài toán phân loại hai trục}
+\begin{frame}{Bài toán phân loại bình luận: Thái độ \& Mức độ độc hại}
   \centering\includegraphics{fig_problem.pdf}
 \end{frame}
 
@@ -29,7 +29,7 @@
       Đánh giá sự đánh đổi giữa độ chính xác, dung lượng bộ nhớ và tốc độ suy luận trên ba thế hệ mô hình.
     \end{eqcard}
     \begin{eqcard}{lab-purple}{Mục tiêu 2. Xử lý lệch lớp Toxicity}
-      Kiểm chứng hiệu quả của các kỹ thuật cân bằng lớp và hiệu chỉnh ngưỡng đối với lớp hiếm.
+      Kiểm chứng tính hiệu quả của các kỹ thuật cân bằng lớp và hiệu chỉnh ngưỡng đối với lớp hiếm.
     \end{eqcard}
   \end{cardgrid}
 \end{frame}
@@ -45,27 +45,6 @@
   \end{takeaway}
 \end{frame}
 
-% Khung dòng công thức tối giản: bên trái nêu mục đích ngắn gọn, bên phải hiển thị công thức lớn
-\newcommand{\formrow}[4]{%
-  \begin{tcolorbox}[enhanced,colback=#1!5!white,colframe=#1!28!white,
-    boxrule=0.5pt,arc=2.0mm,borderline west={2.8pt}{0pt}{#1},
-    left=2.8mm,right=2.2mm,top=1.5mm,bottom=1.5mm,
-    before skip=0pt,after skip=2.8mm]
-    \begin{columns}[c,onlytextwidth]
-      \begin{column}{0.39\linewidth}
-        \raggedright{\footnotesize\bfseries\color{#1}#2}\\[2pt]
-        {\footnotesize\linespread{1.12}\selectfont\color{lab-ink}#3}
-      \end{column}
-      \begin{column}{0.58\linewidth}
-        \tikz\node[fill=white,draw=lab-line,line width=0.5pt,rounded corners=1.4mm,
-          inner xsep=1.6mm,inner ysep=1.7mm,
-          text width=\dimexpr\linewidth-3.2mm-1pt\relax,
-          minimum height=11.5mm,align=center,
-          font=\fontsize{9.2}{11.2}\selectfont]{#4};%
-      \end{column}
-    \end{columns}
-  \end{tcolorbox}}
-
 % =====================================================================
 % Slide 4. Mô hình 1 (1/2) -- Tổng quan kiến trúc
 % =====================================================================
@@ -73,23 +52,8 @@
   \centering\includegraphics{fig_tfidf.pdf}\par\vspace{4.0mm}
   \raggedright
   \begin{takeaway}[lab-blue]
-    \textbf{Ý tưởng chính}\quad Biểu diễn bình luận thành vector tần suất thưa để phân lớp tuyến tính nhanh, kết hợp bù ngưỡng thu hồi lớp độc hại hiếm.
+    \textbf{Ý tưởng chính}\quad Biểu diễn bình luận bằng trọng số TF-IDF để huấn luyện hai bộ LinearSVC độc lập, kết hợp bù ngưỡng nhằm tránh bỏ sót bình luận độc hại hiếm.
   \end{takeaway}
-\end{frame}
-
-% =====================================================================
-% Slide 5. Mô hình 1 (2/2) -- Công thức trọng tâm
-% =====================================================================
-\begin{frame}{Mô hình 1. Công thức trọng tâm}
-  \formrow{lab-blue}{1. Lọc đặc trưng cân bằng lớp}
-    {Giữ lại từ khóa riêng của lớp hiếm khi rút gọn chiều.}
-    {$s(g) = 0,5\,\bar{x}(g) + 0,5\max_{c} \bar{x}_c(g)$}
-  \formrow{lab-orange}{2. Phân lớp biên lớn LinearSVC}
-    {Mở rộng biên phân tách tuyến tính và chống học vẹt.}
-    {$\min_{w}\; \tfrac{1}{2}\|w\|_2^2 + C\sum_{i=1}^{N}\max(0,\, 1 - y_i f_i)^2$}
-  \formrow{lab-green}{3. Hiệu chuẩn và bù ngưỡng}
-    {Đổi điểm biên sang xác suất và nâng độ nhạy lớp hiếm.}
-    {$P_c = \sigma(A_c f_c + B_c), \quad \hat{y}_{\mathrm{tox}} = \arg\max_{c}(\tau_c P_c)$}
 \end{frame}
 
 % =====================================================================
@@ -99,23 +63,8 @@
   \centering\includegraphics{fig_fasttext.pdf}\par\vspace{4.0mm}
   \raggedright
   \begin{takeaway}[lab-blue]
-    \textbf{Ý tưởng chính}\quad Xử lý từ ngoài từ điển bằng vector ký tự con, đồng thời kết hợp cụm từ ghép cục bộ với ngữ cảnh toàn câu.
+    \textbf{Ý tưởng chính}\quad Dùng fastText biểu diễn từ thành vector, đưa qua nhánh song song Bi-GRU và Conv1D để hiểu cả câu lẫn cụm từ khóa rồi gộp đặc trưng qua Masked Pooling để phân loại hai trục.
   \end{takeaway}
-\end{frame}
-
-% =====================================================================
-% Slide 7. Mô hình 2 (2/2) -- Công thức trọng tâm
-% =====================================================================
-\begin{frame}{Mô hình 2. Công thức trọng tâm}
-  \formrow{lab-blue}{1. Nhúng từ bằng ký tự con}
-    {Tự sinh vector cho từ viết sai hoặc ngoài từ điển.}
-    {$x_w = \frac{1}{|\mathcal{G}_w|} \sum_{g \in \mathcal{G}_w} z_g$}
-  \formrow{lab-orange}{2. Gộp đặc trưng có mặt nạ}
-    {Tổng hợp câu từ $\ell$ âm tiết thật, loại bỏ phần đệm.}
-    {$u = \Big[\max_{t \le \ell} h_t \;\Big\|\; \frac{1}{\ell}\sum_{t=1}^{\ell} h_t\Big]$}
-  \formrow{lab-green}{3. Trọng số làm dịu và nhiệt độ}
-    {Ổn định đạo hàm lớp hiếm và giảm độ tự tin ảo.}
-    {$w_k = \min\!\big((N / 4 n_k)^{\alpha},\, C_0\big), \quad P_k = \mathrm{softmax}(z / T)_k$}
 \end{frame}
 
 % =====================================================================
@@ -127,21 +76,6 @@
   \begin{takeaway}[lab-blue]
     \textbf{Ý tưởng chính}\quad Khai thác ngữ cảnh sâu của Transformer và tách hai nhánh riêng để phân biệt phê bình lịch sự với ngôn từ độc hại.
   \end{takeaway}
-\end{frame}
-
-% =====================================================================
-% Slide 9. Mô hình 3 (2/2) -- Công thức trọng tâm
-% =====================================================================
-\begin{frame}{Mô hình 3. Công thức trọng tâm}
-  \formrow{lab-blue}{1. Gộp câu bằng Chú ý mặt nạ}
-    {Tập trung vào từ khóa quyết định trên biểu diễn đa tầng.}
-    {$\alpha_t = \mathrm{softmax}_t(w^\top \tilde{h}_t + m_t), \quad c = \sum_{t=1}^{L} \alpha_t \tilde{h}_t$}
-  \formrow{lab-orange}{2. Hàm mất mát riêng từng trục}
-    {Làm mịn biên cảm xúc mờ và mở rộng biên lớp hiếm.}
-    {$q_c = (1 - \varepsilon)y_c + \tfrac{\varepsilon}{3}, \quad \mathcal{L}_{\mathrm{LA}} = \mathrm{CE}(z + \tau_0 \ln \pi,\, y)$}
-  \formrow{lab-green}{3. Hậu chỉnh và tổ hợp 5-Fold}
-    {Cân bằng lại độ nhạy khi suy luận để giảm báo nhầm.}
-    {$z'_3 = z_3 + (\tau_0 - \tau_3)\ln \pi_3, \quad \bar{P} = \tfrac{1}{5}\sum_{m=1}^{5} \mathrm{softmax}(z'_m)$}
 \end{frame}
 
 
@@ -169,62 +103,71 @@
 % =====================================================================
 % Slide 12. Kết quả chi tiết theo từng lớp
 % =====================================================================
-\begin{frame}{Kết quả chi tiết theo từng lớp}
+\begin{frame}{Kết quả F1 chi tiết theo từng lớp}
   \footnotesize
-  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\tabcolsep}{8pt}
   \renewcommand{\arraystretch}{1.20}
-  \begin{tabularx}{\linewidth}{X c c c c}
+  \begin{tabularx}{\linewidth}{X c c c}
     \toprule
-    \textbf{Mô hình (Trục Sentiment)} & \textbf{Tiêu cực -1} & \textbf{Trung tính 0} & \textbf{Tích cực +1} & \textbf{Sentiment F1} \\\midrule
-    TF-IDF + LinearSVC & 0,5152 & 0,6883 & 0,7031 & 0,6355 \\
-    fastText 3 seed & 0,5241 & 0,6917 & 0,7158 & 0,6439 \\
-    \rowcolor{lab-light}\textbf{BamiBERT} & \textbf{0,5894} & \textbf{0,7239} & \textbf{0,7517} & \textbf{0,6883} \\\bottomrule
+    \textbf{Mô hình (Sentiment)} & \textbf{Tiêu cực -1} & \textbf{Trung tính 0} & \textbf{Tích cực +1} \\\midrule
+    TF-IDF + LinearSVC & 0,5152 & 0,6883 & 0,7031 \\
+    fastText & 0,5241 & 0,6917 & 0,7158 \\
+    \rowcolor{lab-light}\textbf{BamiBERT} & \textbf{0,5894} & \textbf{0,7239} & \textbf{0,7517} \\\bottomrule
   \end{tabularx}
   \par\vspace{4.5mm}
   \renewcommand{\arraystretch}{1.20}
-  \begin{tabularx}{\linewidth}{X c c c c c c}
+  \begin{tabularx}{\linewidth}{X c c c c}
     \toprule
-    \textbf{Mô hình (Trục Toxicity)} & \textbf{Mức 0} & \textbf{Mức 1} & \textbf{Mức 2} & \textbf{Mức 3} & \textbf{Toxicity F1} & \textbf{Composite} \\\midrule
-    TF-IDF + LinearSVC & 0,9542 & 0,5199 & 0,6056 & \textbf{0,5778} & 0,6644 & 0,6500 \\
-    fastText 3 seed & 0,9522 & 0,5665 & 0,6298 & 0,4886 & 0,6593 & 0,6516 \\
-    \rowcolor{lab-light}\textbf{BamiBERT ($\tau_3 = 0,35$)} & \textbf{0,9613} & \textbf{0,6383} & \textbf{0,6520} & 0,4651 & \textbf{0,6792} & \textbf{0,6837} \\\bottomrule
+    \textbf{Mô hình (Toxicity)} & \textbf{Mức 0} & \textbf{Mức 1} & \textbf{Mức 2} & \textbf{Mức 3} \\\midrule
+    TF-IDF + LinearSVC & 0,9542 & 0,5199 & 0,6056 & \textbf{0,5778} \\
+    fastText & 0,9522 & 0,5665 & 0,6298 & 0,4886 \\
+    \rowcolor{lab-light}\textbf{BamiBERT} & \textbf{0,9613} & \textbf{0,6383} & \textbf{0,6520} & 0,4651 \\\bottomrule
   \end{tabularx}
   \par\vspace{3mm}
   \begin{takeaway}[lab-teal]
-    BamiBERT vượt trội trên cả ba lớp Sentiment và các mức 0, 1, 2. Tập challenge chỉ có 29 mẫu mức 3 nên F1 riêng mức này biến động mạnh khi thay đổi vài dự đoán.
+    BamiBERT vượt trội trên cả ba lớp Sentiment và các mức 0, 1, 2.
   \end{takeaway}
 \end{frame}
 
 % =====================================================================
-% Slide 13. Hiệu quả xử lý lệch lớp
+% Slide 12. Hiệu quả xử lý lệch lớp
 % =====================================================================
 \begin{frame}{Hiệu quả xử lý lệch lớp}
-  \begin{columns}[T]
-    \begin{column}{0.58\textwidth}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
       \includegraphics{fig_ablation_imbalance.pdf}
     \end{column}
-    \begin{column}{0.39\textwidth}
+    \begin{column}{0.43\textwidth}
       \begin{cardgrid}{1}
-        \begin{eqcard}{lab-orange}{BamiBERT hậu kỳ $\tau_3 = 0,35$}
-          Câu sạch báo nhầm mức 3 giảm từ 34 xuống còn 2 câu, tức giảm 94\%. Phê bình lịch sự bị nhầm độc hại giảm từ 9,98\% xuống 7,99\%.
+        \begin{eqcard}[top=1.1mm,bottom=1.1mm,before upper={\footnotesize\linespread{1.10}\selectfont\raggedright}]{lab-orange}{Hiệu chỉnh vượt trội quy mô}
+          BamiBERT chưa chỉnh (\textbf{0,652}) vẫn thua TF-IDF bù ngưỡng (\textbf{0,664}): tăng quy mô không tự cứu lớp hiếm.
         \end{eqcard}
-        \begin{eqcard}{lab-teal}{TF-IDF và fastText}
-          Nhân ngưỡng giúp TF-IDF giữ FPR câu sạch ở 0,58\% và nâng mức 3 lên 0,578. Trọng số làm dịu giúp fastText đạt ECE Toxicity 0,017.
+        \begin{eqcard}[top=1.1mm,bottom=1.1mm,before upper={\footnotesize\linespread{1.10}\selectfont\raggedright}]{lab-teal}{Cân bằng bỏ sót và báo nhầm}
+          TF-IDF giảm \textit{bỏ sót} mức 3 (+0,20 F1); BamiBERT cắt \textbf{94\%} \textit{báo nhầm}; fastText tự cân bằng lúc học.
         \end{eqcard}
       \end{cardgrid}
     \end{column}
   \end{columns}
+  \par\vspace{2.2mm}
+  \begin{takeaway}[lab-blue]
+    \textbf{Nhận định tổng quát}\quad Xử lý lệch lớp hiệu quả nhất khi tách bạch hai bước: học đặc trưng tách biệt tốt lúc huấn luyện và tinh chỉnh biên quyết định ở bước suy luận.
+  \end{takeaway}
 \end{frame}
 
 % =====================================================================
-% Slide 14. Đánh đổi hiệu năng và tài nguyên
+% Slide 13. Bảng các chỉ số đánh giá khác (không tiêu đề)
 % =====================================================================
-\begin{frame}{Đánh đổi hiệu năng và tài nguyên}
-  \centering\includegraphics{fig_tradeoff.pdf}\par\vspace{2.5mm}
-  \raggedright
-  \begin{takeaway}[lab-orange]
-    TF-IDF gọn nhẹ ở mức 18 MB, phù hợp môi trường hạn chế tài nguyên. Mô hình fastText cân bằng độ trễ 1,97 ms và độ ổn định. BamiBERT đạt độ chính xác cao nhất nhưng cần 1,78 GB RAM khi nạp.
-  \end{takeaway}
+\begin{frame}{\strut}
+  \footnotesize
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabularx}{\linewidth}{X c c c c c}
+    \toprule
+    \textbf{Mô hình} & \textbf{Accuracy} & \textbf{Binary Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{PR-AUC} \\\midrule
+    TF-IDF + LinearSVC & 90,61\% & 91,94\% & 0,8270 & 0,5796 & --- \\
+    fastText           & 89,98\% & 91,79\% & 0,6911 & 0,6344 & --- \\
+    \rowcolor{lab-light}\textbf{BamiBERT} & \textbf{91,23\%} & \textbf{93,42\%} & --- & --- & 0,7071 \\\bottomrule
+  \end{tabularx}
 \end{frame}
 
 % =====================================================================
@@ -268,19 +211,6 @@
   \begin{takeaway}[lab-orange]
     \textbf{Hướng phát triển}\quad Chưng cất tri thức hoặc lượng tử hóa BamiBERT xuống INT8 để giảm RAM, ghép ngữ cảnh bài đăng gốc và bổ sung mẫu mức 3 để xử lý câu mỉa mai.
   \end{takeaway}
-\end{frame}
-
-% =====================================================================
-% Slide 19. Tài liệu tham khảo
-% =====================================================================
-\begin{frame}{Tài liệu tham khảo}
-  \small
-  \begin{enumerate}\setlength\itemsep{7pt}
-    \item[{[1]}] S. T. Luu, K. V. Nguyen, N. L.-T. Nguyen. \emph{A Large-scale Dataset for Hate Speech Detection on Vietnamese Social Media Texts (ViHSD)}. IEA/AIE, 2021.
-    \item[{[2]}] L. Phan et al. \emph{UIT-ViCTSD: Constructive and Toxic Speech Detection for Vietnamese}. 2021.
-    \item[{[3]}] P. Bojanowski, E. Grave, A. Joulin, T. Mikolov. \emph{Enriching Word Vectors with Subword Information}. TACL, 2017.
-    \item[{[4]}] Qualcomm AI Research. \emph{BamiBERT Vietnamese Pre-trained Language Model}. Hugging Face Hub, model \texttt{Qualcomm-AI-Research/BamiBERT}.
-  \end{enumerate}
 \end{frame}
 
 % =====================================================================
