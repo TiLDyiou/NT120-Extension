@@ -171,49 +171,6 @@
 \end{frame}
 
 % =====================================================================
-% Slide 15. Phân tích lỗi và giới hạn
-% =====================================================================
-\begin{frame}{Phân tích lỗi và giới hạn}
-  \begin{cardgrid}{3}
-    \begin{eqcard}{lab-red}{Bỏ sót sắc thái Tiêu cực}
-      Recall lớp Tiêu cực chỉ đạt 37,09\% ở TF-IDF và 38,93\% ở fastText. Nhiều bình luận phàn nàn nhẹ hoặc mỉa mai bị đẩy sang lớp Trung tính.
-    \end{eqcard}
-    \begin{eqcard}{lab-orange}{Xung đột từ ngữ}
-      7,99\% bình luận phê bình lịch sự bị BamiBERT gán nhầm độc hại, tức 52 trên 651 mẫu. 13,73\% câu khen có từ khẩu ngữ thô bị bỏ sót.
-    \end{eqcard}
-    \begin{eqcard}{lab-purple}{Mẫu hiếm và nhãn}
-      Mức 3 chỉ chiếm 0,90\% trên tập challenge. Trên ba tập con theo người gán nhãn, điểm Composite của TF-IDF biến động từ 0,4851 đến 0,6784.
-    \end{eqcard}
-  \end{cardgrid}
-  \vspace{3mm}
-  \begin{takeaway}[lab-steel]
-    Các mô hình hiện tại chỉ xử lý từng bình luận đơn lẻ nên thiếu ngữ cảnh từ bài đăng gốc hoặc bình luận trước đó.
-  \end{takeaway}
-\end{frame}
-
-
-% =====================================================================
-% Slide 12. Kết luận và hướng phát triển
-% =====================================================================
-\begin{frame}{Kết luận và hướng phát triển}
-  \begin{cardgrid}{3}
-    \begin{eqcard}[before upper={\fontsize{8.3}{10.1}\selectfont\raggedright}]{lab-blue}{Ngữ cảnh tạo khác biệt}
-      Từ vựng và ký tự đã bắt tốt từ độc hại bề mặt, nhưng cần ngữ cảnh sâu của BamiBERT để tách rõ sắc thái cảm xúc và phê bình lịch sự, vượt TF-IDF 0,053 điểm Sentiment F1.
-    \end{eqcard}
-    \begin{eqcard}[before upper={\fontsize{8.3}{10.1}\selectfont\raggedright}]{lab-green}{Hiệu chỉnh hơn quy mô}
-      Mô hình lớn không tự giải quyết độ lệch lớp 133,4 lần. BamiBERT chưa chỉnh hậu kỳ đạt 0,6520 Toxicity F1, thấp hơn TF-IDF đã chỉnh ngưỡng 0,6644, còn bù logit giảm 94\% báo nhầm mức 3.
-    \end{eqcard}
-    \begin{eqcard}[before upper={\fontsize{8.3}{10.1}\selectfont\raggedright}]{lab-purple}{Đánh đổi về tài nguyên}
-      TF-IDF 18 MB và fastText 55 MB giữ 95\% điểm Composite của BamiBERT với RAM thấp hơn gần 100 lần. BamiBERT tăng 0,034 điểm Composite nhưng cần 1,78 GB RAM, hợp bài toán ưu tiên độ chính xác.
-    \end{eqcard}
-  \end{cardgrid}
-  \vspace{2.5mm}
-  \begin{takeaway}[lab-orange]
-    \textbf{Hướng phát triển}\quad Chưng cất tri thức hoặc lượng tử hóa BamiBERT xuống INT8 để giảm RAM, ghép ngữ cảnh bài đăng gốc và bổ sung mẫu mức 3 để xử lý câu mỉa mai.
-  \end{takeaway}
-\end{frame}
-
-% =====================================================================
 % Slide 20. Cảm ơn
 % =====================================================================
 \closingframe{Trân trọng cảm ơn}{}
