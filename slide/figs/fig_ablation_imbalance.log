@@ -1,0 +1,911 @@
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.12.16)  16 DEC 2026 10:11
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./fig_ablation_imbalance.tex
+(fig_ablation_imbalance.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-07-20>
+(D:\AppLinhTinh\MiKTeX\tex/latex/standalone\standalone.cls
+Document Class: standalone 2025/02/22 v1.5a Class to compile TeX sub-files stan
+dalone
+(D:\AppLinhTinh\MiKTeX\tex/latex/tools\shellesc.sty
+Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/iftex\ifluatex.sty
+Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+(D:\AppLinhTinh\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/xkeyval\xkeyval.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/xkeyval\xkvutils.tex
+\XKV@toks=\toks17
+\XKV@tempa@toks=\toks18
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/xkeyval\keyval.tex))
+\XKV@depth=\count273
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+\sa@internal=\count274
+\c@sapage=\count275
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/standalone\standalone.cfg
+File: standalone.cfg 2025/02/22 v1.5a Default configuration file for 'standalon
+e' class
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(D:\AppLinhTinh\MiKTeX\tex/latex/base\size11.clo
+File: size11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen150
+)
+\sa@box=\box53
+) (../uitlab-figstyle.tex
+(D:\AppLinhTinh\MiKTeX\tex/latex/fontspec\fontspec.sty
+(D:\AppLinhTinh\MiKTeX\tex/latex/l3packages/xparse\xparse.sty
+(D:\AppLinhTinh\MiKTeX\tex/latex/l3kernel\expl3.sty
+Package: expl3 2026-07-20 L3 programming layer (loader) 
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/l3backend\l3backend-xetex.def
+File: l3backend-xetex.def 2026-07-20 L3 backend support: XeTeX
+\g__graphics_track_int=\count284
+\g__pdfannot_backend_int=\count285
+\g__pdfannot_backend_link_int=\count286
+))
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+Package: fontspec 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/fontspec\fontspec-xetex.sty
+Package: fontspec-xetex 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTe
+X
+\l__fontspec_script_int=\count287
+\l__fontspec_language_int=\count288
+\l__fontspec_strnum_int=\count289
+\l__fontspec_tmp_int=\count290
+\l__fontspec_tmpa_int=\count291
+\l__fontspec_tmpb_int=\count292
+\l__fontspec_tmpc_int=\count293
+\l__fontspec_em_int=\count294
+\l__fontspec_emdef_int=\count295
+\l__fontspec_strong_int=\count296
+\l__fontspec_strongdef_int=\count297
+\l__fontspec_tmpa_dim=\dimen151
+\l__fontspec_tmpb_dim=\dimen152
+\l__fontspec_tmpc_dim=\dimen153
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/fontspec\fontspec.cfg)))
+(D:\AppLinhTinh\MiKTeX\tex/latex/montserrat\Montserrat.fontspec)
+
+Package fontspec Info: 
+(fontspec)             Font family 'Montserrat(0)' created for font
+(fontspec)             'Montserrat' with options
+(fontspec)             [Ligatures=TeX,Extension=.otf,UprightFont=*-Regular,Bold
+Font=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[Montserrat-Regular.otf]/OT:script=latn;language=dfl
+t;mapping=tex-text;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
+(fontspec)             <->"[Montserrat-Regular.otf]/OT:script=latn;language=dfl
+t;+smcp;mapping=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[Montserrat-Bold.otf]/OT:script=latn;language=dflt;m
+apping=tex-text;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->"[Montserrat-Bold.otf]/OT:script=latn;language=dflt;+
+smcp;mapping=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->"[Montserrat-Italic.otf]/OT:script=latn;language=dflt
+;mapping=tex-text;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->"[Montserrat-Italic.otf]/OT:script=latn;language=dflt
+;+smcp;mapping=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->"[Montserrat-BoldItalic.otf]/OT:script=latn;language=
+dflt;mapping=tex-text;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->"[Montserrat-BoldItalic.otf]/OT:script=latn;language=
+dflt;+smcp;mapping=tex-text;"
+
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/montserrat\Montserrat.fontspec)
+
+Package fontspec Info: 
+(fontspec)             Consolas scale = 0.92.
+
+
+Package fontspec Info: 
+(fontspec)             Consolas scale = 0.92.
+
+
+Package fontspec Info: 
+(fontspec)             Consolas/B scale = 0.92.
+
+
+Package fontspec Info: 
+(fontspec)             Consolas/I scale = 0.92.
+
+
+Package fontspec Info: 
+(fontspec)             Consolas/BI scale = 0.92.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'Consolas(0)' created for font 'Consolas'
+(fontspec)             with options
+(fontspec)             [WordSpace={1,0,0},HyphenChar=None,PunctuationSpace=Word
+Space,Scale=0.92].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.92]"Consolas/OT:script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.92]"Consolas/B/OT:script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.92]"Consolas/I/OT:script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.92]"Consolas/BI/OT:script=latn;language=dflt;"
+
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2026/05/19 v2.18d AMS math features
+\@mathmargin=\skip51
+
+For additional information on amsmath, use the `?' option.
+(D:\AppLinhTinh\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks19
+\ex@=\dimen154
+))
+(D:\AppLinhTinh\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen155
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count298
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count299
+\leftroot@=\count300
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count301
+\DOTSCASE@=\count302
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box54
+\strutbox@=\box55
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen156
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count303
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count304
+\dotsspace@=\muskip17
+\c@parentequation=\count305
+\dspbrk@lvl=\count306
+\tag@help=\toks20
+\row@=\count307
+\column@=\count308
+\maxfields@=\count309
+\andhelp@=\toks21
+\eqnshift@=\dimen157
+\alignsep@=\dimen158
+\tagshift@=\dimen159
+\tagwidth@=\dimen160
+\totwidth@=\dimen161
+\lineht@=\dimen162
+\@envbody=\toks22
+\multlinegap=\skip52
+\multlinetaggap=\skip53
+\mathdisplay@stack=\toks23
+LaTeX Info: Redefining \[ on input line 2965.
+LaTeX Info: Redefining \] on input line 2966.
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(D:\AppLinhTinh\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: xetex.def on input line 274.
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/graphics-def\xetex.def
+File: xetex.def 2025/11/01 v5.0p Graphics/color driver for xetex
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
+\pgfutil@everybye=\toks24
+\pgfutil@tempdima=\dimen163
+\pgfutil@tempdimb=\dimen164
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
+\pgfutil@abb=\box56
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2026-08-01 v3.1.12 (3.1.12)
+))
+Package: pgf 2026-08-01 v3.1.12 (3.1.12)
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty
+(D:\AppLinhTinh\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: xetex.def on input line 106.
+)
+\Gin@req@height=\dimen165
+\Gin@req@width=\dimen166
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
+Package: pgfsys 2026-08-01 v3.1.12 (3.1.12)
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks25
+\pgfkeys@temptoks=\toks26
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.te
+x
+\pgfkeys@tmptoks=\toks27
+))
+\pgf@x=\dimen167
+\pgf@y=\dimen168
+\pgf@xa=\dimen169
+\pgf@ya=\dimen170
+\pgf@xb=\dimen171
+\pgf@yb=\dimen172
+\pgf@xc=\dimen173
+\pgf@yc=\dimen174
+\pgf@xd=\dimen175
+\pgf@yd=\dimen176
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count310
+\c@pgf@countb=\count311
+\c@pgf@countc=\count312
+\c@pgf@countd=\count313
+\t@pgf@toka=\toks28
+\t@pgf@tokb=\toks29
+\t@pgf@tokc=\toks30
+\pgf@sys@id@count=\count314
+ (D:\AppLinhTinh\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
+File: pgf.cfg 2026-08-01 v3.1.12 (3.1.12)
+)
+Driver file for pgf: pgfsys-xetex.def
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-xetex.def
+File: pgfsys-xetex.def 2026-08-01 v3.1.12 (3.1.12)
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-dvipdfmx.def
+File: pgfsys-dvipdfmx.def 2026-08-01 v3.1.12 (3.1.12)
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2026-08-01 v3.1.12 (3.1.12)
+)
+\pgfsys@objnum=\count315
+)))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfsyssoftpath@smallbuffer@items=\count316
+\pgfsyssoftpath@bigbuffer@items=\count317
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
+Package: pgfcore 2026-08-01 v3.1.12 (3.1.12)
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
+\pgfmath@dimen=\dimen177
+\pgfmath@count=\count318
+\pgfmath@box=\box57
+\pgfmath@toks=\toks31
+\pgfmath@stack@operand=\toks32
+\pgfmath@stack@operation=\toks33
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code
+.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.te
+x) (D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics
+.code.tex) (D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count319
+))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfint.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@picminx=\dimen178
+\pgf@picmaxx=\dimen179
+\pgf@picminy=\dimen180
+\pgf@picmaxy=\dimen181
+\pgf@pathminx=\dimen182
+\pgf@pathmaxx=\dimen183
+\pgf@pathminy=\dimen184
+\pgf@pathmaxy=\dimen185
+\pgf@xx=\dimen186
+\pgf@xy=\dimen187
+\pgf@yx=\dimen188
+\pgf@yy=\dimen189
+\pgf@zx=\dimen190
+\pgf@zy=\dimen191
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@path@lastx=\dimen192
+\pgf@path@lasty=\dimen193
+) (D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@shorten@end@additional=\dimen194
+\pgf@shorten@start@additional=\dimen195
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfpic=\box58
+\pgf@hbox=\box59
+\pgf@layerbox@main=\box60
+\pgf@picture@serial@count=\count320
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgflinewidth=\dimen196
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.t
+ex
+File: pgfcoretransformations.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@pt@x=\dimen197
+\pgf@pt@y=\dimen198
+\pgf@pt@temp=\dimen199
+) (D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.te
+x
+File: pgfcorepathprocessing.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowsep=\dimen256
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@max=\dimen257
+\pgf@sys@shading@range@num=\count321
+\pgf@shadingcount=\count322
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfexternal@startupbox=\box61
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfnodeparttextbox=\box62
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2026-08-01 v3.1.12 (3.1.12)
+\pgf@nodesepstart=\dimen258
+\pgf@nodesepend=\dimen259
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2026-08-01 v3.1.12 (3.1.12)
+))
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgf/utilities\pgffor.sty
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex))
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
+Package: pgffor 2026-08-01 v3.1.12 (3.1.12)
+\pgffor@iter=\dimen260
+\pgffor@skip=\dimen261
+\pgffor@stack=\toks34
+\pgffor@toks=\toks35
+))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
+Package: tikz 2026-08-01 v3.1.12 (3.1.12)
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.te
+x
+File: pgflibraryplothandlers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@plot@mark@count=\count323
+\pgfplotmarksize=\dimen262
+)
+\tikz@lastx=\dimen263
+\tikz@lasty=\dimen264
+\tikz@lastxsaved=\dimen265
+\tikz@lastysaved=\dimen266
+\tikz@lastmovetox=\dimen267
+\tikz@lastmovetoy=\dimen268
+\tikzleveldistance=\dimen269
+\tikzsiblingdistance=\dimen270
+\tikz@figbox=\box63
+\tikz@figbox@bg=\box64
+\tikz@tempbox=\box65
+\tikz@tempbox@bg=\box66
+\tikztreelevel=\count324
+\tikznumberofchildren=\count325
+\tikznumberofcurrentchild=\count326
+\tikz@fig@count=\count327
+ (D:\AppLinhTinh\MiKTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfmatrixcurrentrow=\count328
+\pgfmatrixcurrentcolumn=\count329
+\pgf@matrix@numberofcolumns=\count330
+)
+\tikz@expandcount=\count331
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+topaths.code.tex
+File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+positioning.code.tex
+File: tikzlibrarypositioning.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowinset=\dimen271
+\pgfarrowlength=\dimen272
+\pgfarrowwidth=\dimen273
+\pgfarrowlinewidth=\dimen274
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+calc.code.tex
+File: tikzlibrarycalc.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+shapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geomet
+ric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+shapes.misc.code.tex
+File: tikzlibraryshapes.misc.code.tex 2026-08-01 v3.1.12 (3.1.12)
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.misc.c
+ode.tex
+File: pgflibraryshapes.misc.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+fit.code.tex
+File: tikzlibraryfit.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+backgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@layerbox@background=\box67
+\pgf@layerboxsaved@background=\box68
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/fontawesome5\fontawesome5.sty
+Package: fontawesome5 2022/05/02 v5.15.4 Font Awesome 5
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/l3packages/l3keys2e\l3keys2e.sty
+Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
+)
+(D:\AppLinhTinh\MiKTeX\tex/latex/fontawesome5\fontawesome5-utex-helper.sty
+Package: fontawesome5-utex-helper 2022/05/02 v5.15.4 uTeX helper for fontawesom
+e5
+LaTeX Font Info:    Trying to load font information for TU+fontawesomefree on i
+nput line 69.
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/fontawesome5\tufontawesomefree.fd)
+LaTeX Font Info:    Trying to load font information for TU+fontawesomebrands on
+ input line 70.
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/fontawesome5\tufontawesomebrands.fd)))
+(D:\AppLinhTinh\MiKTeX\tex/latex/pgfplots\pgfplots.sty
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplots.revision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplots.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplotscore.code.tex
+\t@pgfplots@toka=\toks36
+\t@pgfplots@tokb=\toks37
+\t@pgfplots@tokc=\toks38
+\pgfplots@tmpa=\dimen275
+\c@pgfplots@coordindex=\count332
+\c@pgfplots@scanlineindex=\count333
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/sys\pgfplotssysgeneric.code.tex))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/libs\pgfplotslibrary.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_l
+oader.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/libraries\pgflibraryfpu.code.tex)
+Package pgfplots: loading complementary utilities for your pgf version...
+\t@pgf@toka=\toks39
+\t@pgf@tokb=\toks40
+\t@pgf@tokc=\toks41
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_p
+gfutil-common-lists.tex))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructure
+.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructure
+ext.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsarray.code.te
+x
+\c@pgfplotsarray@tmp=\count334
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsmatrix.code.t
+ex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/numtable\pgfplotstableshared.code.t
+ex
+\c@pgfplotstable@counta=\count335
+\t@pgfplotstable@a=\toks42
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsdeque.code.te
+x) (D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.data.code.tex))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.verb.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/libs\pgflibrarypgfplots.surfshading
+.code.tex
+\c@pgfplotslibrarysurf@no=\count336
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading.
+pgfsys-xetex.def
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading.
+pgfsys-dvipdfmx.def
+\c@pgfplotslibrarysurf@streamlen=\count337
+))))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/util\pgfplotscolormap.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/util\pgfplotscolor.code.tex))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplotsstackedplots.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplotsplothandlers.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplothandler.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplotimage.code.tex)))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplots.scaling.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplotscoordprocessing.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplots.errorbars.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplots.markers.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplotsticks.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots\pgfplots.paths.code.tex)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+decorations.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/modules\pgfmoduledecorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen276
+\pgfdecoratedremainingdistance=\dimen277
+\pgfdecoratedinputsegmentcompleteddistance=\dimen278
+\pgfdecoratedinputsegmentremainingdistance=\dimen279
+\pgf@decorate@distancetomove=\dimen280
+\pgf@decorate@repeatstate=\count338
+\pgfdecorationsegmentamplitude=\dimen281
+\pgfdecorationsegmentlength=\dimen282
+)
+\tikz@lib@dec@box=\box69
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+decorations.pathmorphing.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorati
+ons.pathmorphing.code.tex))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+decorations.pathreplacing.code.tex
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorati
+ons.pathreplacing.code.tex))
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.contourlua
+.code.tex)
+\pgfplots@numplots=\count339
+\pgfplots@xmin@reg=\dimen283
+\pgfplots@xmax@reg=\dimen284
+\pgfplots@ymin@reg=\dimen285
+\pgfplots@ymax@reg=\dimen286
+\pgfplots@zmin@reg=\dimen287
+\pgfplots@zmax@reg=\dimen288
+)
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrary
+plotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2026-08-01 v3.1.12 (3.1.12)
+
+(D:\AppLinhTinh\MiKTeX\tex/generic/pgf/libraries\pgflibraryplotmarks.code.tex
+File: pgflibraryplotmarks.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))) (../uitlab-palette.tex) (../uitlab-math.tex
+(D:\AppLinhTinh\MiKTeX\tex/latex/mathastext\mathastext.sty
+Package: mathastext 2024/10/26 v1.4e Use the text font in math mode (JFB)
+
+Package mathastext Info: Starting the math mode configuration.
+\mst@exists@muskip=\muskip18
+\mst@forall@muskip=\muskip19
+\mst@prime@muskip=\muskip20
+\mst@do@nonletters=\toks43
+\mst@undo@nonletters=\toks44
+\mst@do@easynonletters=\toks45
+\mst@undo@easynonletters=\toks46
+\symmtoperatorfont=\mathgroup6
+\symmtletterfont=\mathgroup7
+(   mathastext:   ) ! and ?
+(   mathastext:   ) punctuation: , . : ; and \colon
+LaTeX Info: Redefining \relbar on input line 1197.
+LaTeX Info: Redefining \rightarrowfill on input line 1198.
+LaTeX Info: Redefining \leftarrowfill on input line 1201.
+(   mathastext:   ) + and =
+LaTeX Info: Redefining \Relbar on input line 1344.
+(   mathastext:   ) adding = ; and + to \nfss@catcodes
+(   mathastext:   ) parentheses ( ) [ ] and slash /
+(   mathastext:   ) alldelims: < > \backslash \setminus | \vert \mid \{ \}
+LaTeX Font Info:    Redeclaring math symbol \setminus on input line 1410.
+LaTeX Info: Redefining \models on input line 1429.
+(   mathastext:   ) \# \mathdollar \% \& 
+(   mathastext:   ) \imath and \jmath 
+LaTeX Font Info:    Overwriting math alphabet `\Mathnormalbold' in version `nor
+mal'
+(Font)                  TU/Montserrat(0)/b/it --> TU/Montserrat(0)/b/it on inpu
+t line 2934.
+LaTeX Font Info:    Overwriting math alphabet `\Mathnormalbold' in version `bol
+d'
+(Font)                  TU/Montserrat(0)/b/it --> TU/Montserrat(0)/b/it on inpu
+t line 2934.
+LaTeX Font Info:    Overwriting symbol font `mtletterfont' in version `normal'
+(Font)                  TU/Montserrat(0)/m/it --> TU/Montserrat(0)/m/it on inpu
+t line 2934.
+LaTeX Font Info:    Overwriting symbol font `mtletterfont' in version `bold'
+(Font)                  TU/Montserrat(0)/m/it --> TU/Montserrat(0)/b/it on inpu
+t line 2934.
+LaTeX Font Info:    Overwriting symbol font `mtoperatorfont' in version `normal
+'
+(Font)                  TU/Montserrat(0)/m/n --> TU/Montserrat(0)/m/n on input 
+line 2934.
+LaTeX Font Info:    Overwriting symbol font `mtoperatorfont' in version `bold'
+(Font)                  TU/Montserrat(0)/m/n --> TU/Montserrat(0)/b/n on input 
+line 2934.
+LaTeX Font Info:    Overwriting math alphabet `\Mathbf' in version `normal'
+(Font)                  TU/Montserrat(0)/b/n --> TU/Montserrat(0)/b/n on input 
+line 2934.
+LaTeX Font Info:    Overwriting math alphabet `\Mathbf' in version `bold'
+(Font)                  TU/Montserrat(0)/b/n --> TU/Montserrat(0)/b/n on input 
+line 2934.
+LaTeX Font Info:    Overwriting math alphabet `\Mathit' in version `normal'
+(Font)                  TU/Montserrat(0)/m/it --> TU/Montserrat(0)/m/it on inpu
+t line 2934.
+LaTeX Font Info:    Overwriting math alphabet `\Mathit' in version `bold'
+(Font)                  TU/Montserrat(0)/m/it --> TU/Montserrat(0)/b/it on inpu
+t line 2934.
+LaTeX Font Info:    Overwriting math alphabet `\Mathsf' in version `normal'
+(Font)                  TU/Montserrat(0)/m/n --> TU/Montserrat(0)/m/n on input 
+line 2934.
+LaTeX Font Info:    Overwriting math alphabet `\Mathsf' in version `bold'
+(Font)                  TU/Montserrat(0)/m/n --> TU/Montserrat(0)/b/n on input 
+line 2934.
+LaTeX Font Info:    Overwriting math alphabet `\Mathtt' in version `normal'
+(Font)                  TU/Consolas(0)/m/n --> TU/Consolas(0)/m/n on input line
+ 2934.
+LaTeX Font Info:    Overwriting math alphabet `\Mathtt' in version `bold'
+(Font)                  TU/Consolas(0)/m/n --> TU/Consolas(0)/b/n on input line
+ 2934.
+(   mathastext:   ) Latin letters in the `normal', resp. `bold',
+(   mathastext:   ) math versions are now set up to use the fonts
+(   mathastext:   ) TU/Montserrat(0)/m/it, resp. TU/Montserrat(0)/b/it.
+(   mathastext:   ) Other characters (digits, ...) and \log-like names will be
+(   mathastext:   ) typeset with the n shape.
+(   mathastext:   ) \hbar
+(   mathastext:   ) minus either as endash, Unicode minus, emdash or hyphen
+(   mathastext:   ) The italic option is in effect.
+
+Package mathastext Info: Loading is complete.  You can now use \Mathastext to
+(mathastext)             modify the normal and bold math versions.  Use it
+(mathastext)             with optional argument or use \MTDeclareVersion to
+(mathastext)             declare additional math versions.
+)
+\symntup=\mathgroup8
+LaTeX Font Info:    Overwriting symbol font `ntup' in version `bold'
+(Font)                  TU/Montserrat(0)/m/n --> TU/Montserrat(0)/b/n on input 
+line 11.
+\symntit=\mathgroup9
+LaTeX Font Info:    Overwriting symbol font `ntit' in version `bold'
+(Font)                  TU/Montserrat(0)/m/it --> TU/Montserrat(0)/b/it on inpu
+t line 13.
+))
+No file fig_ablation_imbalance.aux.
+\openout1 = `fig_ablation_imbalance.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+
+Package fontspec Info: 
+(fontspec)             Adjusting the maths setup (use [no-math] to avoid
+(fontspec)             this).
+
+\symlegacymaths=\mathgroup10
+LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 7.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 7.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 7.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 7.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 7.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 7.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 7.
+LaTeX Font Info:    Redeclaring math accent \check on input line 7.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 7.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 7.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 7.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 7.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 7.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `normal' on input line 7.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> TU/Montserrat(0)/m/n on input line 7.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `bold' on input line 7.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> TU/Montserrat(0)/m/n on input line 7.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  TU/Montserrat(0)/m/n --> TU/Montserrat(0)/m/n on input 
+line 7.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> TU/Montserrat(0)/m/it on input line 7.
+
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> TU/Montserrat(0)/b/n on input line 7.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> TU/Montserrat(0)/m/n on input line 7.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> TU/Consolas(0)/m/n on input line 7.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  TU/Montserrat(0)/m/n --> TU/Montserrat(0)/b/n on input 
+line 7.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> TU/Montserrat(0)/b/it on input line 7
+.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> TU/Montserrat(0)/b/n on input line 7.
+
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> TU/Consolas(0)/b/n on input line 7.
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
+
+Package pgfplots info on input line 21: Using 'lua backend=false' for axis: x c
+oord trafo unsupported.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 25.
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 25.
+
+
+(D:\AppLinhTinh\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [1
+
+]
+(fig_ablation_imbalance.aux)
+ ***********
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-07-20>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 30245 strings out of 402620
+ 777031 string characters out of 5443643
+ 1355141 words of memory out of 5000000
+ 58861 multiletter control sequences out of 15000+600000
+ 631698 words of font info for 84 fonts, out of 8000000 for 9000
+ 1348 hyphenation exceptions out of 8191
+ 107i,16n,110p,772b,2445s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on fig_ablation_imbalance.pdf (1 page).

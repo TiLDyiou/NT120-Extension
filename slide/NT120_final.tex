@@ -21,20 +21,6 @@
 \end{frame}
 
 % =====================================================================
-% Slide 2. Mục tiêu đồ án
-% =====================================================================
-\begin{frame}{Mục tiêu đồ án}
-  \begin{cardgrid}{2}
-    \begin{eqcard}{lab-purple}{Mục tiêu 1. Hiệu năng và chi phí}
-      Đánh giá sự đánh đổi giữa độ chính xác, dung lượng bộ nhớ và tốc độ suy luận trên ba thế hệ mô hình.
-    \end{eqcard}
-    \begin{eqcard}{lab-purple}{Mục tiêu 2. Xử lý lệch lớp Toxicity}
-      Kiểm chứng tính hiệu quả của các kỹ thuật cân bằng lớp và hiệu chỉnh ngưỡng đối với lớp hiếm.
-    \end{eqcard}
-  \end{cardgrid}
-\end{frame}
-
-% =====================================================================
 % Slide 3. Bộ dữ liệu và mức độ lệch lớp
 % =====================================================================
 \begin{frame}{Bộ dữ liệu và mức độ lệch lớp}
@@ -52,7 +38,7 @@
   \centering\includegraphics{fig_tfidf.pdf}\par\vspace{4.0mm}
   \raggedright
   \begin{takeaway}[lab-blue]
-    \textbf{Ý tưởng chính}\quad Biểu diễn bình luận bằng trọng số TF-IDF để huấn luyện hai bộ LinearSVC độc lập, kết hợp bù ngưỡng nhằm tránh bỏ sót bình luận độc hại hiếm.
+    \textbf{Ý tưởng chính}\quad Biểu diễn bình luận bằng trọng số TF-IDF để huấn luyện hai bộ LinearSVC độc lập, kết hợp bù ngưỡng nhằm tránh bỏ sót bình luận độc hại hiếm. Mô hình chạy CPU thuần đạt 3.356 câu/s.
   \end{takeaway}
 \end{frame}
 
@@ -63,7 +49,7 @@
   \centering\includegraphics{fig_fasttext.pdf}\par\vspace{4.0mm}
   \raggedright
   \begin{takeaway}[lab-blue]
-    \textbf{Ý tưởng chính}\quad Dùng fastText biểu diễn từ thành vector, đưa qua nhánh song song Bi-GRU và Conv1D để hiểu cả câu lẫn cụm từ khóa rồi gộp đặc trưng qua Masked Pooling để phân loại hai trục.
+    \textbf{Ý tưởng chính}\quad Dùng fastText biểu diễn từ thành vector, đưa qua nhánh song song Bi-GRU và Conv1D để hiểu cả câu lẫn cụm từ khóa rồi gộp đặc trưng qua Masked Pooling để phân loại hai trục. Trên GPU, mô hình đạt tốc độ suy luận ổn định khoảng 6.000--7.000 câu/s.
   \end{takeaway}
 \end{frame}
 
@@ -163,10 +149,10 @@
   \renewcommand{\arraystretch}{1.45}
   \begin{tabularx}{\linewidth}{X c c c c c}
     \toprule
-    \textbf{Mô hình} & \textbf{Accuracy} & \textbf{Binary Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{PR-AUC} \\\midrule
-    TF-IDF + LinearSVC & 90,61\% & 91,94\% & 0,8270 & 0,5796 & --- \\
-    fastText           & 89,98\% & 91,79\% & 0,6911 & 0,6344 & --- \\
-    \rowcolor{lab-light}\textbf{BamiBERT} & \textbf{91,23\%} & \textbf{93,42\%} & --- & --- & 0,7071 \\\bottomrule
+    \textbf{Mô hình} & \textbf{Accuracy} & \textbf{Binary Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{Macro-F1} \\\midrule
+    TF-IDF + LinearSVC & 90,61\% & 91,94\% & \textbf{0,8270} & 0,5796 & 0,6644 \\
+    fastText           & 89,98\% & 91,79\% & 0,6911 & 0,6344 & 0,6593 \\
+    \rowcolor{lab-light}\textbf{BamiBERT} & \textbf{91,23\%} & \textbf{93,42\%} & 0,7485 & \textbf{0,6412} & \textbf{0,6792} \\\bottomrule
   \end{tabularx}
 \end{frame}
 

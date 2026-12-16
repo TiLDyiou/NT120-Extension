@@ -22,9 +22,9 @@
     {\textbf{Masked Pooling}\\[3pt]{\fsEight Tóm gọn cả câu\\thành 1 vector}};
 
   \node[br=lab-green,text width=44.4mm,minimum width=46.4mm] (t4a) at (120.3,27.8)
-    {\textbf{Trục Sentiment (3 mức)}\\[1.5pt]{\fsEight MLP + Softmax (-1, 0, +1)\\Hiệu chuẩn $T \rightarrow \mathrm{argmax}$}};
+    {\textbf{Trục Sentiment (3 mức)}};
   \node[br=lab-green,text width=44.4mm,minimum width=46.4mm] (t4b) at (120.3,9.2)
-    {\textbf{Trục Toxicity (4 mức)}\\[1.5pt]{\fsEight MLP + Softmax ($0 \rightarrow 3$)\\Hiệu chuẩn $T$, bù $\beta \rightarrow \mathrm{argmax}$}};
+    {\textbf{Trục Toxicity (4 mức)}};
 
   \coordinate (f1) at (31.55,18.5);
   \draw[line width=0.8pt,lab-blue] (t1.east) -- (f1);
